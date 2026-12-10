@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý vai trò &amp; Phân quyền RBAC | E-Learning VBS</title>
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/phan-quyen.css">
+</head>
+<body data-role="ad" data-page="ad-rbac">
+
+<div id="loginScreen">
+  <div class="lg-brand">
+    <div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:700">VBS</div><div style="font-weight:700;font-size:17px">E-Learning VBS<div style="font-weight:400;font-size:11.5px;opacity:.8">Hệ thống Quản lý Đào tạo — TKV</div></div></div>
+    <div><div style="font-size:30px;font-weight:700;line-height:1.25;max-width:420px">Nền tảng đào tạo trực tuyến của Trường Quản trị Kinh doanh Vinacomin</div><p style="opacity:.85;margin-top:14px;font-size:14px;max-width:400px">Học mọi lúc mọi nơi · Thi trực tuyến an toàn · Lộ trình theo chức danh.</p></div>
+    <div style="opacity:.6;font-size:12px">© VBS — TKV 2026 · An toàn thông tin cấp độ 2</div>
+  </div>
+  <div class="lg-form">
+    <div class="lg-card">
+      <h1 style="font-size:24px;font-weight:700">Đăng nhập</h1>
+      <p class="muted" style="font-size:13.5px;margin:6px 0 22px">Chào mừng trở lại. Vui lòng đăng nhập để tiếp tục.</p>
+      <button class="btn primary" type="button" style="width:100%;justify-content:center;padding:13px;margin-bottom:16px" onclick="hideLogin()"><svg class="ic sm"><use href="#i-shield"/></svg>Đăng nhập bằng tài khoản AD-Domain (SSO)</button>
+      <div style="display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12px;margin-bottom:16px"><span style="flex:1;height:1px;background:var(--border)"></span>hoặc tài khoản cục bộ<span style="flex:1;height:1px;background:var(--border)"></span></div>
+      <label class="fl">Tên đăng nhập / Email</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-users"/></svg><input value="an.nv@vbs.edu.vn" aria-label="Tên đăng nhập"></div>
+      <label class="fl">Mật khẩu</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-lock"/></svg><input type="password" value="123456" aria-label="Mật khẩu"><svg class="ic sm" style="cursor:pointer"><use href="#i-eye"/></svg></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin:2px 0 18px"><label style="display:flex;align-items:center;gap:6px;color:var(--muted)"><input type="checkbox" checked style="accent-color:var(--brand)">Ghi nhớ đăng nhập</label><a href="#quen-mat-khau" onclick="event.preventDefault()" style="color:var(--brand);font-weight:600">Quên mật khẩu?</a></div>
+      <button class="btn primary" type="button" style="width:100%;justify-content:center;padding:13px" onclick="hideLogin()">Đăng nhập</button>
+      <div class="notice" style="margin-top:18px"><div class="ic-wrap"><svg class="ic sm"><use href="#i-shield"/></svg></div><div style="font-size:12px">Tài khoản cục bộ (ngoài AD) yêu cầu <b>xác thực 2 lớp (MFA)</b>. Máy trong mạng nội bộ ưu tiên đăng nhập AD-Domain.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5l4 2.5-4 2.5z" fill="currentColor"/><path d="M8 21h8"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h5"/></symbol>
+<symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13l-1.5 7L12 18l4.5 2L15 13"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 6.5a3 3 0 0 1 0 5.6"/><path d="M17 15c2 .4 3.5 2 3.5 4.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.5 21a2 2 0 0 1-3 0"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M22 12h-3M5 12H2M18.4 5.6l-2 2M7.6 16.4l-2 2M18.4 18.4l-2-2M7.6 7.6l-2-2"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5V3h4"/><path d="M14 12H3m0 0 4-4m-4 4 4 4"/><path d="M14 8V5h7v14h-7v-3"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.8z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+
+<!-- ===== TOPBAR ===== -->
+<header class="topbar">
+  <button class="hamb" type="button" aria-label="Mở menu điều hướng" onclick="document.body.classList.toggle('nav-open')"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <div class="brand">
+    <img src="../../public/logo-school-round.png" alt="Logo Trường Quản trị Kinh doanh Vinacomin">
+    <div class="bt">E-Learning VBS<small>Hệ thống Quản lý Đào tạo — TKV</small></div>
+  </div>
+  <div class="searchbar"><svg class="ic sm"><use href="#i-search"/></svg><input placeholder="Tìm khóa học, học viên, tài liệu..." aria-label="Tìm kiếm nhanh"></div>
+  <div class="top-right">
+    <div class="role-switch" id="roleSwitch">
+      <button type="button" data-role="hv" data-href="../../index.html">Học viên</button>
+      <button type="button" data-role="gv" data-href="../gv/dashboard-giang-vien.html">Giảng viên / CBQL</button>
+      <button type="button" data-role="ad" data-href="quan-ly-nguoi-dung.html" class="active">Quản trị HT</button>
+      <button type="button" data-role="ld" data-href="../ld/dashboard-lanh-dao.html">Lãnh đạo</button>
+    </div>
+    <button class="iconbtn" id="bellBtn" type="button" aria-label="Thông báo"><svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span></button>
+    <div class="avatar" id="topAvatar" title="Nguyễn Văn An — Quản trị hệ thống">NA</div>
+    <button class="iconbtn" type="button" onclick="showLogin()" title="Đăng nhập / Đăng xuất" aria-label="Đăng nhập hoặc đăng xuất"><svg class="ic"><use href="#i-logout"/></svg></button>
+  </div>
+</header>
+<div class="scrim" onclick="document.body.classList.remove('nav-open')"></div>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <nav class="side-role" data-role="hv">
+    <div class="side-cap">Học tập</div>
+    <a class="nav-item" data-target="hv-dash" data-href="../../index.html"><svg class="ic"><use href="#i-home"/></svg>Trang chủ</a>
+    <a class="nav-item" data-target="hv-courses" data-href="../hv/khoa-hoc-cua-toi.html"><svg class="ic"><use href="#i-book"/></svg>Khóa học của tôi<span class="badge2">4</span></a>
+    <a class="nav-item" data-target="hv-learn" data-href="../hv/hoc-bai-giang.html"><svg class="ic"><use href="#i-play"/></svg>Học bài giảng</a>
+    <a class="nav-item" data-target="hv-essay" data-href="../hv/bai-tu-luan.html"><svg class="ic"><use href="#i-doc"/></svg>Bài tự luận</a>
+    <a class="nav-item" data-target="hv-schedule" data-href="../hv/lich-hoc-thi.html"><svg class="ic"><use href="#i-cal"/></svg>Lịch học &amp; thi</a>
+    <a class="nav-item" data-target="hv-exam" data-href="../hv/lam-bai-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Làm bài thi</a>
+    <a class="nav-item" data-target="hv-result" data-href="../hv/ket-qua-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Kết quả bài thi</a>
+    <div class="side-cap">Tương tác</div>
+    <a class="nav-item" data-target="hv-discussion" data-href="../hv/thao-luan.html"><svg class="ic"><use href="#i-users"/></svg>Thảo luận &amp; hỏi đáp</a>
+    <a class="nav-item" data-target="hv-survey" data-href="../hv/khao-sat.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát</a>
+    <div class="side-cap">Thành tích</div>
+    <a class="nav-item" data-target="hv-cert" data-href="../hv/chung-chi-hoc-vien.html"><svg class="ic"><use href="#i-cert"/></svg>Chứng chỉ</a>
+    <a class="nav-item" data-target="hv-rank" data-href="../hv/xep-hang.html"><svg class="ic"><use href="#i-star"/></svg>Xếp hạng &amp; điểm</a>
+    <div class="side-cap">Tài khoản</div>
+    <a class="nav-item" data-target="hv-profile" data-href="../hv/thong-tin-ca-nhan.html"><svg class="ic"><use href="#i-settings"/></svg>Thông tin cá nhân</a>
+  </nav>
+  <nav class="side-role" data-role="gv">
+    <div class="side-cap">Nghiệp vụ đào tạo</div>
+    <a class="nav-item" data-target="gv-dash" data-href="../gv/dashboard-giang-vien.html"><svg class="ic"><use href="#i-home"/></svg>Tổng quan</a>
+    <a class="nav-item" data-target="gv-classes" data-href="../gv/quan-ly-lop-hoc.html"><svg class="ic"><use href="#i-book"/></svg>Quản lý lớp học</a>
+    <a class="nav-item" data-target="gv-content" data-href="../gv/quan-ly-hoc-lieu.html"><svg class="ic"><use href="#i-video"/></svg>Nội dung &amp; học liệu</a>
+    <a class="nav-item" data-target="gv-exam" data-href="../gv/ngan-hang-de-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Ngân hàng đề thi</a>
+    <a class="nav-item" data-target="gv-proctor" data-href="../gv/giam-sat-thi.html"><svg class="ic"><use href="#i-shield"/></svg>Giám sát thi</a>
+    <a class="nav-item" data-target="gv-examsession" data-href="../gv/ca-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Tổ chức ca thi</a>
+    <a class="nav-item" data-target="gv-grade" data-href="../gv/diem-danh-cham-diem.html"><svg class="ic"><use href="#i-check"/></svg>Điểm danh &amp; chấm điểm</a>
+    <a class="nav-item" data-target="gv-cert" data-href="../gv/quan-ly-chung-chi.html"><svg class="ic"><use href="#i-cert"/></svg>Quản lý chứng chỉ</a>
+    <div class="side-cap">Kế hoạch</div>
+    <a class="nav-item" data-target="gv-plan" data-href="../gv/ke-hoach-dao-tao.html"><svg class="ic"><use href="#i-cal"/></svg>Kế hoạch &amp; nhu cầu</a>
+    <a class="nav-item" data-target="gv-needsurvey" data-href="../gv/khao-sat-nhu-cau.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát nhu cầu</a>
+    <a class="nav-item" data-target="gv-completion" data-href="../gv/xet-hoan-thanh.html"><svg class="ic"><use href="#i-check"/></svg>Xét hoàn thành</a>
+    <a class="nav-item" data-target="gv-cost" data-href="../gv/chi-phi-dao-tao.html"><svg class="ic"><use href="#i-money"/></svg>Chi phí đào tạo</a>
+    <div class="side-cap">Chương trình</div>
+    <a class="nav-item" data-target="gv-instructor" data-href="../gv/quan-ly-giang-vien.html"><svg class="ic"><use href="#i-users"/></svg>Quản lý giảng viên</a>
+    <a class="nav-item" data-target="gv-competency" data-href="../gv/khung-nang-luc.html"><svg class="ic"><use href="#i-target"/></svg>Khung năng lực</a>
+    <a class="nav-item" data-target="gv-program" data-href="../gv/chu-de-chuong-trinh.html"><svg class="ic"><use href="#i-book"/></svg>Chủ đề &amp; chương trình</a>
+  </nav>
+  <nav class="side-role active" data-role="ad">
+    <div class="side-cap">Quản trị hệ thống</div>
+    <a class="nav-item" data-target="ad-report" data-href="bao-cao.html"><svg class="ic"><use href="#i-chart"/></svg>Báo cáo</a>
+    <a class="nav-item" data-target="ad-users" data-href="quan-ly-nguoi-dung.html"><svg class="ic"><use href="#i-users"/></svg>Người dùng<span class="badge2">5k</span></a>
+    <a class="nav-item active" data-target="ad-rbac" data-href="phan-quyen.html"><svg class="ic"><use href="#i-shield"/></svg>Phân quyền (RBAC)</a>
+    <a class="nav-item" data-target="ad-catalog" data-href="danh-muc-he-thong.html"><svg class="ic"><use href="#i-list"/></svg>Danh mục hệ thống</a>
+    <div class="side-cap">Cấu hình</div>
+    <a class="nav-item" data-target="ad-config" data-href="thiet-lap-he-thong.html"><svg class="ic"><use href="#i-settings"/></svg>Thiết lập hệ thống</a>
+    <a class="nav-item" data-target="ad-log" data-href="nhat-ky-he-thong.html"><svg class="ic"><use href="#i-doc"/></svg>Nhật ký (log)</a>
+  </nav>
+  <nav class="side-role" data-role="ld">
+    <div class="side-cap">Báo cáo &amp; phân tích</div>
+    <a class="nav-item" data-target="ld-dash" data-href="../ld/dashboard-lanh-dao.html"><svg class="ic"><use href="#i-chart"/></svg>Dashboard tổng hợp</a>
+    <a class="nav-item" data-target="ld-kpi" data-href="../ld/bao-cao-kpi.html"><svg class="ic"><use href="#i-target"/></svg>KPI đào tạo</a>
+    <a class="nav-item" data-target="ld-unit" data-href="../ld/bao-cao-don-vi.html"><svg class="ic"><use href="#i-users"/></svg>Báo cáo theo đơn vị</a>
+  </nav>
+  <div class="side-foot">Prototype giao diện · v0.2<br>© VBS — TKV 2026</div>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main">
+  <div class="ad-rbac-page">
+    <nav class="rbac-breadcrumb" aria-label="Đường dẫn điều hướng">
+      <a href="../../index.html">Trang chủ</a>
+      <span class="sep" aria-hidden="true">›</span>
+      <a href="bao-cao.html">Quản trị hệ thống</a>
+      <span class="sep" aria-hidden="true">›</span>
+      <span class="current">Vai trò</span>
+    </nav>
+
+    <header class="rbac-header">
+      <div class="rbac-header-title">
+        <h1>Quản lý vai trò</h1>
+        <p>Quản lý danh sách 5 vai trò hệ thống và phân quyền theo phạm vi dữ liệu đa cấp (RBAC — ATTT Cấp độ 2)</p>
+      </div>
+      <div class="rbac-header-actions">
+        <button type="button" class="rbac-btn" id="btnResetDefault">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Khôi phục chuẩn VBS
+        </button>
+        <button type="button" class="rbac-btn primary" id="btnOpenAddRole">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Thêm vai trò
+        </button>
+      </div>
+    </header>
+
+    <div class="rbac-layout">
+      <!-- Cột trái: Danh sách vai trò -->
+      <aside class="rbac-roles-card" aria-label="Danh sách vai trò hệ thống">
+        <div class="rbac-roles-head">
+          <h2>Danh sách vai trò</h2>
+          <div class="rbac-role-search">
+            <input type="search" id="roleSearchInput" placeholder="Tìm kiếm vai trò..." aria-label="Tìm kiếm vai trò">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+        </div>
+
+        <div class="rbac-role-list" id="roleListContainer" role="listbox" aria-label="Chọn vai trò để cấu hình quyền"></div>
+
+        <footer class="rbac-roles-foot">
+          <span id="roleTotalLabel">Tổng số: 5 vai trò</span>
+          <span style="font-size:11.5px;color:var(--faint)">5.024 tài khoản</span>
+        </footer>
+      </aside>
+
+      <!-- Cột phải: Ma trận Quyền chức năng & Phạm vi dữ liệu -->
+      <section class="rbac-matrix-card" id="rbacMatrixCard" aria-label="Cấu hình quyền hạn chi tiết">
+        <div class="rbac-matrix-top">
+          <div class="rbac-matrix-head">
+            <h2>Quyền hạn của vai trò: <span id="selectedRoleName">Quản trị hệ thống (AD)</span></h2>
+            <div class="rbac-matrix-controls">
+              <select class="rbac-group-filter" id="groupFilterSelect" aria-label="Lọc theo phân nhóm chức năng">
+                <option value="">Nhóm quyền: Tất cả (13 nhóm)</option>
+                <option value="Học tập & Khóa học">Học tập &amp; Khóa học</option>
+                <option value="Lớp học & Học liệu">Lớp học &amp; Học liệu</option>
+                <option value="Khảo thí & Chứng chỉ">Khảo thí &amp; Chứng chỉ</option>
+                <option value="Kế hoạch & Báo cáo">Kế hoạch &amp; Báo cáo</option>
+                <option value="Quản trị & ATTT">Quản trị &amp; ATTT</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rbac-tabs" role="tablist">
+            <button type="button" class="rbac-tab active" role="tab" aria-selected="true" data-rbac-tab="func">Quyền chức năng</button>
+            <button type="button" class="rbac-tab" role="tab" aria-selected="false" data-rbac-tab="data">Quyền dữ liệu (Ma trận 5 vai trò)</button>
+          </div>
+        </div>
+
+        <!-- Chú giải Phạm vi dữ liệu A / T / O / S / — -->
+        <div class="rbac-legend" aria-label="Chú giải phạm vi dữ liệu">
+          <strong style="color:var(--text)">Phạm vi dữ liệu:</strong>
+          <span class="rbac-legend-item"><span class="scope-badge scope-A">A</span> Toàn hệ thống</span>
+          <span class="rbac-legend-item"><span class="scope-badge scope-T">T</span> Cây đơn vị (Đơn vị + cấp dưới)</span>
+          <span class="rbac-legend-item"><span class="scope-badge scope-O">O</span> Đơn vị / Lớp phụ trách</span>
+          <span class="rbac-legend-item"><span class="scope-badge scope-S">S</span> Cá nhân</span>
+          <span class="rbac-legend-item"><span class="scope-badge scope-NONE">—</span> Không cấp quyền</span>
+        </div>
+
+        <!-- Tab 1: Quyền chức năng + Phạm vi của vai trò đang chọn -->
+        <div class="rbac-table-wrap" id="panelFunc">
+          <table class="rbac-table">
+            <thead>
+              <tr>
+                <th class="col-module" rowspan="2">Nhóm chức năng</th>
+                <th colspan="4">Quyền hạn</th>
+                <th rowspan="2" style="width:170px">Phạm vi dữ liệu</th>
+              </tr>
+              <tr>
+                <th style="width:76px">Xem</th>
+                <th style="width:76px">Thêm</th>
+                <th style="width:76px">Sửa</th>
+                <th style="width:76px">Xóa</th>
+              </tr>
+            </thead>
+            <tbody id="funcTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Tab 2: Toàn cảnh Ma trận Phạm vi dữ liệu 5 Vai trò (A/T/O/S/—) -->
+        <div class="rbac-table-wrap" id="panelData" hidden>
+          <table class="rbac-table">
+            <thead>
+              <tr>
+                <th class="col-module">Nhóm chức năng nghiệp vụ</th>
+                <th>Học viên<br><small style="font-weight:500;color:var(--muted)">(HV)</small></th>
+                <th>Giảng viên<br><small style="font-weight:500;color:var(--muted)">(GV)</small></th>
+                <th>CBQL Đào tạo<br><small style="font-weight:500;color:var(--muted)">(CBQL)</small></th>
+                <th>Quản trị HT<br><small style="font-weight:500;color:var(--muted)">(AD)</small></th>
+                <th>Lãnh đạo<br><small style="font-weight:500;color:var(--muted)">(LD)</small></th>
+              </tr>
+            </thead>
+            <tbody id="dataScopeMatrixBody"></tbody>
+          </table>
+        </div>
+
+        <footer class="rbac-matrix-foot">
+          <div class="rbac-updated-meta">
+            <span id="lastSavedLabel">Cập nhật lần cuối: 10/12/2026 10:30</span>
+            <span class="rbac-dirty-pill" id="dirtyBadge" hidden>Có thay đổi chưa lưu</span>
+          </div>
+          <div class="rbac-foot-actions">
+            <button type="button" class="rbac-btn" id="btnToggleEdit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Chỉnh sửa quyền
+            </button>
+            <button type="button" class="rbac-btn primary" id="btnSaveRbac">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Lưu cấu hình
+            </button>
+          </div>
+        </footer>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Modal Thêm vai trò mở rộng kế thừa -->
+<dialog class="rbac-dialog" id="addRoleModal" aria-labelledby="addRoleModalTitle">
+  <form id="addRoleForm" method="dialog">
+    <div class="rbac-dialog-head">
+      <h2 id="addRoleModalTitle">Thêm vai trò kế thừa mới</h2>
+      <button type="button" class="usr-dialog-close" id="btnCloseAddRole" aria-label="Đóng" style="width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--muted)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="rbac-dialog-body">
+      <div class="rbac-field">
+        <label for="newRoleCode">Mã vai trò <span style="color:var(--danger)">*</span></label>
+        <input id="newRoleCode" required maxlength="10" placeholder="Ví dụ: GTCT (Giám thị coi thi)">
+      </div>
+      <div class="rbac-field">
+        <label for="newRoleName">Tên vai trò <span style="color:var(--danger)">*</span></label>
+        <input id="newRoleName" required placeholder="Ví dụ: Giám thị coi thi trực tuyến">
+      </div>
+      <div class="rbac-field">
+        <label for="newRoleCloneFrom">Sao chép bộ quyền gốc từ vai trò chuẩn</label>
+        <select id="newRoleCloneFrom">
+          <option value="GV">Giảng viên (GV) — Phạm vi Lớp phụ trách (O)</option>
+          <option value="CBQL">CBQL Đào tạo (CBQL) — Phạm vi Cây đơn vị (T)</option>
+          <option value="HV">Học viên (HV) — Phạm vi Cá nhân (S)</option>
+          <option value="LD">Lãnh đạo (LD) — Phạm vi Cây đơn vị (T)</option>
+        </select>
+      </div>
+    </div>
+    <div class="rbac-dialog-foot">
+      <button type="button" class="rbac-btn" id="btnCancelAddRole">Hủy</button>
+      <button type="submit" class="rbac-btn primary">Tạo vai trò</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="rbac-toast" id="rbacToast" role="status" aria-live="polite"></div>
+
+<script src="../../js/app.js"></script>
+<script>
+(() => {
+  const ICONS = {
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+    grad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    building: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    log: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
+    award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+    exam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m9 11 2 2 4-4"/><line x1="8" y1="17" x2="14" y2="17"/></svg>'
+  };
+
+  const INITIAL_ROLES = [
+    { code: 'AD', name: 'Quản trị hệ thống', count: '12 tài khoản', desc: 'Toàn hệ thống (A)', icon: 'shield', core: true },
+    { code: 'GV', name: 'Giảng viên', count: '142 tài khoản', desc: 'Lớp phụ trách (O)', icon: 'grad', core: true },
+    { code: 'HV', name: 'Học viên', count: '4.736 tài khoản', desc: 'Cá nhân (S)', icon: 'user', core: true },
+    { code: 'CBQL', name: 'CBQL Đào tạo', count: '86 tài khoản', desc: 'Cây đơn vị (T)', icon: 'building', core: true },
+    { code: 'LD', name: 'Lãnh đạo', count: '48 tài khoản', desc: 'Cây đơn vị (T)', icon: 'chart', core: true }
+  ];
+
+  // 13 nhóm chức năng bám sát PRD §3.2 + VaiTro.png
+  const MODULES = [
+    { id: 'm_user', label: 'Quản lý người dùng & danh mục tổ chức', group: 'Quản trị & ATTT', icon: 'users', immutableCrud: false },
+    { id: 'm_rbac', label: 'Vai trò & phân quyền (RBAC)', group: 'Quản trị & ATTT', icon: 'shield', immutableCrud: false },
+    { id: 'm_audit', label: 'Nhật ký hệ thống (Audit Log bất biến)', group: 'Quản trị & ATTT', icon: 'log', immutableCrud: true },
+    { id: 'm_config', label: 'Cấu hình hệ thống & thông báo', group: 'Quản trị & ATTT', icon: 'gear', immutableCrud: false },
+    { id: 'm_learn', label: 'Xem & học khóa học', group: 'Học tập & Khóa học', icon: 'book', immutableCrud: false },
+    { id: 'm_enroll', label: 'Đăng ký / hủy đăng ký lớp học', group: 'Học tập & Khóa học', icon: 'folder', immutableCrud: false },
+    { id: 'm_class', label: 'Quản lý lớp học & phê duyệt ghi danh', group: 'Lớp học & Học liệu', icon: 'building', immutableCrud: false },
+    { id: 'm_content', label: 'Quản lý nội dung & thư viện học liệu', group: 'Lớp học & Học liệu', icon: 'folder', immutableCrud: false },
+    { id: 'm_qbank', label: 'Ngân hàng câu hỏi, tạo đề & tổ chức ca thi', group: 'Khảo thí & Chứng chỉ', icon: 'exam', immutableCrud: false },
+    { id: 'm_proctor', label: 'Giám sát thi trực tuyến & chấm điểm', group: 'Khảo thí & Chứng chỉ', icon: 'shield', immutableCrud: false },
+    { id: 'm_attend', label: 'Điểm danh QR & nhập điểm quá trình', group: 'Khảo thí & Chứng chỉ', icon: 'exam', immutableCrud: false },
+    { id: 'm_cert', label: 'Xét hoàn thành & cấp / thu hồi chứng chỉ', group: 'Khảo thí & Chứng chỉ', icon: 'award', immutableCrud: false },
+    { id: 'm_plan_rpt', label: 'Kế hoạch năm, chi phí & Báo cáo KPI', group: 'Kế hoạch & Báo cáo', icon: 'chart', immutableCrud: false }
+  ];
+
+  function buildDefaultPermissions() {
+    // [scope, view, create, update, delete]
+    return {
+      AD: {
+        m_user: ['A', true, true, true, true],
+        m_rbac: ['A', true, true, true, true],
+        m_audit: ['A', true, false, false, false], // ATTT Cấp 2: Audit Log chỉ đọc, cấm thêm/sửa/xóa!
+        m_config: ['A', true, true, true, true],
+        m_learn: ['A', true, true, true, true],
+        m_enroll: ['A', true, true, true, true],
+        m_class: ['A', true, true, true, true],
+        m_content: ['A', true, true, true, true],
+        m_qbank: ['A', true, true, true, true],
+        m_proctor: ['A', true, true, true, true],
+        m_attend: ['A', true, true, true, true],
+        m_cert: ['A', true, true, true, true],
+        m_plan_rpt: ['A', true, true, true, true]
+      },
+      GV: {
+        m_user: ['—', false, false, false, false],
+        m_rbac: ['—', false, false, false, false],
+        m_audit: ['—', false, false, false, false],
+        m_config: ['—', false, false, false, false],
+        m_learn: ['O', true, false, false, false],
+        m_enroll: ['—', false, false, false, false],
+        m_class: ['O', true, false, true, false],
+        m_content: ['O', true, true, true, true],
+        m_qbank: ['O', true, true, true, false],
+        m_proctor: ['O', true, true, true, false],
+        m_attend: ['O', true, true, true, false],
+        m_cert: ['—', false, false, false, false],
+        m_plan_rpt: ['O', true, false, false, false]
+      },
+      HV: {
+        m_user: ['—', false, false, false, false],
+        m_rbac: ['—', false, false, false, false],
+        m_audit: ['—', false, false, false, false],
+        m_config: ['—', false, false, false, false],
+        m_learn: ['S', true, false, false, false],
+        m_enroll: ['S', true, true, false, true],
+        m_class: ['—', false, false, false, false],
+        m_content: ['—', false, false, false, false],
+        m_qbank: ['—', false, false, false, false],
+        m_proctor: ['—', false, false, false, false],
+        m_attend: ['—', false, false, false, false],
+        m_cert: ['—', false, false, false, false],
+        m_plan_rpt: ['S', true, false, false, false]
+      },
+      CBQL: {
+        m_user: ['—', false, false, false, false],
+        m_rbac: ['—', false, false, false, false],
+        m_audit: ['—', false, false, false, false],
+        m_config: ['—', false, false, false, false],
+        m_learn: ['T', true, false, false, false],
+        m_enroll: ['T', true, true, true, true],
+        m_class: ['T', true, true, true, true],
+        m_content: ['T', true, true, true, false],
+        m_qbank: ['T', true, true, true, false],
+        m_proctor: ['T', true, true, true, false],
+        m_attend: ['T', true, true, true, false],
+        m_cert: ['T', true, true, true, true],
+        m_plan_rpt: ['T', true, true, true, false]
+      },
+      LD: {
+        m_user: ['—', false, false, false, false],
+        m_rbac: ['—', false, false, false, false],
+        m_audit: ['—', false, false, false, false],
+        m_config: ['—', false, false, false, false],
+        m_learn: ['T', true, false, false, false],
+        m_enroll: ['—', false, false, false, false],
+        m_class: ['—', false, false, false, false],
+        m_content: ['—', false, false, false, false],
+        m_qbank: ['—', false, false, false, false],
+        m_proctor: ['—', false, false, false, false],
+        m_attend: ['—', false, false, false, false],
+        m_cert: ['—', false, false, false, false],
+        m_plan_rpt: ['T', true, false, true, false]
+      }
+    };
+  }
+
+  let roles = INITIAL_ROLES.map((r) => ({ ...r }));
+  let perms = buildDefaultPermissions();
+  let selectedRole = 'AD';
+  let activeTab = 'func';
+  let isDirty = false;
+  let isEditingHighlight = false;
+
+  const SCOPE_ORDER = ['A', 'T', 'O', 'S', '—'];
+  const SCOPE_LABELS = {
+    'A': 'A — Toàn hệ thống',
+    'T': 'T — Cây đơn vị',
+    'O': 'O — Đơn vị / Lớp',
+    'S': 'S — Cá nhân',
+    '—': '— Không cấp quyền'
+  };
+
+  const roleListContainer = document.getElementById('roleListContainer');
+  const roleSearchInput = document.getElementById('roleSearchInput');
+  const roleTotalLabel = document.getElementById('roleTotalLabel');
+  const selectedRoleNameEl = document.getElementById('selectedRoleName');
+  const groupFilterSelect = document.getElementById('groupFilterSelect');
+  const funcTableBody = document.getElementById('funcTableBody');
+  const dataScopeMatrixBody = document.getElementById('dataScopeMatrixBody');
+  const dirtyBadge = document.getElementById('dirtyBadge');
+  const lastSavedLabel = document.getElementById('lastSavedLabel');
+  const matrixCard = document.getElementById('rbacMatrixCard');
+  const toastEl = document.getElementById('rbacToast');
+  const addRoleModal = document.getElementById('addRoleModal');
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3600);
+  }
+
+  function scopeClass(scope) {
+    return scope === '—' ? 'scope-NONE' : `scope-${scope}`;
+  }
+
+  function normalizeVi(s) {
+    return (s || '').toLocaleLowerCase('vi').trim();
+  }
+
+  function markDirty(flag) {
+    isDirty = flag;
+    dirtyBadge.hidden = !flag;
+  }
+
+  function renderRoles() {
+    const q = normalizeVi(roleSearchInput.value);
+    const filteredRoles = roles.filter((r) => {
+      if (!q) return true;
+      return normalizeVi(`${r.name} ${r.code} ${r.desc}`).includes(q);
+    });
+
+    roleTotalLabel.textContent = `Tổng số: ${roles.length} vai trò`;
+
+    if (!filteredRoles.length) {
+      roleListContainer.innerHTML = '<div class="rbac-role-empty">Không tìm thấy vai trò phù hợp.</div>';
+      return;
+    }
+
+    roleListContainer.innerHTML = filteredRoles.map((r) => `
+      <button type="button" class="rbac-role-item ${r.code === selectedRole ? 'active' : ''}" data-role-code="${r.code}" role="option" aria-selected="${r.code === selectedRole}">
+        <span class="rbac-role-icon" aria-hidden="true">${ICONS[r.icon] || ICONS.shield}</span>
+        <span class="rbac-role-meta">
+          <strong><span>${r.name}</span><span class="rbac-role-code">${r.code}</span></strong>
+          <small>${r.count} · ${r.desc}</small>
+        </span>
+      </button>
+    `).join('');
+  }
+
+  function getFilteredModules() {
+    const grp = groupFilterSelect.value;
+    return grp ? MODULES.filter((m) => m.group === grp) : MODULES;
+  }
+
+  function renderFuncTable() {
+    const roleObj = roles.find((r) => r.code === selectedRole) || roles[0];
+    selectedRoleNameEl.textContent = `${roleObj.name} (${roleObj.code})`;
+
+    const rolePerms = perms[selectedRole];
+    const mods = getFilteredModules();
+
+    funcTableBody.innerHTML = mods.map((m) => {
+      const [scope, canView, canCreate, canUpdate, canDelete] = rolePerms[m.id] || ['—', false, false, false, false];
+      const lockWrite = m.immutableCrud;
+      const lockTitle = lockWrite ? 'title="Nhật ký hệ thống bất biến theo chuẩn ATTT Cấp độ 2 (Cấm thêm/sửa/xóa)"' : '';
+
+      const scopeOptions = SCOPE_ORDER.map((sc) =>
+        `<option value="${sc}" ${sc === scope ? 'selected' : ''}>${SCOPE_LABELS[sc]}</option>`
+      ).join('');
+
+      return `
+        <tr data-mod-id="${m.id}">
+          <td>
+            <div class="rbac-module-cell">
+              <span class="rbac-module-ic" aria-hidden="true">${ICONS[m.icon] || ICONS.folder}</span>
+              <div class="rbac-module-text">
+                <strong>${m.label}</strong>
+                <small>${m.group}${lockWrite ? ' · Chỉ đọc (ATTT Cấp độ 2)' : ''}</small>
+              </div>
+            </div>
+          </td>
+          <td><input type="checkbox" class="rbac-check" data-perm-idx="1" ${canView ? 'checked' : ''} aria-label="Xem ${m.label}"></td>
+          <td><input type="checkbox" class="rbac-check" data-perm-idx="2" ${canCreate ? 'checked' : ''} ${lockWrite ? 'disabled' : ''} ${lockTitle} aria-label="Thêm ${m.label}"></td>
+          <td><input type="checkbox" class="rbac-check" data-perm-idx="3" ${canUpdate ? 'checked' : ''} ${lockWrite ? 'disabled' : ''} ${lockTitle} aria-label="Sửa ${m.label}"></td>
+          <td><input type="checkbox" class="rbac-check" data-perm-idx="4" ${canDelete ? 'checked' : ''} ${lockWrite ? 'disabled' : ''} ${lockTitle} aria-label="Xóa ${m.label}"></td>
+          <td>
+            <select class="rbac-scope-select ${scopeClass(scope)}" data-scope-mod="${m.id}" aria-label="Phạm vi dữ liệu ${m.label}">
+              ${scopeOptions}
+            </select>
+          </td>
+        </tr>`;
+    }).join('');
+  }
+
+  function renderDataMatrix() {
+    const coreCodes = ['HV', 'GV', 'CBQL', 'AD', 'LD'];
+    const mods = getFilteredModules();
+
+    dataScopeMatrixBody.innerHTML = mods.map((m) => {
+      const cells = coreCodes.map((rCode) => {
+        const sc = (perms[rCode]?.[m.id]?.[0]) || '—';
+        return `
+          <td>
+            <button type="button" class="scope-cycle-btn ${scopeClass(sc)}" data-matrix-role="${rCode}" data-matrix-mod="${m.id}" title="Nhấn để đổi phạm vi (${rCode} — ${m.label})">
+              ${sc}
+            </button>
+          </td>`;
+      }).join('');
+
+      return `
+        <tr>
+          <td>
+            <div class="rbac-module-cell">
+              <span class="rbac-module-ic" aria-hidden="true">${ICONS[m.icon] || ICONS.folder}</span>
+              <div class="rbac-module-text">
+                <strong>${m.label}</strong>
+                <small>${m.group}</small>
+              </div>
+            </div>
+          </td>
+          ${cells}
+        </tr>`;
+    }).join('');
+  }
+
+  function renderAll() {
+    renderRoles();
+    renderFuncTable();
+    renderDataMatrix();
+  }
+
+  function defaultScopeForRole(code) {
+    if (code === 'AD') return 'A';
+    if (code === 'CBQL' || code === 'LD') return 'T';
+    if (code === 'GV') return 'O';
+    return 'S';
+  }
+
+  // Events: Role selection
+  roleListContainer.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-role-code]');
+    if (!btn) return;
+    selectedRole = btn.dataset.roleCode;
+    renderAll();
+  });
+
+  roleSearchInput.addEventListener('input', renderRoles);
+  groupFilterSelect.addEventListener('change', () => {
+    renderFuncTable();
+    renderDataMatrix();
+  });
+
+  // Events: Tabs
+  document.querySelectorAll('[data-rbac-tab]').forEach((tabBtn) => {
+    tabBtn.addEventListener('click', () => {
+      activeTab = tabBtn.dataset.rbacTab;
+      document.querySelectorAll('[data-rbac-tab]').forEach((b) => {
+        const on = b === tabBtn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      document.getElementById('panelFunc').hidden = activeTab !== 'func';
+      document.getElementById('panelData').hidden = activeTab !== 'data';
+    });
+  });
+
+  // Events: Checkbox & Scope select on Tab 1
+  funcTableBody.addEventListener('change', (e) => {
+    const row = e.target.closest('[data-mod-id]');
+    if (!row) return;
+    const modId = row.dataset.modId;
+    const modMeta = MODULES.find((m) => m.id === modId);
+    const entry = perms[selectedRole][modId];
+
+    if (e.target.matches('[data-perm-idx]')) {
+      const idx = Number(e.target.dataset.permIdx);
+      entry[idx] = e.target.checked;
+
+      // If any write permission is checked, ensure View is checked
+      if (idx > 1 && e.target.checked) entry[1] = true;
+      // If View is unchecked, uncheck all write permissions & set scope to —
+      if (idx === 1 && !e.target.checked) {
+        entry[2] = false;
+        entry[3] = false;
+        entry[4] = false;
+        entry[0] = '—';
+      } else if (entry[1] && entry[0] === '—') {
+        entry[0] = defaultScopeForRole(selectedRole);
+      }
+    } else if (e.target.matches('[data-scope-mod]')) {
+      const newScope = e.target.value;
+      entry[0] = newScope;
+      if (newScope === '—') {
+        entry[1] = false;
+        entry[2] = false;
+        entry[3] = false;
+        entry[4] = false;
+      } else if (!entry[1]) {
+        entry[1] = true;
+      }
+      if (modMeta?.immutableCrud) {
+        entry[2] = false;
+        entry[3] = false;
+        entry[4] = false;
+      }
+    }
+
+    markDirty(true);
+    renderFuncTable();
+    renderDataMatrix();
+  });
+
+  // Events: Click cell on Tab 2 to cycle A -> T -> O -> S -> —
+  dataScopeMatrixBody.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-matrix-role]');
+    if (!btn) return;
+    const rCode = btn.dataset.matrixRole;
+    const modId = btn.dataset.matrixMod;
+    const entry = perms[rCode][modId];
+    const nextIdx = (SCOPE_ORDER.indexOf(entry[0]) + 1) % SCOPE_ORDER.length;
+    const nextScope = SCOPE_ORDER[nextIdx];
+    entry[0] = nextScope;
+
+    if (nextScope === '—') {
+      entry[1] = false; entry[2] = false; entry[3] = false; entry[4] = false;
+    } else if (!entry[1]) {
+      entry[1] = true;
+    }
+
+    markDirty(true);
+    renderFuncTable();
+    renderDataMatrix();
+  });
+
+  // Toggle edit highlight button matching VaiTro.png
+  document.getElementById('btnToggleEdit').addEventListener('click', () => {
+    isEditingHighlight = !isEditingHighlight;
+    matrixCard.classList.toggle('is-editing', isEditingHighlight);
+    showToast(
+      isEditingHighlight
+        ? 'Đã bật chế độ chỉnh sửa trực tiếp ma trận quyền và phạm vi dữ liệu'
+        : 'Đã tắt khung viền chỉnh sửa — nhấn “Lưu cấu hình” để áp dụng thay đổi'
+    );
+  });
+
+  // Save configuration
+  document.getElementById('btnSaveRbac').addEventListener('click', () => {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const stamp = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    lastSavedLabel.textContent = `Cập nhật lần cuối: ${stamp}`;
+    markDirty(false);
+    isEditingHighlight = false;
+    matrixCard.classList.remove('is-editing');
+    const roleObj = roles.find((r) => r.code === selectedRole);
+    showToast(`Đã lưu cấu hình phân quyền RBAC cho vai trò “${roleObj?.name || selectedRole}”`);
+  });
+
+  // Reset default VBS RBAC
+  document.getElementById('btnResetDefault').addEventListener('click', () => {
+    roles = INITIAL_ROLES.map((r) => ({ ...r }));
+    perms = buildDefaultPermissions();
+    selectedRole = 'AD';
+    markDirty(false);
+    renderAll();
+    showToast('Đã khôi phục ma trận 5 vai trò chuẩn RBAC của E-Learning VBS');
+  });
+
+  // Add Role Modal
+  document.getElementById('btnOpenAddRole').addEventListener('click', () => addRoleModal.showModal());
+  document.getElementById('btnCloseAddRole').addEventListener('click', () => addRoleModal.close());
+  document.getElementById('btnCancelAddRole').addEventListener('click', () => addRoleModal.close());
+  addRoleModal.addEventListener('click', (e) => { if (e.target === addRoleModal) addRoleModal.close(); });
+
+  document.getElementById('addRoleForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const rawCode = document.getElementById('newRoleCode').value.trim().toUpperCase().replace(/\s+/g, '');
+    const name = document.getElementById('newRoleName').value.trim();
+    const cloneFrom = document.getElementById('newRoleCloneFrom').value;
+    if (!rawCode || !name) return;
+    if (roles.some((r) => r.code === rawCode)) {
+      showToast(`Mã vai trò “${rawCode}” đã tồn tại trong hệ thống`);
+      return;
+    }
+
+    perms[rawCode] = JSON.parse(JSON.stringify(perms[cloneFrom]));
+    roles.push({
+      code: rawCode,
+      name,
+      count: '0 tài khoản',
+      desc: `Kế thừa từ ${cloneFrom}`,
+      icon: 'shield',
+      core: false
+    });
+    selectedRole = rawCode;
+    markDirty(true);
+    addRoleModal.close();
+    document.getElementById('newRoleCode').value = '';
+    document.getElementById('newRoleName').value = '';
+    renderAll();
+    showToast(`Đã khởi tạo vai trò “${name} (${rawCode})” — vui lòng kiểm tra quyền và Lưu cấu hình`);
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

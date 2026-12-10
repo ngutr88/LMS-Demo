@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhật ký hệ thống (Audit Log) | E-Learning VBS</title>
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/nhat-ky-he-thong.css">
+</head>
+<body data-role="ad" data-page="ad-log">
+
+<div id="loginScreen">
+  <div class="lg-brand">
+    <div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:700">VBS</div><div style="font-weight:700;font-size:17px">E-Learning VBS<div style="font-weight:400;font-size:11.5px;opacity:.8">Hệ thống Quản lý Đào tạo — TKV</div></div></div>
+    <div><div style="font-size:30px;font-weight:700;line-height:1.25;max-width:420px">Nền tảng đào tạo trực tuyến của Trường Quản trị Kinh doanh Vinacomin</div><p style="opacity:.85;margin-top:14px;font-size:14px;max-width:400px">Học mọi lúc mọi nơi · Thi trực tuyến an toàn · Lộ trình theo chức danh.</p></div>
+    <div style="opacity:.6;font-size:12px">© VBS — TKV 2026 · An toàn thông tin cấp độ 2</div>
+  </div>
+  <div class="lg-form">
+    <div class="lg-card">
+      <h1 style="font-size:24px;font-weight:700">Đăng nhập</h1>
+      <p class="muted" style="font-size:13.5px;margin:6px 0 22px">Chào mừng trở lại. Vui lòng đăng nhập để tiếp tục.</p>
+      <button class="btn primary" type="button" style="width:100%;justify-content:center;padding:13px;margin-bottom:16px" onclick="hideLogin()"><svg class="ic sm"><use href="#i-shield"/></svg>Đăng nhập bằng tài khoản AD-Domain (SSO)</button>
+      <div style="display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12px;margin-bottom:16px"><span style="flex:1;height:1px;background:var(--border)"></span>hoặc tài khoản cục bộ<span style="flex:1;height:1px;background:var(--border)"></span></div>
+      <label class="fl">Tên đăng nhập / Email</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-users"/></svg><input value="an.nv@vbs.edu.vn" aria-label="Tên đăng nhập"></div>
+      <label class="fl">Mật khẩu</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-lock"/></svg><input type="password" value="123456" aria-label="Mật khẩu"><svg class="ic sm" style="cursor:pointer"><use href="#i-eye"/></svg></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin:2px 0 18px"><label style="display:flex;align-items:center;gap:6px;color:var(--muted)"><input type="checkbox" checked style="accent-color:var(--brand)">Ghi nhớ đăng nhập</label><a href="#quen-mat-khau" onclick="event.preventDefault()" style="color:var(--brand);font-weight:600">Quên mật khẩu?</a></div>
+      <button class="btn primary" type="button" style="width:100%;justify-content:center;padding:13px" onclick="hideLogin()">Đăng nhập</button>
+      <div class="notice" style="margin-top:18px"><div class="ic-wrap"><svg class="ic sm"><use href="#i-shield"/></svg></div><div style="font-size:12px">Tài khoản cục bộ (ngoài AD) yêu cầu <b>xác thực 2 lớp (MFA)</b>. Máy trong mạng nội bộ ưu tiên đăng nhập AD-Domain.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5l4 2.5-4 2.5z" fill="currentColor"/><path d="M8 21h8"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h5"/></symbol>
+<symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13l-1.5 7L12 18l4.5 2L15 13"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 6.5a3 3 0 0 1 0 5.6"/><path d="M17 15c2 .4 3.5 2 3.5 4.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.5 21a2 2 0 0 1-3 0"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M22 12h-3M5 12H2M18.4 5.6l-2 2M7.6 16.4l-2 2M18.4 18.4l-2-2M7.6 7.6l-2-2"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5V3h4"/><path d="M14 12H3m0 0 4-4m-4 4 4 4"/><path d="M14 8V5h7v14h-7v-3"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.8z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+
+<!-- ===== TOPBAR ===== -->
+<header class="topbar">
+  <button class="hamb" type="button" aria-label="Mở menu điều hướng" onclick="document.body.classList.toggle('nav-open')"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <div class="brand">
+    <img src="../../public/logo-school-round.png" alt="Logo Trường Quản trị Kinh doanh Vinacomin">
+    <div class="bt">E-Learning VBS<small>Hệ thống Quản lý Đào tạo — TKV</small></div>
+  </div>
+  <div class="searchbar"><svg class="ic sm"><use href="#i-search"/></svg><input placeholder="Tìm khóa học, học viên, tài liệu..." aria-label="Tìm kiếm nhanh"></div>
+  <div class="top-right">
+    <div class="role-switch" id="roleSwitch">
+      <button type="button" data-role="hv" data-href="../../index.html">Học viên</button>
+      <button type="button" data-role="gv" data-href="../gv/dashboard-giang-vien.html">Giảng viên / CBQL</button>
+      <button type="button" data-role="ad" data-href="quan-ly-nguoi-dung.html" class="active">Quản trị HT</button>
+      <button type="button" data-role="ld" data-href="../ld/dashboard-lanh-dao.html">Lãnh đạo</button>
+    </div>
+    <button class="iconbtn" id="bellBtn" type="button" aria-label="Thông báo"><svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span></button>
+    <div class="avatar" id="topAvatar" title="Nguyễn Văn An — Quản trị hệ thống">NA</div>
+    <button class="iconbtn" type="button" onclick="showLogin()" title="Đăng nhập / Đăng xuất" aria-label="Đăng nhập hoặc đăng xuất"><svg class="ic"><use href="#i-logout"/></svg></button>
+  </div>
+</header>
+<div class="scrim" onclick="document.body.classList.remove('nav-open')"></div>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <nav class="side-role" data-role="hv">
+    <div class="side-cap">Học tập</div>
+    <a class="nav-item" data-target="hv-dash" data-href="../../index.html"><svg class="ic"><use href="#i-home"/></svg>Trang chủ</a>
+    <a class="nav-item" data-target="hv-courses" data-href="../hv/khoa-hoc-cua-toi.html"><svg class="ic"><use href="#i-book"/></svg>Khóa học của tôi<span class="badge2">4</span></a>
+    <a class="nav-item" data-target="hv-learn" data-href="../hv/hoc-bai-giang.html"><svg class="ic"><use href="#i-play"/></svg>Học bài giảng</a>
+    <a class="nav-item" data-target="hv-essay" data-href="../hv/bai-tu-luan.html"><svg class="ic"><use href="#i-doc"/></svg>Bài tự luận</a>
+    <a class="nav-item" data-target="hv-schedule" data-href="../hv/lich-hoc-thi.html"><svg class="ic"><use href="#i-cal"/></svg>Lịch học &amp; thi</a>
+    <a class="nav-item" data-target="hv-exam" data-href="../hv/lam-bai-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Làm bài thi</a>
+    <a class="nav-item" data-target="hv-result" data-href="../hv/ket-qua-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Kết quả bài thi</a>
+    <div class="side-cap">Tương tác</div>
+    <a class="nav-item" data-target="hv-discussion" data-href="../hv/thao-luan.html"><svg class="ic"><use href="#i-users"/></svg>Thảo luận &amp; hỏi đáp</a>
+    <a class="nav-item" data-target="hv-survey" data-href="../hv/khao-sat.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát</a>
+    <div class="side-cap">Thành tích</div>
+    <a class="nav-item" data-target="hv-cert" data-href="../hv/chung-chi-hoc-vien.html"><svg class="ic"><use href="#i-cert"/></svg>Chứng chỉ</a>
+    <a class="nav-item" data-target="hv-rank" data-href="../hv/xep-hang.html"><svg class="ic"><use href="#i-star"/></svg>Xếp hạng &amp; điểm</a>
+    <div class="side-cap">Tài khoản</div>
+    <a class="nav-item" data-target="hv-profile" data-href="../hv/thong-tin-ca-nhan.html"><svg class="ic"><use href="#i-settings"/></svg>Thông tin cá nhân</a>
+  </nav>
+  <nav class="side-role" data-role="gv">
+    <div class="side-cap">Nghiệp vụ đào tạo</div>
+    <a class="nav-item" data-target="gv-dash" data-href="../gv/dashboard-giang-vien.html"><svg class="ic"><use href="#i-home"/></svg>Tổng quan</a>
+    <a class="nav-item" data-target="gv-classes" data-href="../gv/quan-ly-lop-hoc.html"><svg class="ic"><use href="#i-book"/></svg>Quản lý lớp học</a>
+    <a class="nav-item" data-target="gv-content" data-href="../gv/quan-ly-hoc-lieu.html"><svg class="ic"><use href="#i-video"/></svg>Nội dung &amp; học liệu</a>
+    <a class="nav-item" data-target="gv-exam" data-href="../gv/ngan-hang-de-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Ngân hàng đề thi</a>
+    <a class="nav-item" data-target="gv-proctor" data-href="../gv/giam-sat-thi.html"><svg class="ic"><use href="#i-shield"/></svg>Giám sát thi</a>
+    <a class="nav-item" data-target="gv-examsession" data-href="../gv/ca-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Tổ chức ca thi</a>
+    <a class="nav-item" data-target="gv-grade" data-href="../gv/diem-danh-cham-diem.html"><svg class="ic"><use href="#i-check"/></svg>Điểm danh &amp; chấm điểm</a>
+    <a class="nav-item" data-target="gv-cert" data-href="../gv/quan-ly-chung-chi.html"><svg class="ic"><use href="#i-cert"/></svg>Quản lý chứng chỉ</a>
+    <div class="side-cap">Kế hoạch</div>
+    <a class="nav-item" data-target="gv-plan" data-href="../gv/ke-hoach-dao-tao.html"><svg class="ic"><use href="#i-cal"/></svg>Kế hoạch &amp; nhu cầu</a>
+    <a class="nav-item" data-target="gv-needsurvey" data-href="../gv/khao-sat-nhu-cau.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát nhu cầu</a>
+    <a class="nav-item" data-target="gv-completion" data-href="../gv/xet-hoan-thanh.html"><svg class="ic"><use href="#i-check"/></svg>Xét hoàn thành</a>
+    <a class="nav-item" data-target="gv-cost" data-href="../gv/chi-phi-dao-tao.html"><svg class="ic"><use href="#i-money"/></svg>Chi phí đào tạo</a>
+    <div class="side-cap">Chương trình</div>
+    <a class="nav-item" data-target="gv-instructor" data-href="../gv/quan-ly-giang-vien.html"><svg class="ic"><use href="#i-users"/></svg>Quản lý giảng viên</a>
+    <a class="nav-item" data-target="gv-competency" data-href="../gv/khung-nang-luc.html"><svg class="ic"><use href="#i-target"/></svg>Khung năng lực</a>
+    <a class="nav-item" data-target="gv-program" data-href="../gv/chu-de-chuong-trinh.html"><svg class="ic"><use href="#i-book"/></svg>Chủ đề &amp; chương trình</a>
+  </nav>
+  <nav class="side-role active" data-role="ad">
+    <div class="side-cap">Quản trị hệ thống</div>
+    <a class="nav-item" data-target="ad-report" data-href="bao-cao.html"><svg class="ic"><use href="#i-chart"/></svg>Báo cáo</a>
+    <a class="nav-item" data-target="ad-users" data-href="quan-ly-nguoi-dung.html"><svg class="ic"><use href="#i-users"/></svg>Người dùng<span class="badge2">5k</span></a>
+    <a class="nav-item" data-target="ad-rbac" data-href="phan-quyen.html"><svg class="ic"><use href="#i-shield"/></svg>Phân quyền (RBAC)</a>
+    <a class="nav-item" data-target="ad-catalog" data-href="danh-muc-he-thong.html"><svg class="ic"><use href="#i-list"/></svg>Danh mục hệ thống</a>
+    <div class="side-cap">Cấu hình</div>
+    <a class="nav-item" data-target="ad-config" data-href="thiet-lap-he-thong.html"><svg class="ic"><use href="#i-settings"/></svg>Thiết lập hệ thống</a>
+    <a class="nav-item active" data-target="ad-log" data-href="nhat-ky-he-thong.html"><svg class="ic"><use href="#i-doc"/></svg>Nhật ký (log)</a>
+  </nav>
+  <nav class="side-role" data-role="ld">
+    <div class="side-cap">Báo cáo &amp; phân tích</div>
+    <a class="nav-item" data-target="ld-dash" data-href="../ld/dashboard-lanh-dao.html"><svg class="ic"><use href="#i-chart"/></svg>Dashboard tổng hợp</a>
+    <a class="nav-item" data-target="ld-kpi" data-href="../ld/bao-cao-kpi.html"><svg class="ic"><use href="#i-target"/></svg>KPI đào tạo</a>
+    <a class="nav-item" data-target="ld-unit" data-href="../ld/bao-cao-don-vi.html"><svg class="ic"><use href="#i-users"/></svg>Báo cáo theo đơn vị</a>
+  </nav>
+  <div class="side-foot">Prototype giao diện · v0.2<br>© VBS — TKV 2026</div>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main">
+  <div class="ad-audit-page">
+    <nav class="aud-breadcrumb" aria-label="Đường dẫn điều hướng">
+      <a href="../../index.html">Trang chủ</a>
+      <span class="sep" aria-hidden="true">›</span>
+      <a href="bao-cao.html">Quản trị hệ thống</a>
+      <span class="sep" aria-hidden="true">›</span>
+      <span class="current">Nhật ký hệ thống</span>
+    </nav>
+
+    <header class="aud-header">
+      <div class="aud-header-title">
+        <h1>
+          Nhật ký hệ thống
+          <span class="aud-immutable-tag" title="Nhật ký bất biến chuẩn ATTT Cấp độ 2 — Không cho phép sửa hoặc xóa bản ghi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            Bất biến ATTT Cấp độ 2 (Chỉ đọc)
+          </span>
+        </h1>
+        <p>Theo dõi và kiểm toán toàn bộ hoạt động xác thực, phân quyền, đào tạo, khảo thí &amp; chứng chỉ (Lưu trữ 24 tháng)</p>
+      </div>
+      <div>
+        <button type="button" class="aud-btn" id="btnExportAuditCsv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Xuất file kiểm toán CSV
+        </button>
+      </div>
+    </header>
+
+    <!-- Thẻ thống kê kiểm toán -->
+    <section class="aud-kpi-grid" aria-label="Thống kê bản ghi kiểm toán">
+      <article class="aud-kpi-card">
+        <div class="aud-kpi-info">
+          <span>Tổng bản ghi kiểm toán</span>
+          <strong>5.248</strong>
+          <small>Toàn vẹn chuỗi băm SHA-256</small>
+        </div>
+        <div class="aud-kpi-icon tone-brand" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+      </article>
+      <article class="aud-kpi-card">
+        <div class="aud-kpi-info">
+          <span>Thao tác thành công</span>
+          <strong>5.142</strong>
+          <small>97,98% · Đúng phạm vi RBAC</small>
+        </div>
+        <div class="aud-kpi-icon tone-green" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+      </article>
+      <article class="aud-kpi-card">
+        <div class="aud-kpi-info">
+          <span>Sự kiện cảnh báo</span>
+          <strong>74</strong>
+          <small>Vi phạm quy chế thi / OTP trễ</small>
+        </div>
+        <div class="aud-kpi-icon tone-amber" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+      </article>
+      <article class="aud-kpi-card">
+        <div class="aud-kpi-info">
+          <span>Thất bại / Từ chối truy cập</span>
+          <strong>32</strong>
+          <small>Sai MFA / Chặn truy cập chéo đơn vị</small>
+        </div>
+        <div class="aud-kpi-icon tone-red" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- Khung bảng Nhật ký hệ thống (Chỉ đọc, không có nút Xóa/Sửa) -->
+    <section class="aud-card" aria-label="Bảng nhật ký kiểm toán hệ thống">
+      <div class="aud-toolbar">
+        <div class="aud-date-field">
+          <select id="filterDateRange" aria-label="Khoảng thời gian ghi nhận">
+            <option value="all">04/12/2026 - 10/12/2026</option>
+            <option value="10/12/2026">Hôm nay (10/12/2026)</option>
+            <option value="09/12/2026">Ngày 09/12/2026</option>
+            <option value="08/12/2026">Ngày 08/12/2026</option>
+          </select>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+
+        <select class="aud-select" id="filterCategory" aria-label="Lọc theo nhóm danh mục">
+          <option value="">Tất cả danh mục</option>
+          <option value="Đăng nhập & Xác thực">Đăng nhập &amp; Xác thực</option>
+          <option value="Người dùng & HR-TKV">Người dùng &amp; HR-TKV</option>
+          <option value="Phân quyền (RBAC)">Phân quyền (RBAC)</option>
+          <option value="Lớp học & Học liệu">Lớp học &amp; Học liệu</option>
+          <option value="Khảo thí & Chấm điểm">Khảo thí &amp; Chấm điểm</option>
+          <option value="Chứng chỉ">Chứng chỉ &amp; Hoàn thành</option>
+          <option value="Cấu hình hệ thống">Cấu hình hệ thống</option>
+        </select>
+
+        <select class="aud-select" id="filterActorRole" aria-label="Lọc theo vai trò người thực hiện">
+          <option value="">Tất cả người dùng</option>
+          <option value="AD">Quản trị HT (AD)</option>
+          <option value="CBQL">CBQL Đào tạo (CBQL)</option>
+          <option value="GV">Giảng viên (GV)</option>
+          <option value="HV">Học viên (HV)</option>
+          <option value="LD">Lãnh đạo (LD)</option>
+        </select>
+
+        <select class="aud-select" id="filterResult" aria-label="Lọc theo kết quả">
+          <option value="">Tất cả trạng thái</option>
+          <option value="Thành công">Thành công</option>
+          <option value="Cảnh báo">Cảnh báo</option>
+          <option value="Thất bại">Thất bại</option>
+        </select>
+
+        <div class="aud-search">
+          <input type="search" id="auditSearchInput" placeholder="Tìm kiếm người dùng, đối tượng, IP..." aria-label="Tìm kiếm nhật ký hệ thống">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+
+        <button type="button" class="aud-btn primary" id="btnAuditSearch">Tìm kiếm</button>
+      </div>
+
+      <div class="aud-active-filters" id="auditActiveFilterBar" hidden>
+        <span id="auditFilterSummary">Đang lọc nhật ký kiểm toán</span>
+        <button type="button" class="aud-reset-btn" id="btnResetAuditFilters">Đặt lại bộ lọc</button>
+      </div>
+
+      <div class="aud-table-wrap">
+        <table class="aud-table">
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Người thực hiện</th>
+              <th>Nhóm danh mục</th>
+              <th>Hành động</th>
+              <th>Đối tượng tác động</th>
+              <th>Địa chỉ IP</th>
+              <th>Kết quả</th>
+              <th>Chi tiết</th>
+            </tr>
+          </thead>
+          <tbody id="auditTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="aud-empty" id="auditEmptyState" hidden>
+        <div class="aud-empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </div>
+        <h3>Không có bản ghi nhật ký phù hợp</h3>
+        <p>Không tìm thấy sự kiện kiểm toán nào khớp với bộ lọc hiện tại. Vui lòng điều chỉnh khoảng thời gian hoặc từ khóa tìm kiếm.</p>
+        <button type="button" class="aud-btn primary" id="btnEmptyResetAudit">Đặt lại bộ lọc</button>
+      </div>
+
+      <footer class="aud-footer" id="auditFooter">
+        <div class="aud-page-info" id="auditPageInfo">Hiển thị 1 - 10 trong tổng số 5.248 bản ghi</div>
+        <nav class="aud-pagination" id="auditPagination" aria-label="Phân trang nhật ký hệ thống"></nav>
+      </footer>
+    </section>
+  </div>
+</main>
+
+<!-- Modal Chi tiết Bản ghi Nhật ký Kiểm toán (Chỉ đọc — JSON Diff / IP / User-Agent) -->
+<dialog class="aud-dialog" id="logDetailModal" aria-labelledby="logDetailTitle">
+  <div class="aud-dialog-head">
+    <h2 id="logDetailTitle">Chi tiết bản ghi kiểm toán</h2>
+    <button type="button" class="aud-dialog-close" id="btnCloseLogModal" aria-label="Đóng hộp thoại">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="aud-dialog-body">
+    <div class="aud-readonly-alert">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      <div><strong>Bản ghi kiểm toán bất biến (ATTT Cấp độ 2):</strong> Dữ liệu được ký băm chống chỉnh sửa và lưu trữ tối thiểu 24 tháng. Hệ thống không cung cấp quyền sửa hoặc xóa nhật ký.</div>
+    </div>
+
+    <div class="aud-meta-grid">
+      <div class="aud-meta-item">
+        <span>Mã bản ghi &amp; Thời gian ghi nhận</span>
+        <strong id="mLogIdTime">—</strong>
+      </div>
+      <div class="aud-meta-item">
+        <span>Người thực hiện &amp; Vai trò / Đơn vị</span>
+        <strong id="mLogActor">—</strong>
+      </div>
+      <div class="aud-meta-item">
+        <span>Nhóm danh mục &amp; Hành động</span>
+        <strong id="mLogCatAction">—</strong>
+      </div>
+      <div class="aud-meta-item">
+        <span>Đối tượng tác động</span>
+        <strong id="mLogTarget">—</strong>
+      </div>
+      <div class="aud-meta-item">
+        <span>Địa chỉ IP &amp; Kết quả xử lý</span>
+        <strong id="mLogIpResult">—</strong>
+      </div>
+      <div class="aud-meta-item">
+        <span>Giao thức &amp; Đường dẫn API</span>
+        <code id="mLogEndpoint">—</code>
+      </div>
+      <div class="aud-meta-item full">
+        <span>Trình duyệt / Thiết bị (User-Agent)</span>
+        <code id="mLogUa">—</code>
+      </div>
+      <div class="aud-meta-item full">
+        <span>Mã băm toàn vẹn bản ghi (SHA-256)</span>
+        <code id="mLogHash">—</code>
+      </div>
+    </div>
+
+    <div class="aud-diff-box">
+      <div class="aud-diff-head">
+        <span>Đối chiếu dữ liệu thay đổi (JSON Diff)</span>
+        <button type="button" class="aud-reset-btn" id="btnCopyJson">Sao chép JSON</button>
+      </div>
+      <div class="aud-diff-grid">
+        <div class="aud-diff-col">
+          <h4>Dữ liệu trước thay đổi</h4>
+          <pre id="mJsonBefore">{}</pre>
+        </div>
+        <div class="aud-diff-col">
+          <h4>Dữ liệu sau thay đổi / Kết quả</h4>
+          <pre id="mJsonAfter">{}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="aud-dialog-foot">
+    <button type="button" class="aud-btn primary" id="btnDoneLogModal">Đóng</button>
+  </div>
+</dialog>
+
+<div class="aud-toast" id="auditToast" role="status" aria-live="polite"></div>
+
+<script src="../../js/app.js"></script>
+<script>
+(() => {
+  const AVATAR_COLORS = ['#1c498c', '#1F9D57', '#B4791A', '#2156A3', '#7B3F9E', '#0F766E', '#9A6710', '#D64545'];
+
+  const logs = [
+    {
+      id: 'AUD-20261210-0941',
+      time: '10/12/2026 10:30:15',
+      actor: 'Nguyễn Văn An',
+      username: 'an.nv',
+      role: 'AD',
+      unit: 'Trường QTKD Vinacomin (VBS)',
+      category: 'Đăng nhập & Xác thực',
+      action: 'Đăng nhập SSO',
+      actionTone: 'act-green',
+      target: 'Phiên quản trị AD-Domain',
+      detail: 'Đăng nhập SSO thành công qua miền nội bộ VINACOMIN.LOCAL',
+      ip: '10.24.1.100',
+      result: 'Thành công',
+      endpoint: 'POST /api/v1/auth/sso/ad-callback',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/131.0.0.0 (WAN-TKV)',
+      before: { session: null },
+      after: { session_id: 'sess_984a2f', auth_mode: 'AD-Domain', mfa_verified: true, role: 'AD' }
+    },
+    {
+      id: 'AUD-20261210-0940',
+      time: '10/12/2026 10:26:30',
+      actor: 'Phạm Thị Dung',
+      username: 'dung.pt',
+      role: 'CBQL',
+      unit: 'Phòng Đào tạo — VBS',
+      category: 'Người dùng & HR-TKV',
+      action: 'Cập nhật người dùng',
+      actionTone: 'act-blue',
+      target: 'Học viên Lê Văn Cường (TKV-10482)',
+      detail: 'Cập nhật phân lớp sát hạch ATLĐ cho nhân sự Than Hà Lầm',
+      ip: '10.24.2.101',
+      result: 'Thành công',
+      endpoint: 'PATCH /api/v1/classes/ATLD-HL-08/enrollments',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0',
+      before: { emp_code: 'TKV-10482', enrollment_status: 'CHO_DUYET' },
+      after: { emp_code: 'TKV-10482', enrollment_status: 'DA_DUYET', approved_by: 'dung.pt' }
+    },
+    {
+      id: 'AUD-20261210-0939',
+      time: '10/12/2026 10:20:45',
+      actor: 'Trần Thị Bích',
+      username: 'bich.tt',
+      role: 'GV',
+      unit: 'Khoa Quản trị — VBS',
+      category: 'Lớp học & Học liệu',
+      action: 'Tạo mới học liệu',
+      actionTone: 'act-green',
+      target: 'Khóa học: An toàn lao động hầm lò Nhóm 2',
+      detail: 'Tải lên gói bài giảng chuẩn SCORM 2004 (48,5 MB)',
+      ip: '10.24.2.114',
+      result: 'Thành công',
+      endpoint: 'POST /api/v1/materials/scorm-upload',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0',
+      before: { module_id: 'MOD-ATLD-02', package: null },
+      after: { module_id: 'MOD-ATLD-02', package: 'atld_hamlo_2026_v2.zip', antivirus: 'CLEAN' }
+    },
+    {
+      id: 'AUD-20261210-0938',
+      time: '10/12/2026 10:15:20',
+      actor: 'Nguyễn Văn An',
+      username: 'an.nv',
+      role: 'AD',
+      unit: 'Trường QTKD Vinacomin (VBS)',
+      category: 'Phân quyền (RBAC)',
+      action: 'Phân quyền',
+      actionTone: 'act-purple',
+      target: 'Vai trò: CBQL Đào tạo (CBQL)',
+      detail: 'Cấu hình phạm vi dữ liệu Cây đơn vị (T) cho mô-đun Khung năng lực',
+      ip: '10.24.1.100',
+      result: 'Thành công',
+      endpoint: 'PUT /api/v1/rbac/roles/CBQL/permissions',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/131.0.0.0',
+      before: { role: 'CBQL', module: 'competency_framework', scope: 'O' },
+      after: { role: 'CBQL', module: 'competency_framework', scope: 'T' }
+    },
+    {
+      id: 'AUD-20261210-0937',
+      time: '10/12/2026 09:58:10',
+      actor: 'Đỗ Minh Nam',
+      username: 'nam.dm',
+      role: 'HV',
+      unit: 'Công ty CP Than Cao Sơn',
+      category: 'Khảo thí & Chấm điểm',
+      action: 'Cảnh báo quy chế thi',
+      actionTone: 'act-amber',
+      target: 'Ca thi CATHI-2026-118 (Đề ATLD-04)',
+      detail: 'Hệ thống phát hiện thí sinh chuyển khỏi tab phòng thi (Lần 2/3)',
+      ip: '10.28.14.62',
+      result: 'Cảnh báo',
+      endpoint: 'POST /api/v1/proctoring/events/focus-lost',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0',
+      before: { exam_attempt: 'ATT-88210', violation_count: 1, status: 'IN_PROGRESS' },
+      after: { exam_attempt: 'ATT-88210', violation_count: 2, warning_sent: true, status: 'IN_PROGRESS' }
+    },
+    {
+      id: 'AUD-20261210-0936',
+      time: '10/12/2026 09:45:05',
+      actor: 'Hoàng Văn Em',
+      username: 'hoangvanem.ks',
+      role: 'HV',
+      unit: 'Đối tác ngoài TKV',
+      category: 'Đăng nhập & Xác thực',
+      action: 'Đăng nhập MFA',
+      actionTone: 'act-red',
+      target: 'Tài khoản cục bộ EXT-20045',
+      detail: 'Nhập sai mã OTP 2FA quá 5 lần quy định — Tự động khóa tạm thời 30 phút',
+      ip: '113.190.42.104',
+      result: 'Thất bại',
+      endpoint: 'POST /api/v1/auth/local/verify-mfa',
+      ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) Mobile/15E148',
+      before: { account: 'EXT-20045', failed_mfa: 4, status: 'ACTIVE' },
+      after: { account: 'EXT-20045', failed_mfa: 5, status: 'TEMPORARY_LOCKED' }
+    },
+    {
+      id: 'AUD-20261210-0935',
+      time: '10/12/2026 09:40:22',
+      actor: 'Nguyễn Thị Mai',
+      username: 'mai.nt',
+      role: 'CBQL',
+      unit: 'Công ty CP Than Núi Béo',
+      category: 'Người dùng & HR-TKV',
+      action: 'Truy cập vượt phạm vi',
+      actionTone: 'act-red',
+      target: 'Danh sách học viên Công ty CP Than Hà Lầm',
+      detail: 'DataScopeGuard chặn truy cập chéo đơn vị ngoài cây tổ chức (HTTP 403)',
+      ip: '10.26.8.19',
+      result: 'Thất bại',
+      endpoint: 'GET /api/v1/units/THAN-HA-LAM/learners',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0',
+      before: { actor_unit: 'THAN-NUI-BEO', actor_scope: 'T' },
+      after: { requested_unit: 'THAN-HA-LAM', decision: 'DENY_CROSS_UNIT_IDOR', status_code: 403 }
+    },
+    {
+      id: 'AUD-20261210-0934',
+      time: '10/12/2026 09:30:11',
+      actor: 'Lý Minh Tuấn',
+      username: 'tuan.lm',
+      role: 'AD',
+      unit: 'Trường QTKD Vinacomin (VBS)',
+      category: 'Cấu hình hệ thống',
+      action: 'Cấu hình hệ thống',
+      actionTone: 'act-amber',
+      target: 'Chính sách phiên & ngưỡng điểm đạt mặc định',
+      detail: 'Cập nhật thời gian tự hủy phiên không hoạt động: 30 phút -> 20 phút',
+      ip: '10.24.1.109',
+      result: 'Thành công',
+      endpoint: 'PUT /api/v1/system/security-settings',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/131.0.0.0',
+      before: { idle_timeout_minutes: 30, pass_score_scale10: 5.0 },
+      after: { idle_timeout_minutes: 20, pass_score_scale10: 5.0 }
+    },
+    {
+      id: 'AUD-20261210-0933',
+      time: '10/12/2026 09:25:45',
+      actor: 'Phan Thị Hằng',
+      username: 'hang.pt',
+      role: 'LD',
+      unit: 'Ban Giám hiệu — VBS',
+      category: 'Chứng chỉ',
+      action: 'Xuất báo cáo',
+      actionTone: 'act-blue',
+      target: 'Báo cáo KPI & Chứng chỉ Quý IV/2026',
+      detail: 'Xuất tệp tổng hợp kết quả sát hạch 42 đơn vị thành viên TKV',
+      ip: '10.24.1.18',
+      result: 'Thành công',
+      endpoint: 'GET /api/v1/reports/executive-kpi/export?quarter=2026-Q4',
+      ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15',
+      before: { export_format: 'PDF_SIGNED' },
+      after: { file_id: 'RPT-VBS-2026Q4.pdf', rows_exported: 42 }
+    },
+    {
+      id: 'AUD-20261210-0932',
+      time: '10/12/2026 09:20:33',
+      actor: 'Phạm Thị Dung',
+      username: 'dung.pt',
+      role: 'CBQL',
+      unit: 'Phòng Đào tạo — VBS',
+      category: 'Chứng chỉ',
+      action: 'Phát hành chứng chỉ',
+      actionTone: 'act-green',
+      target: 'Lô chứng chỉ VBS-2026-0810..0854 (45 HV)',
+      detail: 'Phê duyệt xét hoàn thành và cấp chứng chỉ hiệu lực 24 tháng',
+      ip: '10.24.2.101',
+      result: 'Thành công',
+      endpoint: 'POST /api/v1/certificates/batch-issue',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0',
+      before: { class_code: 'ATLD-HL-2026-07', issued_count: 0 },
+      after: { class_code: 'ATLD-HL-2026-07', issued_count: 45, validity_months: 24 }
+    },
+    {
+      id: 'AUD-20261209-0899',
+      time: '09/12/2026 17:15:08',
+      actor: 'Lý Minh Tuấn',
+      username: 'tuan.lm',
+      role: 'AD',
+      unit: 'Trường QTKD Vinacomin (VBS)',
+      category: 'Người dùng & HR-TKV',
+      action: 'Đồng bộ HR-TKV',
+      actionTone: 'act-blue',
+      target: 'Tiến trình đồng bộ nhân sự Tập đoàn (42 đơn vị)',
+      detail: 'Đối soát tự động 4.680 hồ sơ AD-Domain, cập nhật 4 biến động chức danh',
+      ip: '10.24.1.109',
+      result: 'Thành công',
+      endpoint: 'POST /api/v1/integrations/hr-tkv/sync',
+      ua: 'VBS-SyncWorker/2.1 (Internal WAN Scheduler)',
+      before: { synced_profiles: 4676 },
+      after: { synced_profiles: 4680, updated_titles: 4, errors: 0 }
+    },
+    {
+      id: 'AUD-20261209-0895',
+      time: '09/12/2026 16:04:51',
+      actor: 'Vũ Thị Lan',
+      username: 'lan.vt',
+      role: 'GV',
+      unit: 'Trường QTKD Vinacomin (VBS)',
+      category: 'Khảo thí & Chấm điểm',
+      action: 'Chấm điểm tự luận',
+      actionTone: 'act-amber',
+      target: 'Bài tự luận #BTL-2026-412 (Vũ Đình Trọng)',
+      detail: 'Hoàn tất chấm điểm bài tập xử lý sự cố thông gió hầm lò: 8,5/10',
+      ip: '113.190.18.77',
+      result: 'Thành công',
+      endpoint: 'PUT /api/v1/essays/BTL-2026-412/grade',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0',
+      before: { status: 'SUBMITTED', score: null },
+      after: { status: 'GRADED', score: 8.5, graded_by: 'lan.vt' }
+    },
+    {
+      id: 'AUD-20261209-0881',
+      time: '09/12/2026 14:48:19',
+      actor: 'Phạm Thị Dung',
+      username: 'dung.pt',
+      role: 'CBQL',
+      unit: 'Phòng Đào tạo — VBS',
+      category: 'Chứng chỉ',
+      action: 'Thu hồi chứng chỉ',
+      actionTone: 'act-red',
+      target: 'Chứng chỉ VBS-2026-0319',
+      detail: 'Thu hồi để cấp lại do điều chỉnh thông tin ngày sinh từ HR-TKV',
+      ip: '10.24.2.101',
+      result: 'Cảnh báo',
+      endpoint: 'POST /api/v1/certificates/VBS-2026-0319/revoke',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0',
+      before: { cert_no: 'VBS-2026-0319', status: 'VALID' },
+      after: { cert_no: 'VBS-2026-0319', status: 'REVOKED', reason: 'Cấp đổi theo hồ sơ gốc HR-TKV' }
+    },
+    {
+      id: 'AUD-20261209-0874',
+      time: '09/12/2026 11:12:04',
+      actor: 'Đặng Thu Thảo',
+      username: 'thao.dt',
+      role: 'CBQL',
+      unit: 'Công ty Than Dương Huy',
+      category: 'Lớp học & Học liệu',
+      action: 'Ghi danh theo lô',
+      actionTone: 'act-blue',
+      target: 'Lớp QTKD-2026-12 (Quản đốc mỏ hiện đại)',
+      detail: 'Nhập danh sách 28 cán bộ cấp tổ trưởng từ biểu mẫu Excel',
+      ip: '10.31.4.55',
+      result: 'Thành công',
+      endpoint: 'POST /api/v1/classes/QTKD-2026-12/import-excel',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/131.0.0.0',
+      before: { enrolled_count: 12 },
+      after: { enrolled_count: 40, waitlist_count: 0 }
+    },
+    {
+      id: 'AUD-20261209-0860',
+      time: '09/12/2026 09:05:37',
+      actor: 'Nguyễn Văn An',
+      username: 'an.nv',
+      role: 'AD',
+      unit: 'Trường QTKD Vinacomin (VBS)',
+      category: 'Người dùng & HR-TKV',
+      action: 'Khóa tài khoản',
+      actionTone: 'act-red',
+      target: 'Tài khoản Bùi Quốc Anh (TKV-14311)',
+      detail: 'Tạm khóa tài khoản theo phiếu đề nghị nghỉ phép dài hạn từ đơn vị',
+      ip: '10.24.1.100',
+      result: 'Thành công',
+      endpoint: 'PATCH /api/v1/users/TKV-14311/lock',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/131.0.0.0',
+      before: { emp_code: 'TKV-14311', status: 'ACTIVE' },
+      after: { emp_code: 'TKV-14311', status: 'LOCKED', locked_by: 'an.nv' }
+    },
+    {
+      id: 'AUD-20261208-0812',
+      time: '08/12/2026 16:42:10',
+      actor: 'Trịnh Quốc Bảo',
+      username: 'bao.tq',
+      role: 'LD',
+      unit: 'Tổng công ty Điện lực - TKV',
+      category: 'Đăng nhập & Xác thực',
+      action: 'Xem dữ liệu',
+      actionTone: 'act-gray',
+      target: 'Dashboard tiến độ đào tạo khối Điện lực',
+      detail: 'Tra cứu báo cáo tỷ lệ hoàn thành khung năng lực đơn vị trực thuộc (Phạm vi T)',
+      ip: '10.35.1.12',
+      result: 'Thành công',
+      endpoint: 'GET /api/v1/reports/unit-comparison?tree=DIEN-LUC-TKV',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/131.0.0.0',
+      before: { scope_applied: 'T' },
+      after: { unit_root: 'DIEN-LUC-TKV', sub_units_count: 6 }
+    },
+    {
+      id: 'AUD-20261208-0805',
+      time: '08/12/2026 15:19:44',
+      actor: 'Lương Thế Vinh',
+      username: 'vinh.lt',
+      role: 'GV',
+      unit: 'Trường QTKD Vinacomin (VBS)',
+      category: 'Khảo thí & Chấm điểm',
+      action: 'Sinh mã đề thi',
+      actionTone: 'act-green',
+      target: 'Đợt thi Sát hạch Cứu hộ mỏ Quý IV',
+      detail: 'Sinh tự động 4 mã đề xáo trộn từ ngân hàng 180 câu hỏi',
+      ip: '113.190.88.21',
+      result: 'Thành công',
+      endpoint: 'POST /api/v1/exams/generate-variants',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0',
+      before: { exam_bank: 'CHM-2026', variants: 0 },
+      after: { exam_bank: 'CHM-2026', variants: 4, question_count: 40 }
+    },
+    {
+      id: 'AUD-20261208-0798',
+      time: '08/12/2026 13:50:02',
+      actor: 'Phùng Văn Tài',
+      username: 'tai.pv',
+      role: 'HV',
+      unit: 'Đối tác ngoài TKV',
+      category: 'Đăng nhập & Xác thực',
+      action: 'Đăng nhập cục bộ',
+      actionTone: 'act-red',
+      target: 'Tài khoản EXT-20144',
+      detail: 'Từ chối đăng nhập do tài khoản đang ở trạng thái Bị khóa',
+      ip: '14.232.110.58',
+      result: 'Thất bại',
+      endpoint: 'POST /api/v1/auth/local/login',
+      ua: 'Mozilla/5.0 (Linux; Android 14) Chrome/130.0.0.0 Mobile',
+      before: { account: 'EXT-20144', status: 'LOCKED' },
+      after: { login_result: 'REJECTED_ACCOUNT_LOCKED' }
+    },
+    {
+      id: 'AUD-20261208-0784',
+      time: '08/12/2026 10:22:18',
+      actor: 'Tạ Văn Kiên',
+      username: 'kien.tv',
+      role: 'CBQL',
+      unit: 'Công ty CP Cơ khí Hòn Gai',
+      category: 'Lớp học & Học liệu',
+      action: 'Đề xuất mở lớp',
+      actionTone: 'act-blue',
+      target: 'Kế hoạch bồi dưỡng Nâng bậc thợ Cơ khí 2027',
+      detail: 'Gửi đề xuất mở 3 lớp thực hành kết hợp (Blended) về Phòng Đào tạo VBS',
+      ip: '10.29.3.40',
+      result: 'Thành công',
+      endpoint: 'POST /api/v1/training-plans/proposals',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0',
+      before: { proposal_status: 'DRAFT' },
+      after: { proposal_id: 'DX-CKHG-2027-01', proposal_status: 'SUBMITTED_TO_VBS' }
+    },
+    {
+      id: 'AUD-20261208-0771',
+      time: '08/12/2026 08:30:00',
+      actor: 'Lê Văn Cường',
+      username: 'cuong.lv',
+      role: 'HV',
+      unit: 'Công ty CP Than Hà Lầm',
+      category: 'Khảo thí & Chấm điểm',
+      action: 'Nộp bài kiểm tra',
+      actionTone: 'act-amber',
+      target: 'Bài kiểm tra An toàn điện hầm lò — Đề 02',
+      detail: 'Hoàn thành 30/30 câu trắc nghiệm, hệ thống chấm tự động đạt 9,0/10',
+      ip: '10.25.11.88',
+      result: 'Thành công',
+      endpoint: 'POST /api/v1/exam-attempts/ATT-87904/submit',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0',
+      before: { answered: 30, status: 'IN_PROGRESS' },
+      after: { answered: 30, status: 'SUBMITTED', auto_score: 9.0 }
+    },
+    {
+      id: 'AUD-20261207-0740',
+      time: '07/12/2026 15:10:29',
+      actor: 'Trần Thị Bích',
+      username: 'bich.tt',
+      role: 'GV',
+      unit: 'Khoa Quản trị — VBS',
+      category: 'Lớp học & Học liệu',
+      action: 'Điểm danh QR',
+      actionTone: 'act-green',
+      target: 'Lớp QTKD-2026-09 — Buổi học trực tiếp số 3',
+      detail: 'Chốt sổ điểm danh QR: 34 có mặt, 1 đi muộn, 0 vắng',
+      ip: '10.24.2.114',
+      result: 'Thành công',
+      endpoint: 'POST /api/v1/attendance/sessions/SES-903/finalize',
+      ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0',
+      before: { session: 'SES-903', finalized: false },
+      after: { session: 'SES-903', finalized: true, present: 34, late: 1 }
+    },
+    {
+      id: 'AUD-20261206-0712',
+      time: '06/12/2026 09:14:52',
+      actor: 'Ngô Quang Huy',
+      username: 'huy.nq',
+      role: 'HV',
+      unit: 'Công ty Than Mạo Khê',
+      category: 'Khảo thí & Chấm điểm',
+      action: 'Khôi phục phiên thi',
+      actionTone: 'act-amber',
+      target: 'Ca thi CATHI-2026-105',
+      detail: 'Tự động đồng bộ bù 24 đáp án từ bộ đệm sau 18 giây gián đoạn mạng 4G',
+      ip: '10.32.7.91',
+      result: 'Cảnh báo',
+      endpoint: 'POST /api/v1/exam-attempts/ATT-87112/resync',
+      ua: 'Mozilla/5.0 (Linux; Android 13) Chrome/130.0.0.0 Mobile',
+      before: { synced_answers: 18, connection: 'RECONNECTING' },
+      after: { synced_answers: 24, connection: 'RESTORED', data_loss: false }
+    }
+  ];
+
+  const BASE_TOTAL_RECORDS = 5248;
+  const PAGE_SIZE = 10;
+  let currentPage = 1;
+  let activeModalLog = null;
+
+  const tbody = document.getElementById('auditTableBody');
+  const emptyState = document.getElementById('auditEmptyState');
+  const footer = document.getElementById('auditFooter');
+  const pageInfo = document.getElementById('auditPageInfo');
+  const pagination = document.getElementById('auditPagination');
+
+  const filterDateRange = document.getElementById('filterDateRange');
+  const filterCategory = document.getElementById('filterCategory');
+  const filterActorRole = document.getElementById('filterActorRole');
+  const filterResult = document.getElementById('filterResult');
+  const searchInput = document.getElementById('auditSearchInput');
+  const activeFilterBar = document.getElementById('auditActiveFilterBar');
+  const filterSummary = document.getElementById('auditFilterSummary');
+  const logDetailModal = document.getElementById('logDetailModal');
+  const toastEl = document.getElementById('auditToast');
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3600);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getInitials(name) {
+    const parts = name.trim().split(/\s+/);
+    return parts.length === 1
+      ? parts[0].slice(0, 2).toUpperCase()
+      : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function normalizeVi(s) {
+    return (s || '').toLocaleLowerCase('vi').trim();
+  }
+
+  function stripDiacritics(s) {
+    return normalizeVi(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  }
+
+  function computePseudoSha256(seed) {
+    let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+    for (let i = 0; i < seed.length; i++) {
+      const c = seed.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+      h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b) >>> 0;
+    }
+    const hex = (n) => n.toString(16).padStart(8, '0');
+    return `${hex(h1)}${hex(h2)}${hex(h1 ^ 0xa5a55a5a)}${hex(h2 ^ 0x3c6ef372)}${hex(h1 + h2 >>> 0)}${hex(h2 ^ h1)}${hex(h1 ^ 0x1c498c00)}${hex(h2 ^ 0xd99a2b00)}`;
+  }
+
+  function hasActiveFilter() {
+    return Boolean(
+      filterDateRange.value !== 'all' ||
+      filterCategory.value ||
+      filterActorRole.value ||
+      filterResult.value ||
+      normalizeVi(searchInput.value)
+    );
+  }
+
+  function getFilteredLogs() {
+    const q = normalizeVi(searchInput.value);
+    const qPlain = stripDiacritics(searchInput.value);
+
+    return logs.filter((item) => {
+      if (filterDateRange.value !== 'all' && !item.time.startsWith(filterDateRange.value)) return false;
+      if (filterCategory.value && item.category !== filterCategory.value) return false;
+      if (filterActorRole.value && item.role !== filterActorRole.value) return false;
+      if (filterResult.value && item.result !== filterResult.value) return false;
+      if (q) {
+        const fullText = `${item.id} ${item.time} ${item.actor} ${item.username} ${item.unit} ${item.category} ${item.action} ${item.target} ${item.detail} ${item.ip}`;
+        if (!normalizeVi(fullText).includes(q) && !stripDiacritics(fullText).includes(qPlain)) return false;
+      }
+      return true;
+    });
+  }
+
+  function resultBadgeClass(res) {
+    if (res === 'Thành công') return 'res-ok';
+    if (res === 'Cảnh báo') return 'res-warn';
+    return 'res-fail';
+  }
+
+  function renderLogs() {
+    const filtered = getFilteredLogs();
+    const active = hasActiveFilter();
+
+    activeFilterBar.hidden = !active;
+    if (active) {
+      const parts = [];
+      if (filterDateRange.value !== 'all') parts.push(`Ngày: ${filterDateRange.value}`);
+      if (filterCategory.value) parts.push(`Danh mục: ${filterCategory.value}`);
+      if (filterActorRole.value) parts.push(`Vai trò: ${filterActorRole.value}`);
+      if (filterResult.value) parts.push(`Kết quả: ${filterResult.value}`);
+      if (searchInput.value.trim()) parts.push(`Từ khóa: “${searchInput.value.trim()}”`);
+      filterSummary.textContent = `Đang hiển thị ${filtered.length} bản ghi khớp điều kiện (${parts.join(' · ')})`;
+    }
+
+    if (!filtered.length) {
+      tbody.innerHTML = '';
+      emptyState.hidden = false;
+      footer.style.display = 'none';
+      return;
+    }
+
+    emptyState.hidden = true;
+    footer.style.display = 'flex';
+
+    const realTotalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    const displayTotal = active ? filtered.length : BASE_TOTAL_RECORDS;
+    const displayTotalPages = active ? realTotalPages : Math.ceil(BASE_TOTAL_RECORDS / PAGE_SIZE);
+
+    if (currentPage > displayTotalPages) currentPage = 1;
+
+    const slicePage = currentPage <= realTotalPages ? currentPage : realTotalPages;
+    const startIdx = (slicePage - 1) * PAGE_SIZE;
+    const pageRows = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+    const fromNum = (currentPage - 1) * PAGE_SIZE + 1;
+    const toNum = active
+      ? Math.min(currentPage * PAGE_SIZE, filtered.length)
+      : Math.min(currentPage * PAGE_SIZE, BASE_TOTAL_RECORDS);
+
+    pageInfo.textContent = `Hiển thị ${fromNum.toLocaleString('vi-VN')} - ${toNum.toLocaleString('vi-VN')} trong tổng số ${displayTotal.toLocaleString('vi-VN')} bản ghi`;
+
+    tbody.innerHTML = pageRows.map((item, index) => {
+      const color = AVATAR_COLORS[(startIdx + index) % AVATAR_COLORS.length];
+      return `
+        <tr data-log-id="${item.id}" title="Nhấn để xem chi tiết bản ghi kiểm toán ${item.id}">
+          <td class="aud-time">${escapeHtml(item.time)}</td>
+          <td>
+            <div class="aud-actor">
+              <span class="aud-avatar" style="background:${color}">${getInitials(item.actor)}</span>
+              <div class="aud-actor-meta">
+                <strong>${escapeHtml(item.actor)} <span style="font-weight:400;color:var(--muted)">(${escapeHtml(item.username)})</span></strong>
+                <small>${escapeHtml(item.role)} · ${escapeHtml(item.unit)}</small>
+              </div>
+            </div>
+          </td>
+          <td><span class="aud-category-tag">${escapeHtml(item.category)}</span></td>
+          <td><span class="act-pill ${item.actionTone}">${escapeHtml(item.action)}</span></td>
+          <td>
+            <div class="aud-target">
+              <strong>${escapeHtml(item.target)}</strong>
+              <small>${escapeHtml(item.detail)}</small>
+            </div>
+          </td>
+          <td class="aud-ip">${escapeHtml(item.ip)}</td>
+          <td><span class="res-pill ${resultBadgeClass(item.result)}">${escapeHtml(item.result)}</span></td>
+          <td>
+            <button type="button" class="aud-view-btn" data-open-log="${item.id}" aria-label="Xem chi tiết bản ghi ${item.id}" title="Xem chi tiết kiểm toán">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </td>
+        </tr>`;
+    }).join('');
+
+    renderPagination(displayTotalPages);
+  }
+
+  function renderPagination(totalPages) {
+    const html = [];
+    html.push(`<button type="button" class="aud-page-btn" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''} aria-label="Trang trước">‹</button>`);
+
+    const pages = totalPages <= 6
+      ? Array.from({ length: totalPages }, (_, i) => i + 1)
+      : [1, 2, 3, '...', totalPages];
+
+    if (totalPages > 6 && currentPage > 3 && currentPage < totalPages) {
+      pages.splice(0, pages.length, 1, '...', currentPage, '...', totalPages);
+    }
+
+    pages.forEach((p) => {
+      if (p === '...') {
+        html.push('<span class="aud-page-ellipsis">…</span>');
+      } else {
+        html.push(`<button type="button" class="aud-page-btn ${p === currentPage ? 'active' : ''}" data-page="${p}">${p}</button>`);
+      }
+    });
+
+    html.push(`<button type="button" class="aud-page-btn" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''} aria-label="Trang tiếp">›</button>`);
+    pagination.innerHTML = html.join('');
+  }
+
+  function openLogDetail(logId) {
+    const item = logs.find((l) => l.id === logId);
+    if (!item) return;
+    activeModalLog = item;
+
+    document.getElementById('mLogIdTime').textContent = `${item.id} · ${item.time}`;
+    document.getElementById('mLogActor').textContent = `${item.actor} (${item.username}) — ${item.role} · ${item.unit}`;
+    document.getElementById('mLogCatAction').textContent = `${item.category} › ${item.action}`;
+    document.getElementById('mLogTarget').textContent = `${item.target} (${item.detail})`;
+    document.getElementById('mLogIpResult').textContent = `${item.ip} · Kết quả: ${item.result}`;
+    document.getElementById('mLogEndpoint').textContent = item.endpoint;
+    document.getElementById('mLogUa').textContent = item.ua;
+    document.getElementById('mLogHash').textContent = `sha256:${computePseudoSha256(item.id + item.time + item.ip)}`;
+    document.getElementById('mJsonBefore').textContent = JSON.stringify(item.before, null, 2);
+    document.getElementById('mJsonAfter').textContent = JSON.stringify(item.after, null, 2);
+
+    logDetailModal.showModal();
+  }
+
+  tbody.addEventListener('click', (e) => {
+    const row = e.target.closest('[data-log-id]');
+    if (!row) return;
+    openLogDetail(row.dataset.logId);
+  });
+
+  pagination.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-page]');
+    if (!btn || btn.disabled) return;
+    currentPage = Number(btn.dataset.page);
+    renderLogs();
+  });
+
+  function resetFilters() {
+    filterDateRange.value = 'all';
+    filterCategory.value = '';
+    filterActorRole.value = '';
+    filterResult.value = '';
+    searchInput.value = '';
+    currentPage = 1;
+    renderLogs();
+  }
+
+  [filterDateRange, filterCategory, filterActorRole, filterResult].forEach((el) => {
+    el.addEventListener('change', () => { currentPage = 1; renderLogs(); });
+  });
+  searchInput.addEventListener('input', () => { currentPage = 1; renderLogs(); });
+  document.getElementById('btnAuditSearch').addEventListener('click', () => { currentPage = 1; renderLogs(); });
+  document.getElementById('btnResetAuditFilters').addEventListener('click', resetFilters);
+  document.getElementById('btnEmptyResetAudit').addEventListener('click', resetFilters);
+
+  // Close modal
+  document.getElementById('btnCloseLogModal').addEventListener('click', () => logDetailModal.close());
+  document.getElementById('btnDoneLogModal').addEventListener('click', () => logDetailModal.close());
+  logDetailModal.addEventListener('click', (e) => { if (e.target === logDetailModal) logDetailModal.close(); });
+
+  // Copy JSON payload
+  document.getElementById('btnCopyJson').addEventListener('click', () => {
+    if (!activeModalLog) return;
+    const payload = JSON.stringify({
+      audit_id: activeModalLog.id,
+      timestamp: activeModalLog.time,
+      actor: activeModalLog.username,
+      ip: activeModalLog.ip,
+      before: activeModalLog.before,
+      after: activeModalLog.after
+    }, null, 2);
+    navigator.clipboard?.writeText(payload);
+    showToast(`Đã sao chép dữ liệu JSON bản ghi ${activeModalLog.id}`);
+  });
+
+  // Export Audit CSV
+  document.getElementById('btnExportAuditCsv').addEventListener('click', () => {
+    const filtered = getFilteredLogs();
+    const header = ['Mã bản ghi', 'Thời gian', 'Người thực hiện', 'Tài khoản', 'Vai trò', 'Đơn vị', 'Nhóm danh mục', 'Hành động', 'Đối tượng tác động', 'Chi tiết', 'Địa chỉ IP', 'Kết quả'];
+    const rows = filtered.map((l) => [
+      l.id, l.time, `"${l.actor}"`, l.username, l.role, `"${l.unit}"`, `"${l.category}"`, `"${l.action}"`, `"${l.target}"`, `"${l.detail}"`, l.ip, l.result
+    ].join(','));
+    const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Nhat_Ky_Kiem_Toan_ATTT_VBS_TKV.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`Đã xuất ${filtered.length} bản ghi kiểm toán ra tệp CSV chuẩn UTF-8`);
+  });
+
+  renderLogs();
+})();
+</script>
+</body>
+</html>

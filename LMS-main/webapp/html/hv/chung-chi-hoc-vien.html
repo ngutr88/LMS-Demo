@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiến độ, Kết quả &amp; Chứng chỉ | E-Learning VBS</title>
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/chung-chi-hoc-vien.css">
+</head>
+<body data-role="hv" data-page="hv-cert">
+
+<div id="loginScreen">
+  <div class="lg-brand">
+    <div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:700">VBS</div><div style="font-weight:700;font-size:17px">E-Learning VBS<div style="font-weight:400;font-size:11.5px;opacity:.8">Hệ thống Quản lý Đào tạo — TKV</div></div></div>
+    <div><div style="font-size:30px;font-weight:700;line-height:1.25;max-width:420px">Nền tảng đào tạo trực tuyến của Trường Quản trị Kinh doanh Vinacomin</div><p style="opacity:.85;margin-top:14px;font-size:14px;max-width:400px">Học mọi lúc mọi nơi · Thi trực tuyến an toàn · Lộ trình theo chức danh.</p></div>
+    <div style="opacity:.6;font-size:12px">© VBS — TKV 2026 · An toàn thông tin cấp độ 2</div>
+  </div>
+  <div class="lg-form">
+    <div class="lg-card">
+      <h1 style="font-size:24px;font-weight:700">Đăng nhập</h1>
+      <p class="muted" style="font-size:13.5px;margin:6px 0 22px">Chào mừng trở lại. Vui lòng đăng nhập để tiếp tục.</p>
+      <button class="btn primary" style="width:100%;justify-content:center;padding:13px;margin-bottom:16px" onclick="hideLogin()"><svg class="ic sm"><use href="#i-shield"/></svg>Đăng nhập bằng tài khoản AD-Domain (SSO)</button>
+      <div style="display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12px;margin-bottom:16px"><span style="flex:1;height:1px;background:var(--border)"></span>hoặc tài khoản cục bộ<span style="flex:1;height:1px;background:var(--border)"></span></div>
+      <label class="fl">Tên đăng nhập / Email</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-users"/></svg><input value="an.nv@vbs.edu.vn"></div>
+      <label class="fl">Mật khẩu</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-lock"/></svg><input type="password" value="123456"><svg class="ic sm" style="cursor:pointer"><use href="#i-eye"/></svg></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin:2px 0 18px"><label style="display:flex;align-items:center;gap:6px;color:var(--muted)"><input type="checkbox" checked style="accent-color:var(--brand)">Ghi nhớ đăng nhập</label><a style="color:var(--brand);font-weight:600">Quên mật khẩu?</a></div>
+      <button class="btn primary" style="width:100%;justify-content:center;padding:13px" onclick="hideLogin()">Đăng nhập</button>
+      <div class="notice" style="margin-top:18px"><div class="ic-wrap"><svg class="ic sm"><use href="#i-shield"/></svg></div><div style="font-size:12px">Tài khoản cục bộ (ngoài AD) yêu cầu <b>xác thực 2 lớp (MFA)</b>. Máy trong mạng nội bộ ưu tiên đăng nhập AD-Domain.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5l4 2.5-4 2.5z" fill="currentColor"/><path d="M8 21h8"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h5"/></symbol>
+<symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13l-1.5 7L12 18l4.5 2L15 13"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 6.5a3 3 0 0 1 0 5.6"/><path d="M17 15c2 .4 3.5 2 3.5 4.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.5 21a2 2 0 0 1-3 0"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M22 12h-3M5 12H2M18.4 5.6l-2 2M7.6 16.4l-2 2M18.4 18.4l-2-2M7.6 7.6l-2-2"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5V3h4"/><path d="M14 12H3m0 0 4-4m-4 4 4 4"/><path d="M14 8V5h7v14h-7v-3"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.8z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+
+<!-- ===== TOPBAR ===== -->
+<header class="topbar">
+  <button class="hamb" type="button" aria-label="Mở menu điều hướng" onclick="document.body.classList.toggle('nav-open')"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <div class="brand">
+    <img src="../../public/logo-school-round.png" alt="VBS">
+    <div class="bt">E-Learning VBS<small>Hệ thống Quản lý Đào tạo — TKV</small></div>
+  </div>
+  <div class="searchbar"><svg class="ic sm"><use href="#i-search"/></svg><input placeholder="Tìm khóa học, học viên, tài liệu..."></div>
+  <div class="top-right">
+    <div class="role-switch" id="roleSwitch">
+      <button data-role="hv" data-href="../../index.html" class="active">Học viên</button>
+      <button data-role="gv" data-href="../gv/dashboard-giang-vien.html">Giảng viên / CBQL</button>
+      <button data-role="ad" data-href="../ad/quan-ly-nguoi-dung.html">Quản trị HT</button>
+      <button data-role="ld" data-href="../ld/dashboard-lanh-dao.html">Lãnh đạo</button>
+    </div>
+    <button class="iconbtn" id="bellBtn" type="button" aria-label="Thông báo"><svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span></button>
+    <div class="avatar" id="topAvatar">NA</div>
+    <button class="iconbtn" type="button" onclick="showLogin()" title="Đăng nhập / Đăng xuất" aria-label="Đăng nhập hoặc đăng xuất"><svg class="ic"><use href="#i-logout"/></svg></button>
+  </div>
+</header>
+<div class="scrim" onclick="document.body.classList.remove('nav-open')"></div>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <nav class="side-role active" data-role="hv">
+    <div class="side-cap">Học tập</div>
+    <a class="nav-item" data-target="hv-dash" data-href="../../index.html"><svg class="ic"><use href="#i-home"/></svg>Trang chủ</a>
+    <a class="nav-item" data-target="hv-courses" data-href="khoa-hoc-cua-toi.html"><svg class="ic"><use href="#i-book"/></svg>Khóa học của tôi<span class="badge2">4</span></a>
+    <a class="nav-item" data-target="hv-learn" data-href="hoc-bai-giang.html"><svg class="ic"><use href="#i-play"/></svg>Học bài giảng</a>
+    <a class="nav-item" data-target="hv-essay" data-href="bai-tu-luan.html"><svg class="ic"><use href="#i-doc"/></svg>Bài tự luận</a>
+    <a class="nav-item" data-target="hv-schedule" data-href="lich-hoc-thi.html"><svg class="ic"><use href="#i-cal"/></svg>Lịch học &amp; thi</a>
+    <a class="nav-item" data-target="hv-exam" data-href="lam-bai-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Làm bài thi</a>
+    <a class="nav-item" data-target="hv-result" data-href="ket-qua-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Kết quả bài thi</a>
+    <div class="side-cap">Tương tác</div>
+    <a class="nav-item" data-target="hv-discussion" data-href="thao-luan.html"><svg class="ic"><use href="#i-users"/></svg>Thảo luận &amp; hỏi đáp</a>
+    <a class="nav-item" data-target="hv-survey" data-href="khao-sat.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát</a>
+    <div class="side-cap">Thành tích</div>
+    <a class="nav-item active" data-target="hv-cert" data-href="chung-chi-hoc-vien.html"><svg class="ic"><use href="#i-cert"/></svg>Chứng chỉ</a>
+    <a class="nav-item" data-target="hv-rank" data-href="xep-hang.html"><svg class="ic"><use href="#i-star"/></svg>Xếp hạng &amp; điểm</a>
+    <div class="side-cap">Tài khoản</div>
+    <a class="nav-item" data-target="hv-profile" data-href="thong-tin-ca-nhan.html"><svg class="ic"><use href="#i-settings"/></svg>Thông tin cá nhân</a>
+  </nav>
+  <nav class="side-role" data-role="gv">
+    <div class="side-cap">Nghiệp vụ đào tạo</div>
+    <a class="nav-item" data-target="gv-dash" data-href="../gv/dashboard-giang-vien.html"><svg class="ic"><use href="#i-home"/></svg>Tổng quan</a>
+    <a class="nav-item" data-target="gv-classes" data-href="../gv/quan-ly-lop-hoc.html"><svg class="ic"><use href="#i-book"/></svg>Quản lý lớp học</a>
+    <a class="nav-item" data-target="gv-content" data-href="../gv/quan-ly-hoc-lieu.html"><svg class="ic"><use href="#i-video"/></svg>Nội dung &amp; học liệu</a>
+    <a class="nav-item" data-target="gv-exam" data-href="../gv/ngan-hang-de-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Ngân hàng đề thi</a>
+    <a class="nav-item" data-target="gv-proctor" data-href="../gv/giam-sat-thi.html"><svg class="ic"><use href="#i-shield"/></svg>Giám sát thi</a>
+    <a class="nav-item" data-target="gv-examsession" data-href="../gv/ca-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Tổ chức ca thi</a>
+    <a class="nav-item" data-target="gv-grade" data-href="../gv/diem-danh-cham-diem.html"><svg class="ic"><use href="#i-check"/></svg>Điểm danh &amp; chấm điểm</a>
+    <a class="nav-item" data-target="gv-cert" data-href="../gv/quan-ly-chung-chi.html"><svg class="ic"><use href="#i-cert"/></svg>Quản lý chứng chỉ</a>
+    <div class="side-cap">Kế hoạch</div>
+    <a class="nav-item" data-target="gv-plan" data-href="../gv/ke-hoach-dao-tao.html"><svg class="ic"><use href="#i-cal"/></svg>Kế hoạch &amp; nhu cầu</a>
+    <a class="nav-item" data-target="gv-needsurvey" data-href="../gv/khao-sat-nhu-cau.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát nhu cầu</a>
+    <a class="nav-item" data-target="gv-completion" data-href="../gv/xet-hoan-thanh.html"><svg class="ic"><use href="#i-check"/></svg>Xét hoàn thành</a>
+    <a class="nav-item" data-target="gv-cost" data-href="../gv/chi-phi-dao-tao.html"><svg class="ic"><use href="#i-money"/></svg>Chi phí đào tạo</a>
+    <div class="side-cap">Chương trình</div>
+    <a class="nav-item" data-target="gv-instructor" data-href="../gv/quan-ly-giang-vien.html"><svg class="ic"><use href="#i-users"/></svg>Quản lý giảng viên</a>
+    <a class="nav-item" data-target="gv-competency" data-href="../gv/khung-nang-luc.html"><svg class="ic"><use href="#i-target"/></svg>Khung năng lực</a>
+    <a class="nav-item" data-target="gv-program" data-href="../gv/chu-de-chuong-trinh.html"><svg class="ic"><use href="#i-book"/></svg>Chủ đề &amp; chương trình</a>
+  </nav>
+  <nav class="side-role" data-role="ad">
+    <div class="side-cap">Quản trị hệ thống</div>
+    <a class="nav-item" data-target="ad-users" data-href="../ad/quan-ly-nguoi-dung.html"><svg class="ic"><use href="#i-users"/></svg>Người dùng<span class="badge2">5k</span></a>
+    <a class="nav-item" data-target="ad-rbac" data-href="../ad/phan-quyen.html"><svg class="ic"><use href="#i-shield"/></svg>Phân quyền (RBAC)</a>
+    <a class="nav-item" data-target="ad-catalog" data-href="../ad/danh-muc-he-thong.html"><svg class="ic"><use href="#i-list"/></svg>Danh mục hệ thống</a>
+    <div class="side-cap">Cấu hình</div>
+    <a class="nav-item" data-target="ad-config" data-href="../ad/thiet-lap-he-thong.html"><svg class="ic"><use href="#i-settings"/></svg>Thiết lập hệ thống</a>
+    <a class="nav-item" data-target="ad-log" data-href="../ad/nhat-ky-he-thong.html"><svg class="ic"><use href="#i-doc"/></svg>Nhật ký (log)</a>
+  </nav>
+  <nav class="side-role" data-role="ld">
+    <div class="side-cap">Báo cáo &amp; phân tích</div>
+    <a class="nav-item" data-target="ld-dash" data-href="../ld/dashboard-lanh-dao.html"><svg class="ic"><use href="#i-chart"/></svg>Dashboard tổng hợp</a>
+    <a class="nav-item" data-target="ld-kpi" data-href="../ld/bao-cao-kpi.html"><svg class="ic"><use href="#i-target"/></svg>KPI đào tạo</a>
+    <a class="nav-item" data-target="ld-unit" data-href="../ld/bao-cao-don-vi.html"><svg class="ic"><use href="#i-users"/></svg>Báo cáo theo đơn vị</a>
+  </nav>
+  <div class="side-foot">Prototype giao diện · v0.2<br>© VBS — TKV 2026</div>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main">
+  <div class="cert-page">
+    <!-- Breadcrumb theo Mockup TienDovaKetQua_ChungChi.png -->
+    <nav class="cert-crumb" aria-label="Đường dẫn trang">
+      <a href="../../index.html">Học tập</a>
+      <span>›</span>
+      <span>Tiến độ &amp; kết quả học tập</span>
+      <span>›</span>
+      <strong id="crumbCurrentTab">Chứng chỉ</strong>
+    </nav>
+
+    <header class="cert-heading">
+      <h1 id="pageMainTitle">Chứng chỉ</h1>
+      <p id="pageMainSub">Quản lý và theo dõi các chứng chỉ đào tạo, sát hạch bạn đã đạt được tại VBS — TKV.</p>
+    </header>
+
+    <!-- 4 Thẻ KPI Tổng quan (đồng bộ theo từng Tab) -->
+    <section class="kpi-grid" id="kpiGrid" aria-label="Chỉ số tổng hợp"></section>
+
+    <!-- Thanh Tab Tiến độ & Kết quả + Ô tìm kiếm / Bộ lọc trên cùng hàng theo Mockup -->
+    <div class="progress-nav-bar">
+      <div class="progress-tabs" role="tablist" aria-label="Phân mục Tiến độ và Kết quả">
+        <button class="prog-tab" type="button" role="tab" aria-selected="false" data-main-tab="works">Kết quả bài làm</button>
+        <button class="prog-tab" type="button" role="tab" aria-selected="false" data-main-tab="attendance">Điểm danh</button>
+        <button class="prog-tab" type="button" role="tab" aria-selected="false" data-main-tab="exams">Kết quả thi</button>
+        <button class="prog-tab is-active" type="button" role="tab" aria-selected="true" data-main-tab="certs">Chứng chỉ</button>
+      </div>
+
+      <div class="cert-top-controls" id="certTopControls">
+        <label class="cert-search-box">
+          <svg class="ic sm"><use href="#i-search"/></svg>
+          <input id="certSearchInput" type="search" placeholder="Tìm kiếm chứng chỉ, mã VBS...">
+        </label>
+        <label class="cert-filter-select" aria-label="Bộ lọc trạng thái chứng chỉ">
+          <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg>
+          <select id="certStatusSelect">
+            <option value="all">Bộ lọc: Tất cả</option>
+            <option value="valid">Còn hiệu lực</option>
+            <option value="expiring">Sắp hết hạn</option>
+            <option value="expired">Hết hạn</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4 (MẶC ĐỊNH): CHỨNG CHỈ ==================== -->
+    <section class="tab-section" id="tabCerts" aria-label="Danh sách và xem trước chứng chỉ">
+      <div class="cert-workspace">
+        <!-- Cột trái: Bảng Danh sách chứng chỉ -->
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2>Danh sách chứng chỉ</h2>
+            <div class="status-pills" role="group" aria-label="Lọc nhanh theo hiệu lực">
+              <button class="status-pill-btn is-active" type="button" data-status-pill="all">Tất cả (10)</button>
+              <button class="status-pill-btn" type="button" data-status-pill="valid">Còn hiệu lực (7)</button>
+              <button class="status-pill-btn" type="button" data-status-pill="expiring">Sắp hết hạn (2)</button>
+              <button class="status-pill-btn" type="button" data-status-pill="expired">Hết hạn (1)</button>
+            </div>
+          </div>
+
+          <div class="cert-table-wrap" id="certTableWrap">
+            <table class="cert-table">
+              <thead>
+                <tr>
+                  <th>Tên chứng chỉ</th>
+                  <th>Mã chứng chỉ</th>
+                  <th><button class="sort-btn" id="sortDateBtn" type="button">Ngày cấp <span id="sortDateArrow">↓</span></button></th>
+                  <th>Hiệu lực</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="certTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Trạng thái rỗng (Empty State) khi lọc không có kết quả -->
+          <div class="cert-empty" id="certEmptyState" hidden>
+            <div class="cert-empty-ic"><svg class="ic"><use href="#i-cert"/></svg></div>
+            <h3>Không tìm thấy chứng chỉ phù hợp</h3>
+            <p>Không có chứng chỉ nào khớp với từ khóa hoặc bộ lọc trạng thái đã chọn.</p>
+            <button class="btn ghost sm" id="resetCertFilterBtn" type="button">Đặt lại bộ lọc</button>
+          </div>
+
+          <!-- Phân trang -->
+          <footer class="table-footer" id="certPagination">
+            <span id="certPageSummary">Hiển thị 1 đến 5 trong tổng số 10 chứng chỉ</span>
+            <div class="pager-btns" id="certPagerBtns"></div>
+            <label>
+              <select class="page-size-select" id="certPageSize" aria-label="Số chứng chỉ mỗi trang">
+                <option value="5">5 / trang</option>
+                <option value="10">10 / trang</option>
+              </select>
+            </label>
+          </footer>
+        </div>
+
+        <!-- Cột phải: Xem trước chứng chỉ VBS -->
+        <aside class="panel-card" aria-label="Xem trước chứng chỉ">
+          <div class="panel-head">
+            <h2>Xem trước chứng chỉ</h2>
+          </div>
+
+          <div id="diplomaPreviewMount"></div>
+
+          <dl class="preview-facts" id="previewFactsMount"></dl>
+
+          <div class="preview-actions">
+            <button class="btn ghost" id="openCertModalBtn" type="button">
+              <svg class="ic sm"><use href="#i-eye"/></svg>Xem chi tiết
+            </button>
+            <button class="btn primary" id="downloadActiveCertBtn" type="button">
+              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>Tải xuống
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: KẾT QUẢ BÀI LÀM ==================== -->
+    <section class="tab-section" id="tabWorks" hidden aria-label="Kết quả bài làm">
+      <div class="work-layout">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2>Danh sách bài làm</h2>
+          </div>
+          <div class="work-filter-row">
+            <label class="cert-filter-select">
+              <select id="workTypeFilter">
+                <option value="all">Tất cả loại bài</option>
+                <option value="Bài kiểm tra">Bài kiểm tra</option>
+                <option value="Bài tự luận">Bài tự luận</option>
+              </select>
+            </label>
+            <label class="cert-search-box" style="flex:1">
+              <svg class="ic sm"><use href="#i-search"/></svg>
+              <input id="workSearchInput" type="search" placeholder="Tìm tên bài kiểm tra, bài tự luận...">
+            </label>
+          </div>
+          <div class="cert-table-wrap">
+            <table class="cert-table">
+              <thead>
+                <tr>
+                  <th>Tên bài</th>
+                  <th>Loại</th>
+                  <th>Ngày hoàn thành ↓</th>
+                  <th>Điểm số</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="workTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="panel-card" id="workDetailCard" aria-label="Chi tiết kết quả bài làm"></aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ĐIỂM DANH ==================== -->
+    <section class="tab-section" id="tabAttendance" hidden aria-label="Lịch sử điểm danh">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h2>Nhật ký điểm danh lớp học trực tiếp &amp; kết hợp (QR / CBQL xác nhận)</h2>
+          <span class="badge b-green">Tỷ lệ chuyên cần: 91,7% — Đủ điều kiện dự thi</span>
+        </div>
+        <div class="cert-table-wrap">
+          <table class="cert-table">
+            <thead>
+              <tr>
+                <th>Buổi học / Chuyên đề</th>
+                <th>Lớp đào tạo</th>
+                <th>Ngày học</th>
+                <th>Phòng học / Cơ sở</th>
+                <th>Phương thức</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="cert-row"><td><strong>Buổi 1: Nội quy an toàn &amp; Quy chuẩn hầm lò</strong></td><td>ATLD-K3-2026</td><td>02/06/2026 · 08:00</td><td>Hội trường A1 - Cơ sở Hạ Long</td><td>Quét mã QR</td><td><span class="cert-status valid">Có mặt</span></td></tr>
+              <tr class="cert-row"><td><strong>Buổi 2: Thực hành sử dụng bình tự cứu cách ly</strong></td><td>ATLD-K3-2026</td><td>05/06/2026 · 08:00</td><td>Xưởng thực hành Hầm lò B2</td><td>Quét mã QR</td><td><span class="cert-status valid">Có mặt</span></td></tr>
+              <tr class="cert-row"><td><strong>Buổi 3: Đo kiểm tra khí CH4, CO đầu ca sản xuất</strong></td><td>ATLD-K3-2026</td><td>09/06/2026 · 13:30</td><td>Phòng thực hành B204</td><td>Quét mã QR</td><td><span class="cert-status valid">Có mặt</span></td></tr>
+              <tr class="cert-row"><td><strong>Buổi 4: Quản trị chi phí sản xuất đơn vị khai thác than</strong></td><td>QTKD-K2-2026</td><td>16/06/2026 · 14:00</td><td>Phòng 301 - Cơ sở Hạ Long</td><td>Giảng viên xác nhận</td><td><span class="cert-status expiring">Đi muộn 10 phút</span></td></tr>
+              <tr class="cert-row"><td><strong>Buổi 5: Diễn tập phương án phòng chống cháy nổ mỏ</strong></td><td>PCCC-K1-2026</td><td>24/06/2026 · 07:30</td><td>Sân huấn luyện Cẩm Phả</td><td>Quét mã QR</td><td><span class="cert-status valid">Có mặt</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: KẾT QUẢ THI (khớp TienDovaKetQua_KetQuaThi.png) ==================== -->
+    <section class="tab-section" id="tabExams" hidden aria-label="Bảng điểm sát hạch">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h2>Bảng điểm các đợt đào tạo &amp; sát hạch</h2>
+          <label class="cert-filter-select">
+            <select id="examCohortSelect">
+              <option value="2026">Năm đào tạo 2026 — Đợt 1 &amp; 2</option>
+              <option value="2025">Năm đào tạo 2025 — Tổng hợp</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="cohort-banner">
+          <span>Năm đào tạo 2026 — Khối Kỹ thuật An toàn &amp; Quản trị cấp trung TKV</span>
+          <span>6 chuyên đề</span>
+        </div>
+
+        <div class="cert-table-wrap" style="margin-top:0">
+          <table class="cert-table">
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Mã chuyên đề</th>
+                <th>Tên chuyên đề / Khóa sát hạch</th>
+                <th>Số giờ</th>
+                <th>Lần học</th>
+                <th>Lần thi</th>
+                <th>Điểm hệ 10</th>
+                <th>Điểm hệ 100</th>
+                <th>Xếp loại</th>
+                <th>Đánh giá</th>
+                <th>Chi tiết</th>
+              </tr>
+            </thead>
+            <tbody id="examTranscriptBody"></tbody>
+          </table>
+        </div>
+
+        <div class="transcript-summary">
+          <div><span>Tổng giờ đào tạo tích lũy trong kỳ</span><strong>96 giờ</strong></div>
+          <div><span>Chỉ tiêu giờ đào tạo năm (KPI VBS)</span><strong>96 / 30 giờ (Đạt 320%)</strong></div>
+          <div><span>Điểm trung bình sát hạch hệ 10</span><strong>8,35</strong></div>
+          <div><span>Điểm trung bình sát hạch hệ 100</span><strong>83,5 / 100</strong></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Modal Xem trước Chứng chỉ VBS cỡ lớn & Tra cứu QR -->
+<dialog class="cert-dialog" id="certModal" aria-labelledby="certModalTitle">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <div>
+      <h2 id="certModalTitle" style="font-size:19px;font-weight:700">Chi tiết &amp; Xác thực Chứng chỉ Điện tử VBS</h2>
+      <p class="muted" style="font-size:12.5px">Phê duyệt chính thức bởi Phòng Đào tạo — Trường Quản trị Kinh doanh Vinacomin</p>
+    </div>
+    <button class="iconbtn" id="closeCertModalBtn" type="button" aria-label="Đóng cửa sổ">✕</button>
+  </div>
+
+  <div class="cert-dialog-grid">
+    <div id="modalDiplomaMount"></div>
+
+    <div class="qr-verify-card">
+      <span class="badge b-blue" style="margin-bottom:6px">Xác thực mã QR nội bộ TKV</span>
+      <div class="qr-box" id="modalQrBox" aria-label="Mã QR tra cứu chứng chỉ"></div>
+      <div style="font-size:12.5px;font-weight:700" id="modalVerifyCode">VBS-2026-0189</div>
+      <code class="verify-url" id="modalVerifyUrl">elearning.vbs.edu.vn/tra-cuu/VBS-2026-0189</code>
+      <p class="muted" style="font-size:12px;line-height:1.5;margin-bottom:14px">Quét mã QR hoặc đối chiếu mã định danh trên Cổng thông tin Đào tạo VBS để kiểm tra tình trạng hiệu lực chứng chỉ.</p>
+      <div style="display:grid;gap:8px">
+        <button class="btn ghost sm" id="copyVerifyCodeBtn" type="button" style="justify-content:center">Sao chép mã tra cứu</button>
+        <button class="btn primary sm" id="modalDownloadBtn" type="button" style="justify-content:center">In / Tải bản PDF chứng chỉ</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast-banner" id="certToast" role="status" aria-live="polite" hidden></div>
+
+<script src="../../js/app.js"></script>
+<script>
+(() => {
+  const certificates = [
+    {
+      id: 'c1',
+      title: 'Chứng chỉ An toàn vệ sinh lao động Nhóm 3',
+      shortUpper: 'AN TOÀN VỆ SINH LAO ĐỘNG NHÓM 3',
+      category: 'An toàn & Kỹ thuật mỏ',
+      code: 'VBS-2026-0189',
+      issuedIso: '2026-05-15',
+      issued: '15/05/2026',
+      duration: '24 tháng',
+      expiry: '15/05/2028',
+      status: 'valid',
+      statusLabel: 'Còn hiệu lực',
+      approver: 'CBQL Phòng Đào tạo VBS (QĐ số 189/QĐ-VBS)'
+    },
+    {
+      id: 'c2',
+      title: 'Chứng chỉ Kỹ thuật thông gió & Kiểm soát khí mỏ',
+      shortUpper: 'KỸ THUẬT THÔNG GIÓ & KIỂM SOÁT KHÍ MỎ',
+      category: 'An toàn & Kỹ thuật mỏ',
+      code: 'VBS-2026-0142',
+      issuedIso: '2026-04-10',
+      issued: '10/04/2026',
+      duration: '24 tháng',
+      expiry: '10/04/2028',
+      status: 'valid',
+      statusLabel: 'Còn hiệu lực',
+      approver: 'CBQL Phòng Đào tạo VBS (QĐ số 142/QĐ-VBS)'
+    },
+    {
+      id: 'c3',
+      title: 'Chứng chỉ Quản trị kinh doanh & Điều hành cấp trung',
+      shortUpper: 'QUẢN TRỊ KINH DOANH & ĐIỀU HÀNH CẤP TRUNG',
+      category: 'Quản trị & Lãnh đạo TKV',
+      code: 'VBS-2026-0095',
+      issuedIso: '2026-03-20',
+      issued: '20/03/2026',
+      duration: '36 tháng',
+      expiry: '20/03/2029',
+      status: 'valid',
+      statusLabel: 'Còn hiệu lực',
+      approver: 'Hội đồng Đào tạo VBS (QĐ số 095/QĐ-VBS)'
+    },
+    {
+      id: 'c4',
+      title: 'Chứng chỉ Phòng chống cháy nổ & Cứu hộ hầm lò',
+      shortUpper: 'PHÒNG CHỐNG CHÁY NỔ & CỨU HỘ HẦM LÒ',
+      category: 'An toàn & Kỹ thuật mỏ',
+      code: 'VBS-2024-0532',
+      issuedIso: '2024-12-28',
+      issued: '28/12/2024',
+      duration: '24 tháng',
+      expiry: '28/12/2026',
+      status: 'expiring',
+      statusLabel: 'Sắp hết hạn',
+      approver: 'CBQL Phòng Đào tạo VBS (QĐ số 532/QĐ-VBS)'
+    },
+    {
+      id: 'c5',
+      title: 'Chứng chỉ Vận hành thiết bị cơ điện mỏ phòng nổ',
+      shortUpper: 'VẬN HÀNH THIẾT BỊ CƠ ĐIỆN MỎ PHÒNG NỔ',
+      category: 'Cơ điện & Vận tải mỏ',
+      code: 'VBS-2024-0421',
+      issuedIso: '2024-12-22',
+      issued: '22/12/2024',
+      duration: '24 tháng',
+      expiry: '22/12/2026',
+      status: 'expiring',
+      statusLabel: 'Sắp hết hạn',
+      approver: 'CBQL Phòng Đào tạo VBS (QĐ số 421/QĐ-VBS)'
+    },
+    {
+      id: 'c6',
+      title: 'Chứng chỉ Văn hóa doanh nghiệp Tập đoàn TKV',
+      shortUpper: 'VĂN HÓA DOANH NGHIỆP TẬP ĐOÀN TKV',
+      category: 'Chính trị & Văn hóa doanh nghiệp',
+      code: 'VBS-2026-0912',
+      issuedIso: '2026-06-28',
+      issued: '28/06/2026',
+      duration: '60 tháng',
+      expiry: '28/06/2031',
+      status: 'valid',
+      statusLabel: 'Còn hiệu lực',
+      approver: 'CBQL Phòng Đào tạo VBS (QĐ số 912/QĐ-VBS)'
+    },
+    {
+      id: 'c7',
+      title: 'Chứng chỉ Nghiệp vụ đấu thầu & Quản lý hợp đồng',
+      shortUpper: 'NGHIỆP VỤ ĐẤU THẦU & QUẢN LÝ HỢP ĐỒNG',
+      category: 'Quản trị & Kinh doanh',
+      code: 'VBS-2026-0781',
+      issuedIso: '2026-05-05',
+      issued: '05/05/2026',
+      duration: '36 tháng',
+      expiry: '05/05/2029',
+      status: 'valid',
+      statusLabel: 'Còn hiệu lực',
+      approver: 'CBQL Phòng Đào tạo VBS (QĐ số 781/QĐ-VBS)'
+    },
+    {
+      id: 'c8',
+      title: 'Chứng chỉ Chuyển đổi số trong doanh nghiệp khai khoáng',
+      shortUpper: 'CHUYỂN ĐỔI SỐ TRONG KHAI THÁC KHOÁNG SẢN',
+      category: 'Công nghệ số & Tự động hóa',
+      code: 'VBS-2025-0614',
+      issuedIso: '2025-09-18',
+      issued: '18/09/2025',
+      duration: '36 tháng',
+      expiry: '18/09/2028',
+      status: 'valid',
+      statusLabel: 'Còn hiệu lực',
+      approver: 'CBQL Phòng Đào tạo VBS (QĐ số 614/QĐ-VBS)'
+    },
+    {
+      id: 'c9',
+      title: 'Chứng chỉ Bảo vệ môi trường & Xử lý nước thải mỏ',
+      shortUpper: 'BẢO VỆ MÔI TRƯỜNG & XỬ LÝ NƯỚC THẢI MỎ',
+      category: 'Môi trường & Phát triển bền vững',
+      code: 'VBS-2025-0309',
+      issuedIso: '2025-06-12',
+      issued: '12/06/2025',
+      duration: '24 tháng',
+      expiry: '12/06/2027',
+      status: 'valid',
+      statusLabel: 'Còn hiệu lực',
+      approver: 'CBQL Phòng Đào tạo VBS (QĐ số 309/QĐ-VBS)'
+    },
+    {
+      id: 'c10',
+      title: 'Chứng chỉ Sơ cấp cứu tai nạn lao động hầm lò',
+      shortUpper: 'SƠ CẤP CỨU TAI NẠN LAO ĐỘNG HẦM LÒ',
+      category: 'An toàn & Sức khỏe nghề nghiệp',
+      code: 'VBS-2024-0115',
+      issuedIso: '2024-03-10',
+      issued: '10/03/2024',
+      duration: '24 tháng',
+      expiry: '10/03/2026',
+      status: 'expired',
+      statusLabel: 'Hết hạn',
+      approver: 'CBQL Phòng Đào tạo VBS (Cần đăng ký sát hạch lại)'
+    }
+  ];
+
+  const works = [
+    {
+      id: 'w1', title: 'Kiểm tra chuyên đề Thông gió & Kiểm soát khí mỏ', chapter: 'Chương 2 - Kỹ thuật thông gió hầm lò',
+      type: 'Bài kiểm tra', date: '15/06/2026 10:30', score: 85, pass: true,
+      duration: '25 phút 30 giây', correct: '34/40', rank: 'Top 20%',
+      parts: [['Phần 1: Quy chuẩn khí mỏ', 90, '18/20'], ['Phần 2: Nhận diện rủi ro CH4', 80, '8/10'], ['Phần 3: Vận hành quạt cục bộ', 80, '8/10']],
+      comment: 'Học viên nắm vững quy chuẩn QCVN 01:2011/BCT và xử lý đúng quy trình cắt điện khi vượt ngưỡng khí CH4.'
+    },
+    {
+      id: 'w2', title: 'Bài tự luận xử lý tình huống sự cố bục nước lò chợ', chapter: 'Chương 3 - Phòng chống sự cố mỏ',
+      type: 'Bài tự luận', date: '10/06/2026 14:20', score: 90, pass: true,
+      duration: '42 phút 10 giây', correct: '3/3 câu', rank: 'Top 10%',
+      parts: [['Câu 1: Dấu hiệu bục nước', 90, '2,7/3'], ['Câu 2: Phương án rút quân', 95, '3,8/4'], ['Câu 3: Phối hợp trạm cứu hộ', 85, '2,5/3']],
+      comment: 'Phân tích sát thực tế điều kiện địa chất tại Công ty Than Hà Lầm, sơ đồ rút người ra luồng gió sạch rõ ràng.'
+    },
+    {
+      id: 'w3', title: 'Kiểm tra định kỳ An toàn thiết bị điện phòng nổ', chapter: 'Chương 4 - Cơ điện hầm lò',
+      type: 'Bài kiểm tra', date: '28/05/2026 16:15', score: 60, pass: false,
+      duration: '29 phút 50 giây', correct: '18/30', rank: 'Top 65%',
+      parts: [['Phần 1: Tiêu chuẩn Ex-d', 70, '7/10'], ['Phần 2: Bảo vệ rò điện mạng 660V', 50, '5/10'], ['Phần 3: Kiểm tra nối đất', 60, '6/10']],
+      comment: 'Cần ôn tập kỹ thông số thời gian tác động của rơ-le bảo vệ rò điện trước khi thi lại lần 2.'
+    },
+    {
+      id: 'w4', title: 'Bài tập phân tích định mức chi phí công trường khai thác', chapter: 'Quản trị kinh doanh cơ bản',
+      type: 'Bài tự luận', date: '18/05/2026 09:15', score: 88, pass: true,
+      duration: '35 phút 00 giây', correct: '2/2 câu', rank: 'Top 15%',
+      parts: [['Phần 1: Cơ cấu chi phí vật tư', 90, '4,5/5'], ['Phần 2: Tối ưu năng suất ca', 86, '4,3/5']],
+      comment: 'Số liệu tính toán chính xác, đề xuất tiết kiệm chi phí gỗ chống và điện năng khả thi.'
+    }
+  ];
+
+  const examTranscripts = {
+    '2026': [
+      ['1', 'ATLD-N3.26', 'An toàn vệ sinh lao động Nhóm 3 (Hầm lò)', '24', '1', '1', '8,5', '85', 'Giỏi', 'ĐẠT'],
+      ['2', 'KTTG-02.26', 'Kỹ thuật thông gió & Kiểm soát khí mỏ', '16', '1', '1', '8,8', '88', 'Giỏi', 'ĐẠT'],
+      ['3', 'QTKD-01.26', 'Quản trị kinh doanh & Điều hành cấp trung', '24', '1', '1', '8,0', '80', 'Khá', 'ĐẠT'],
+      ['4', 'VHDN-04.26', 'Văn hóa doanh nghiệp Tập đoàn TKV', '8', '1', '1', '9,0', '90', 'Xuất sắc', 'ĐẠT'],
+      ['5', 'NVDT-03.26', 'Nghiệp vụ đấu thầu & Quản lý hợp đồng', '16', '1', '1', '7,8', '78', 'Khá', 'ĐẠT'],
+      ['6', 'ATTM-01.26', 'An toàn thông tin mạng nội bộ cấp độ 2', '8', '1', '1', '8,0', '80', 'Khá', 'ĐẠT']
+    ],
+    '2025': [
+      ['1', 'CDS-02.25', 'Chuyển đổi số trong doanh nghiệp khai khoáng', '16', '1', '1', '8,4', '84', 'Khá', 'ĐẠT'],
+      ['2', 'BVMT-01.25', 'Bảo vệ môi trường & Xử lý nước thải mỏ', '16', '1', '1', '8,2', '82', 'Khá', 'ĐẠT']
+    ]
+  };
+
+  let activeMainTab = 'certs';
+  let certStatusFilter = 'all';
+  let certQuery = '';
+  let sortDesc = true;
+  let currentPage = 1;
+  let pageSize = 5;
+  let selectedCertId = 'c1';
+  let selectedWorkId = 'w1';
+  let toastTimer = null;
+
+  const showToast = (msg) => {
+    const t = document.getElementById('certToast');
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, 3400);
+  };
+
+  const buildQrSvg = (code, size = 34) => {
+    const seed = [...code].reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    let rects = '';
+    for (let r = 0; r < 5; r += 1) {
+      for (let c = 0; c < 5; c += 1) {
+        const on = ((seed >> ((r * 5 + c) % 11)) & 1) === 1 || (r === 0 && c === 0) || (r === 0 && c === 4) || (r === 4 && c === 0);
+        if (on) rects += `<rect x="${4 + c * 5}" y="${4 + r * 5}" width="4" height="4" fill="#1A2233"/>`;
+      }
+    }
+    return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#fff" stroke="#D7DFEC"/>${rects}</svg>`;
+  };
+
+  const buildDiplomaHtml = (cert) => `
+    <div class="diploma-frame">
+      <div class="diploma-inner">
+        <div class="dip-nation">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+        <div class="dip-motto">Độc lập - Tự do - Hạnh phúc</div>
+        <div class="dip-school">
+          <img src="../../public/logo-school-round.png" alt="Logo VBS">
+          <span>Trường Quản trị Kinh doanh — Vinacomin</span>
+        </div>
+        <div class="dip-heading">CHỨNG CHỈ</div>
+        <div class="dip-course">${cert.shortUpper}</div>
+        <div class="dip-label">Cấp cho học viên</div>
+        <div class="dip-holder">Nguyễn Văn An</div>
+        <div class="dip-unit">Mã NV: TKV-HL-0482 · Công ty Than Hà Lầm — TKV</div>
+        <p class="dip-desc">Đã hoàn thành chương trình đào tạo và đạt yêu cầu kỳ thi sát hạch theo quy định của Tập đoàn Công nghiệp Than - Khoáng sản Việt Nam.</p>
+        <div class="dip-code-line">Mã chứng chỉ: ${cert.code}</div>
+        <div class="dip-foot">
+          <div class="dip-dates">
+            <div>Ngày cấp: <strong>${cert.issued}</strong></div>
+            <div>Hiệu lực: <strong>${cert.expiry}</strong> (${cert.duration})</div>
+            <div class="dip-qr-mini">${buildQrSvg(cert.code, 30)}<span>QR Xác thực VBS</span></div>
+          </div>
+          <div class="dip-sign">
+            <div class="dip-sign-role">Hiệu trưởng Trường VBS</div>
+            <div class="dip-stamp"><span>VBS · TKV<br>ĐÃ KÝ SỐ</span></div>
+            <div class="dip-sign-name">TS. Ngô Xuân Hưng</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const renderKpis = () => {
+    const configs = {
+      certs: {
+        crumb: 'Chứng chỉ',
+        title: 'Chứng chỉ',
+        sub: 'Quản lý và theo dõi các chứng chỉ đào tạo, sát hạch bạn đã đạt được tại VBS — TKV.',
+        cards: [
+          { tone: 'blue', label: 'Tổng số chứng chỉ', val: '12', note: 'Bao gồm 2 chứng chỉ chờ cấp', ic: '#i-cert' },
+          { tone: 'green', label: 'Chứng chỉ đã cấp', val: '10', note: '83,3% tổng số chứng chỉ', ic: '#i-check' },
+          { tone: 'amber', label: 'Sắp hết hạn', val: '2', note: 'Trong 30 ngày tới', ic: '#i-clock' },
+          { tone: 'purple', label: 'Khóa học hoàn thành', val: '14', note: 'Khóa học đã xét hoàn thành', ic: '#i-book' }
+        ]
+      },
+      works: {
+        crumb: 'Kết quả bài làm',
+        title: 'Tiến độ & kết quả học tập',
+        sub: 'Theo dõi kết quả bài kiểm tra chương, bài tập tự luận, điểm danh, kết quả thi và chứng chỉ của bạn.',
+        cards: [
+          { tone: 'blue', label: 'Tổng bài làm hoàn thành', val: '18 bài', note: '▲ 20% so với kỳ trước', trend: true, ic: '#i-doc' },
+          { tone: 'green', label: 'Điểm trung bình', val: '84/100', note: '▲ 5 điểm so với kỳ trước', trend: true, ic: '#i-chart' },
+          { tone: 'purple', label: 'Tỷ lệ đạt yêu cầu', val: '92%', note: '▲ 8% so với kỳ trước', trend: true, ic: '#i-users' },
+          { tone: 'amber', label: 'Bài làm gần nhất', val: '85/100', note: 'Thông gió hầm lò · 15/06/2026', ic: '#i-cal' }
+        ]
+      },
+      attendance: {
+        crumb: 'Điểm danh',
+        title: 'Chuyên cần & điểm danh lớp học',
+        sub: 'Tổng hợp dữ liệu điểm danh mã QR và xác nhận của giảng viên tại các lớp học trực tiếp / kết hợp.',
+        cards: [
+          { tone: 'blue', label: 'Tổng số buổi học', val: '12 buổi', note: 'Lớp trực tiếp & kết hợp', ic: '#i-cal' },
+          { tone: 'green', label: 'Có mặt đúng giờ', val: '11 buổi', note: '91,7% tổng thời lượng', ic: '#i-check' },
+          { tone: 'amber', label: 'Đi muộn / Có phép', val: '1 buổi', note: 'Đã xác nhận ca sản xuất', ic: '#i-clock' },
+          { tone: 'purple', label: 'Xét điều kiện dự thi', val: 'Đạt chuẩn', note: 'Vượt ngưỡng tối thiểu 80%', ic: '#i-shield' }
+        ]
+      },
+      exams: {
+        crumb: 'Kết quả thi',
+        title: 'Tiến độ & kết quả sát hạch',
+        sub: 'Bảng điểm tổng hợp các kỳ thi cuối khóa và sát hạch định kỳ tại Trường Quản trị Kinh doanh Vinacomin.',
+        cards: [
+          { tone: 'purple', label: 'Chuyên đề tích lũy', val: '6', note: 'Năm đào tạo 2026', ic: '#i-doc' },
+          { tone: 'amber', label: 'Điểm trung bình hệ 10', val: '8,35', note: 'Thang điểm chuẩn VBS', ic: '#i-star' },
+          { tone: 'green', label: 'Điểm trung bình hệ 100', val: '83,5', note: 'Ngưỡng đạt ≥ 70/100', ic: '#i-cert' },
+          { tone: 'blue', label: 'Xếp loại đợt đào tạo', val: 'Đạt (Giỏi)', note: 'Hoàn thành 100% chỉ tiêu', ic: '#i-target' }
+        ]
+      }
+    };
+
+    const cfg = configs[activeMainTab];
+    document.getElementById('crumbCurrentTab').textContent = cfg.crumb;
+    document.getElementById('pageMainTitle').textContent = cfg.title;
+    document.getElementById('pageMainSub').textContent = cfg.sub;
+
+    document.getElementById('kpiGrid').innerHTML = cfg.cards.map(c => `
+      <article class="kpi-card">
+        <div class="kpi-icon ${c.tone}">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="${c.ic}"/></svg>
+        </div>
+        <div class="kpi-copy">
+          <span>${c.label}</span>
+          <strong>${c.val}</strong>
+          <small class="${c.trend ? 'trend-up' : ''}">${c.note}</small>
+        </div>
+      </article>
+    `).join('');
+  };
+
+  const getFilteredCerts = () => {
+    return certificates
+      .filter(c => {
+        const matchStatus = certStatusFilter === 'all' || c.status === certStatusFilter;
+        if (!matchStatus) return false;
+        if (!certQuery) return true;
+        const text = `${c.title} ${c.category} ${c.code} ${c.statusLabel}`.toLocaleLowerCase('vi');
+        return text.includes(certQuery);
+      })
+      .sort((a, b) => sortDesc
+        ? b.issuedIso.localeCompare(a.issuedIso)
+        : a.issuedIso.localeCompare(b.issuedIso));
+  };
+
+  const renderPreviewPane = (cert) => {
+    if (!cert) return;
+    document.getElementById('diplomaPreviewMount').innerHTML = buildDiplomaHtml(cert);
+    document.getElementById('previewFactsMount').innerHTML = `
+      <div><dt>Tên chứng chỉ</dt><dd>${cert.title}</dd></div>
+      <div><dt>Mã chứng chỉ</dt><dd class="cert-code" style="color:var(--text)">${cert.code}</dd></div>
+      <div><dt>Ngày cấp</dt><dd>${cert.issued}</dd></div>
+      <div><dt>Hiệu lực</dt><dd>${cert.duration} (Đến ${cert.expiry})</dd></div>
+      <div><dt>Trạng thái</dt><dd><span class="cert-status ${cert.status}">${cert.statusLabel}</span></dd></div>
+    `;
+  };
+
+  const openCertificateModal = (certId) => {
+    const cert = certificates.find(c => c.id === certId) || certificates[0];
+    document.getElementById('modalDiplomaMount').innerHTML = buildDiplomaHtml(cert);
+    document.getElementById('modalQrBox').innerHTML = buildQrSvg(cert.code, 108);
+    document.getElementById('modalVerifyCode').textContent = `${cert.code} · ${cert.statusLabel}`;
+    document.getElementById('modalVerifyUrl').textContent = `elearning.vbs.edu.vn/tra-cuu/${cert.code}`;
+    document.getElementById('certModal').showModal();
+  };
+
+  const triggerDownloadCert = (certId) => {
+    const cert = certificates.find(c => c.id === certId) || certificates[0];
+    const blobContent = `CHỨNG CHỈ ĐÀO TẠO ĐIỆN TỬ — TRƯỜNG QUẢN TRỊ KINH DOANH VINACOMIN (VBS)\n==================================================================\nTên chứng chỉ : ${cert.title}\nMã định danh  : ${cert.code}\nHọc viên      : Nguyễn Văn An (Mã NV: TKV-HL-0482)\nĐơn vị        : Công ty Than Hà Lầm — TKV\nNgày cấp      : ${cert.issued}\nThời hạn      : ${cert.duration} (Hiệu lực đến ${cert.expiry})\nTrạng thái    : ${cert.statusLabel}\nPhê duyệt     : ${cert.approver}\nTra cứu QR    : elearning.vbs.edu.vn/tra-cuu/${cert.code}\n`;
+    const blob = new Blob([blobContent], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${cert.code}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    showToast(`Đã tải xuống bản chứng chỉ xác thực mã ${cert.code}.`);
+  };
+
+  const renderCertTable = () => {
+    const filtered = getFilteredCerts();
+    const tableWrap = document.getElementById('certTableWrap');
+    const emptyBox = document.getElementById('certEmptyState');
+    const footer = document.getElementById('certPagination');
+    const tbody = document.getElementById('certTableBody');
+
+    if (!filtered.length) {
+      tableWrap.hidden = true;
+      footer.hidden = true;
+      emptyBox.hidden = false;
+      return;
+    }
+
+    tableWrap.hidden = false;
+    footer.hidden = false;
+    emptyBox.hidden = true;
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    if (currentPage > totalPages) currentPage = totalPages;
+    const startIdx = (currentPage - 1) * pageSize;
+    const pageItems = filtered.slice(startIdx, startIdx + pageSize);
+
+    if (!filtered.some(c => c.id === selectedCertId)) {
+      selectedCertId = pageItems[0].id;
+    }
+
+    tbody.innerHTML = pageItems.map(c => `
+      <tr class="cert-row${c.id === selectedCertId ? ' is-selected' : ''}" data-cert-id="${c.id}">
+        <td>
+          <div class="cert-name-cell">
+            <div class="cert-mini-thumb" aria-hidden="true">
+              <span class="mini-seal"></span>
+              <span class="mini-lines"></span>
+              <span class="mini-sub"></span>
+            </div>
+            <div class="cert-title-info">
+              <strong>${c.title}</strong>
+              <small>${c.category}</small>
+            </div>
+          </div>
+        </td>
+        <td><span class="cert-code">${c.code}</span></td>
+        <td>${c.issued}</td>
+        <td>
+          <div class="cert-validity">
+            <strong>${c.duration}</strong>
+            <small>Đến ${c.expiry}</small>
+          </div>
+        </td>
+        <td><span class="cert-status ${c.status}">${c.statusLabel}</span></td>
+        <td>
+          <div class="cert-row-actions">
+            <button class="row-act-link" type="button" data-view-modal="${c.id}">
+              <svg class="ic sm"><use href="#i-eye"/></svg>Xem
+            </button>
+            <button class="row-act-link" type="button" data-dl-cert="${c.id}">
+              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>Tải xuống
+            </button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+
+    const endIdx = Math.min(filtered.length, startIdx + pageSize);
+    document.getElementById('certPageSummary').textContent = `Hiển thị ${startIdx + 1} đến ${endIdx} trong tổng số ${filtered.length} chứng chỉ`;
+
+    let pagerHtml = `<button class="pager-btn" type="button" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''} aria-label="Trang trước">‹</button>`;
+    for (let p = 1; p <= totalPages; p += 1) {
+      pagerHtml += `<button class="pager-btn${p === currentPage ? ' is-current' : ''}" type="button" data-page="${p}">${p}</button>`;
+    }
+    pagerHtml += `<button class="pager-btn" type="button" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''} aria-label="Trang sau">›</button>`;
+    const pagerBox = document.getElementById('certPagerBtns');
+    pagerBox.innerHTML = pagerHtml;
+
+    pagerBox.querySelectorAll('[data-page]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentPage = Number(btn.dataset.page);
+        renderCertTable();
+      });
+    });
+
+    tbody.querySelectorAll('.cert-row').forEach(row => {
+      row.addEventListener('click', () => {
+        selectedCertId = row.dataset.certId;
+        renderCertTable();
+      });
+    });
+
+    tbody.querySelectorAll('[data-view-modal]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectedCertId = btn.dataset.viewModal;
+        renderCertTable();
+        openCertificateModal(selectedCertId);
+      });
+    });
+
+    tbody.querySelectorAll('[data-dl-cert]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerDownloadCert(btn.dataset.dlCert);
+      });
+    });
+
+    renderPreviewPane(certificates.find(c => c.id === selectedCertId));
+  };
+
+  // Tab Kết quả bài làm
+  const renderWorksTab = () => {
+    const typeVal = document.getElementById('workTypeFilter').value;
+    const term = document.getElementById('workSearchInput').value.trim().toLocaleLowerCase('vi');
+    const filtered = works.filter(w => {
+      const okType = typeVal === 'all' || w.type === typeVal;
+      const okTerm = !term || `${w.title} ${w.chapter}`.toLocaleLowerCase('vi').includes(term);
+      return okType && okTerm;
+    });
+
+    const tbody = document.getElementById('workTableBody');
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--muted)">Không tìm thấy bài làm phù hợp.</td></tr>';
+      return;
+    }
+
+    if (!filtered.some(w => w.id === selectedWorkId)) selectedWorkId = filtered[0].id;
+
+    tbody.innerHTML = filtered.map(w => `
+      <tr class="cert-row${w.id === selectedWorkId ? ' is-selected' : ''}" data-work-id="${w.id}">
+        <td>
+          <div class="cert-title-info">
+            <strong>${w.title}</strong>
+            <small>${w.chapter}</small>
+          </div>
+        </td>
+        <td>${w.type}</td>
+        <td>${w.date}</td>
+        <td><strong style="color:${w.pass ? 'var(--success)' : 'var(--danger)'}">${w.score}/100</strong></td>
+        <td><span class="cert-status ${w.pass ? 'valid' : 'expired'}">${w.pass ? 'Đạt' : 'Chưa đạt'}</span></td>
+      </tr>
+    `).join('');
+
+    tbody.querySelectorAll('[data-work-id]').forEach(row => {
+      row.addEventListener('click', () => {
+        selectedWorkId = row.dataset.workId;
+        renderWorksTab();
+      });
+    });
+
+    const cur = works.find(w => w.id === selectedWorkId) || filtered[0];
+    document.getElementById('workDetailCard').innerHTML = `
+      <div class="panel-head"><h2>Chi tiết kết quả bài làm</h2></div>
+      <div class="work-score-head">
+        <div class="cert-title-info">
+          <strong>${cur.title}</strong>
+          <small>${cur.chapter}</small>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="work-big-score" style="color:${cur.pass ? 'var(--success)' : 'var(--danger)'}">${cur.score}<small>/100</small></span>
+          <span class="cert-status ${cur.pass ? 'valid' : 'expired'}">${cur.pass ? 'Đạt' : 'Chưa đạt'}</span>
+        </div>
+      </div>
+      <div class="work-mini-stats">
+        <div class="work-mini-box"><span>Thời gian hoàn thành</span><strong>${cur.duration}</strong><small>${cur.date}</small></div>
+        <div class="work-mini-box"><span>Số câu / Phần đạt</span><strong>${cur.correct}</strong><small>Tỷ lệ ${cur.score}%</small></div>
+        <div class="work-mini-box"><span>Thứ hạng lớp</span><strong>${cur.rank}</strong><small>Trong lớp đào tạo</small></div>
+      </div>
+      <h3 style="font-size:14px;font-weight:700">Kết quả theo phần</h3>
+      <div class="part-bars">
+        ${cur.parts.map(([name, pct, sc]) => `
+          <div class="part-row">
+            <span>${name}</span>
+            <div class="prog"><i style="width:${pct}%"></i></div>
+            <strong style="text-align:right">${sc}</strong>
+            <span class="muted" style="text-align:right">${pct}%</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="teacher-comment-box">
+        <strong style="display:block;color:var(--brand);margin-bottom:4px">Nhận xét của giảng viên VBS</strong>
+        ${cur.comment}
+      </div>
+    `;
+  };
+
+  // Tab Kết quả thi
+  const renderExamsTab = () => {
+    const yearKey = document.getElementById('examCohortSelect').value;
+    const rows = examTranscripts[yearKey] || [];
+    document.getElementById('examTranscriptBody').innerHTML = rows.map(r => `
+      <tr class="cert-row">
+        <td>${r[0]}</td>
+        <td><span class="cert-code">${r[1]}</span></td>
+        <td><strong>${r[2]}</strong></td>
+        <td>${r[3]} giờ</td>
+        <td>${r[4]}</td>
+        <td>${r[5]}</td>
+        <td><strong>${r[6]}</strong></td>
+        <td><strong>${r[7]}</strong></td>
+        <td>${r[8]}</td>
+        <td><span class="cert-status valid">${r[9]}</span></td>
+        <td><a class="row-act-link" href="ket-qua-thi.html">Chi tiết</a></td>
+      </tr>
+    `).join('');
+  };
+
+  // Chuyển đổi giữa 4 Tab chính
+  const syncStatusControls = (newStatus) => {
+    certStatusFilter = newStatus;
+    currentPage = 1;
+    document.getElementById('certStatusSelect').value = newStatus;
+    document.querySelectorAll('[data-status-pill]').forEach(btn => {
+      btn.classList.toggle('is-active', btn.dataset.statusPill === newStatus);
+    });
+    renderCertTable();
+  };
+
+  document.querySelectorAll('[data-main-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeMainTab = btn.dataset.mainTab;
+      document.querySelectorAll('[data-main-tab]').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      document.getElementById('certTopControls').hidden = activeMainTab !== 'certs';
+      document.getElementById('tabCerts').hidden = activeMainTab !== 'certs';
+      document.getElementById('tabWorks').hidden = activeMainTab !== 'works';
+      document.getElementById('tabAttendance').hidden = activeMainTab !== 'attendance';
+      document.getElementById('tabExams').hidden = activeMainTab !== 'exams';
+      renderKpis();
+      if (activeMainTab === 'works') renderWorksTab();
+      if (activeMainTab === 'exams') renderExamsTab();
+    });
+  });
+
+  // Sự kiện Lọc & Tìm kiếm Chứng chỉ tiếng Việt (.toLocaleLowerCase('vi'))
+  document.getElementById('certSearchInput').addEventListener('input', (e) => {
+    certQuery = e.target.value.trim().toLocaleLowerCase('vi');
+    currentPage = 1;
+    renderCertTable();
+  });
+
+  document.getElementById('certStatusSelect').addEventListener('change', (e) => {
+    syncStatusControls(e.target.value);
+  });
+
+  document.querySelectorAll('[data-status-pill]').forEach(btn => {
+    btn.addEventListener('click', () => syncStatusControls(btn.dataset.statusPill));
+  });
+
+  document.getElementById('resetCertFilterBtn').addEventListener('click', () => {
+    certQuery = '';
+    document.getElementById('certSearchInput').value = '';
+    syncStatusControls('all');
+  });
+
+  document.getElementById('sortDateBtn').addEventListener('click', () => {
+    sortDesc = !sortDesc;
+    document.getElementById('sortDateArrow').textContent = sortDesc ? '↓' : '↑';
+    renderCertTable();
+  });
+
+  document.getElementById('certPageSize').addEventListener('change', (e) => {
+    pageSize = Number(e.target.value);
+    currentPage = 1;
+    renderCertTable();
+  });
+
+  document.getElementById('openCertModalBtn').addEventListener('click', () => openCertificateModal(selectedCertId));
+  document.getElementById('downloadActiveCertBtn').addEventListener('click', () => triggerDownloadCert(selectedCertId));
+
+  // Sự kiện Modal Chứng chỉ & QR
+  const certModal = document.getElementById('certModal');
+  document.getElementById('closeCertModalBtn').addEventListener('click', () => certModal.close());
+  certModal.addEventListener('click', (e) => { if (e.target === certModal) certModal.close(); });
+
+  document.getElementById('copyVerifyCodeBtn').addEventListener('click', () => {
+    const cert = certificates.find(c => c.id === selectedCertId) || certificates[0];
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(cert.code).catch(() => {});
+    }
+    showToast(`Đã sao chép mã tra cứu chứng chỉ: ${cert.code}`);
+  });
+
+  document.getElementById('modalDownloadBtn').addEventListener('click', () => {
+    triggerDownloadCert(selectedCertId);
+  });
+
+  // Sự kiện trên Tab Bài làm & Tab Kết quả thi
+  document.getElementById('workTypeFilter').addEventListener('change', renderWorksTab);
+  document.getElementById('workSearchInput').addEventListener('input', renderWorksTab);
+  document.getElementById('examCohortSelect').addEventListener('change', renderExamsTab);
+
+  // Khởi tạo
+  renderKpis();
+  renderCertTable();
+})();
+</script>
+</body>
+</html>

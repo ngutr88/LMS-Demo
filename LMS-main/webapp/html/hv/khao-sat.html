@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khảo sát sau đào tạo | E-Learning VBS</title>
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/khao-sat.css">
+</head>
+<body data-role="hv" data-page="hv-survey">
+
+<div id="loginScreen">
+  <div class="lg-brand">
+    <div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:700">VBS</div><div style="font-weight:700;font-size:17px">E-Learning VBS<div style="font-weight:400;font-size:11.5px;opacity:.8">Hệ thống Quản lý Đào tạo — TKV</div></div></div>
+    <div><div style="font-size:30px;font-weight:700;line-height:1.25;max-width:420px">Nền tảng đào tạo trực tuyến của Trường Quản trị Kinh doanh Vinacomin</div><p style="opacity:.85;margin-top:14px;font-size:14px;max-width:400px">Học mọi lúc mọi nơi · Thi trực tuyến an toàn · Lộ trình theo chức danh.</p></div>
+    <div style="opacity:.6;font-size:12px">© VBS — TKV 2026 · An toàn thông tin cấp độ 2</div>
+  </div>
+  <div class="lg-form">
+    <div class="lg-card">
+      <h1 style="font-size:24px;font-weight:700">Đăng nhập</h1>
+      <p class="muted" style="font-size:13.5px;margin:6px 0 22px">Chào mừng trở lại. Vui lòng đăng nhập để tiếp tục.</p>
+      <button class="btn primary" style="width:100%;justify-content:center;padding:13px;margin-bottom:16px" onclick="hideLogin()"><svg class="ic sm"><use href="#i-shield"/></svg>Đăng nhập bằng tài khoản AD-Domain (SSO)</button>
+      <div style="display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12px;margin-bottom:16px"><span style="flex:1;height:1px;background:var(--border)"></span>hoặc tài khoản cục bộ<span style="flex:1;height:1px;background:var(--border)"></span></div>
+      <label class="fl">Tên đăng nhập / Email</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-users"/></svg><input value="an.nv@vbs.edu.vn"></div>
+      <label class="fl">Mật khẩu</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-lock"/></svg><input type="password" value="123456"><svg class="ic sm" style="cursor:pointer"><use href="#i-eye"/></svg></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin:2px 0 18px"><label style="display:flex;align-items:center;gap:6px;color:var(--muted)"><input type="checkbox" checked style="accent-color:var(--brand)">Ghi nhớ đăng nhập</label><a style="color:var(--brand);font-weight:600">Quên mật khẩu?</a></div>
+      <button class="btn primary" style="width:100%;justify-content:center;padding:13px" onclick="hideLogin()">Đăng nhập</button>
+      <div class="notice" style="margin-top:18px"><div class="ic-wrap"><svg class="ic sm"><use href="#i-shield"/></svg></div><div style="font-size:12px">Tài khoản cục bộ (ngoài AD) yêu cầu <b>xác thực 2 lớp (MFA)</b>. Máy trong mạng nội bộ ưu tiên đăng nhập AD-Domain.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5l4 2.5-4 2.5z" fill="currentColor"/><path d="M8 21h8"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h5"/></symbol>
+<symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13l-1.5 7L12 18l4.5 2L15 13"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 6.5a3 3 0 0 1 0 5.6"/><path d="M17 15c2 .4 3.5 2 3.5 4.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.5 21a2 2 0 0 1-3 0"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M22 12h-3M5 12H2M18.4 5.6l-2 2M7.6 16.4l-2 2M18.4 18.4l-2-2M7.6 7.6l-2-2"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5V3h4"/><path d="M14 12H3m0 0 4-4m-4 4 4 4"/><path d="M14 8V5h7v14h-7v-3"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.8z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol></defs></svg>
+
+<!-- ===== TOPBAR ===== -->
+<header class="topbar">
+  <button class="hamb" onclick="document.body.classList.toggle('nav-open')" aria-label="Mở menu điều hướng"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <div class="brand">
+    <img src="../../public/logo-school-round.png" alt="VBS" onerror="this.style.display='none'">
+    <div class="bt">E-Learning VBS<small>Hệ thống Quản lý Đào tạo — TKV</small></div>
+  </div>
+  <div class="searchbar"><svg class="ic sm"><use href="#i-search"/></svg><input placeholder="Tìm khóa học, học viên, tài liệu..."></div>
+  <div class="top-right">
+    <div class="role-switch" id="roleSwitch">
+      <button data-role="hv" data-href="../../index.html" class="active">Học viên</button>
+      <button data-role="gv" data-href="../gv/dashboard-giang-vien.html">Giảng viên / CBQL</button>
+      <button data-role="ad" data-href="../ad/quan-ly-nguoi-dung.html">Quản trị HT</button>
+      <button data-role="ld" data-href="../ld/dashboard-lanh-dao.html">Lãnh đạo</button>
+    </div>
+    <button class="iconbtn" id="bellBtn" aria-label="Thông báo"><svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span></button>
+    <div class="avatar" id="topAvatar">NA</div>
+    <button class="iconbtn" onclick="showLogin()" title="Đăng nhập / Đăng xuất" aria-label="Đăng nhập hoặc đăng xuất"><svg class="ic"><use href="#i-logout"/></svg></button>
+  </div>
+</header>
+<div class="scrim" onclick="document.body.classList.remove('nav-open')"></div>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <nav class="side-role active" data-role="hv">
+    <div class="side-cap">Học tập</div>
+    <a class="nav-item" data-target="hv-dash" data-href="../../index.html"><svg class="ic"><use href="#i-home"/></svg>Trang chủ</a>
+    <a class="nav-item" data-target="hv-courses" data-href="khoa-hoc-cua-toi.html"><svg class="ic"><use href="#i-book"/></svg>Khóa học của tôi<span class="badge2">4</span></a>
+    <a class="nav-item" data-target="hv-learn" data-href="hoc-bai-giang.html"><svg class="ic"><use href="#i-play"/></svg>Học bài giảng</a>
+    <a class="nav-item" data-target="hv-essay" data-href="bai-tu-luan.html"><svg class="ic"><use href="#i-doc"/></svg>Bài tự luận</a>
+    <a class="nav-item" data-target="hv-schedule" data-href="lich-hoc-thi.html"><svg class="ic"><use href="#i-cal"/></svg>Lịch học &amp; thi</a>
+    <a class="nav-item" data-target="hv-exam" data-href="lam-bai-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Làm bài thi</a>
+    <a class="nav-item" data-target="hv-result" data-href="ket-qua-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Kết quả bài thi</a>
+    <div class="side-cap">Tương tác</div>
+    <a class="nav-item" data-target="hv-discussion" data-href="thao-luan.html"><svg class="ic"><use href="#i-users"/></svg>Thảo luận &amp; hỏi đáp</a>
+    <a class="nav-item active" data-target="hv-survey" data-href="khao-sat.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát</a>
+    <div class="side-cap">Thành tích</div>
+    <a class="nav-item" data-target="hv-cert" data-href="chung-chi-hoc-vien.html"><svg class="ic"><use href="#i-cert"/></svg>Chứng chỉ</a>
+    <a class="nav-item" data-target="hv-rank" data-href="xep-hang.html"><svg class="ic"><use href="#i-star"/></svg>Xếp hạng &amp; điểm</a>
+    <div class="side-cap">Tài khoản</div>
+    <a class="nav-item" data-target="hv-profile" data-href="thong-tin-ca-nhan.html"><svg class="ic"><use href="#i-settings"/></svg>Thông tin cá nhân</a>
+  </nav>
+  <nav class="side-role" data-role="gv">
+    <div class="side-cap">Nghiệp vụ đào tạo</div>
+    <a class="nav-item" data-target="gv-dash" data-href="../gv/dashboard-giang-vien.html"><svg class="ic"><use href="#i-home"/></svg>Tổng quan</a>
+    <a class="nav-item" data-target="gv-classes" data-href="../gv/quan-ly-lop-hoc.html"><svg class="ic"><use href="#i-book"/></svg>Quản lý lớp học</a>
+    <a class="nav-item" data-target="gv-content" data-href="../gv/quan-ly-hoc-lieu.html"><svg class="ic"><use href="#i-video"/></svg>Nội dung &amp; học liệu</a>
+    <a class="nav-item" data-target="gv-exam" data-href="../gv/ngan-hang-de-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Ngân hàng đề thi</a>
+    <a class="nav-item" data-target="gv-proctor" data-href="../gv/giam-sat-thi.html"><svg class="ic"><use href="#i-shield"/></svg>Giám sát thi</a>
+    <a class="nav-item" data-target="gv-examsession" data-href="../gv/ca-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Tổ chức ca thi</a>
+    <a class="nav-item" data-target="gv-grade" data-href="../gv/diem-danh-cham-diem.html"><svg class="ic"><use href="#i-check"/></svg>Điểm danh &amp; chấm điểm</a>
+    <a class="nav-item" data-target="gv-cert" data-href="../gv/quan-ly-chung-chi.html"><svg class="ic"><use href="#i-cert"/></svg>Quản lý chứng chỉ</a>
+    <div class="side-cap">Kế hoạch</div>
+    <a class="nav-item" data-target="gv-plan" data-href="../gv/ke-hoach-dao-tao.html"><svg class="ic"><use href="#i-cal"/></svg>Kế hoạch &amp; nhu cầu</a>
+    <a class="nav-item" data-target="gv-needsurvey" data-href="../gv/khao-sat-nhu-cau.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát nhu cầu</a>
+    <a class="nav-item" data-target="gv-completion" data-href="../gv/xet-hoan-thanh.html"><svg class="ic"><use href="#i-check"/></svg>Xét hoàn thành</a>
+    <a class="nav-item" data-target="gv-cost" data-href="../gv/chi-phi-dao-tao.html"><svg class="ic"><use href="#i-money"/></svg>Chi phí đào tạo</a>
+    <div class="side-cap">Chương trình</div>
+    <a class="nav-item" data-target="gv-instructor" data-href="../gv/quan-ly-giang-vien.html"><svg class="ic"><use href="#i-users"/></svg>Quản lý giảng viên</a>
+    <a class="nav-item" data-target="gv-competency" data-href="../gv/khung-nang-luc.html"><svg class="ic"><use href="#i-target"/></svg>Khung năng lực</a>
+    <a class="nav-item" data-target="gv-program" data-href="../gv/chu-de-chuong-trinh.html"><svg class="ic"><use href="#i-book"/></svg>Chủ đề &amp; chương trình</a>
+  </nav>
+  <nav class="side-role" data-role="ad">
+    <div class="side-cap">Quản trị hệ thống</div>
+    <a class="nav-item" data-target="ad-users" data-href="../ad/quan-ly-nguoi-dung.html"><svg class="ic"><use href="#i-users"/></svg>Người dùng<span class="badge2">5k</span></a>
+    <a class="nav-item" data-target="ad-rbac" data-href="../ad/phan-quyen.html"><svg class="ic"><use href="#i-shield"/></svg>Phân quyền (RBAC)</a>
+    <a class="nav-item" data-target="ad-catalog" data-href="../ad/danh-muc-he-thong.html"><svg class="ic"><use href="#i-list"/></svg>Danh mục hệ thống</a>
+    <div class="side-cap">Cấu hình</div>
+    <a class="nav-item" data-target="ad-config" data-href="../ad/thiet-lap-he-thong.html"><svg class="ic"><use href="#i-settings"/></svg>Thiết lập hệ thống</a>
+    <a class="nav-item" data-target="ad-log" data-href="../ad/nhat-ky-he-thong.html"><svg class="ic"><use href="#i-doc"/></svg>Nhật ký (log)</a>
+  </nav>
+  <nav class="side-role" data-role="ld">
+    <div class="side-cap">Báo cáo &amp; phân tích</div>
+    <a class="nav-item" data-target="ld-dash" data-href="../ld/dashboard-lanh-dao.html"><svg class="ic"><use href="#i-chart"/></svg>Dashboard tổng hợp</a>
+    <a class="nav-item" data-target="ld-kpi" data-href="../ld/bao-cao-kpi.html"><svg class="ic"><use href="#i-target"/></svg>KPI đào tạo</a>
+    <a class="nav-item" data-target="ld-unit" data-href="../ld/bao-cao-don-vi.html"><svg class="ic"><use href="#i-users"/></svg>Báo cáo theo đơn vị</a>
+  </nav>
+  <div class="side-foot">Prototype giao diện · v0.2<br>© VBS — TKV 2026</div>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main">
+  <div class="sv-page">
+    <nav class="sv-crumb" aria-label="Đường dẫn trang">
+      <a data-href="../../index.html">Trang chủ</a>
+      <span class="sep" aria-hidden="true">›</span>
+      <span class="cur">Khảo sát sau đào tạo</span>
+    </nav>
+
+    <header class="sv-top-bar">
+      <h1>Khảo sát sau đào tạo</h1>
+      <div class="sv-tabs" id="svTabGroup" role="tablist" aria-label="Trạng thái phiếu khảo sát">
+        <button type="button" class="sv-tab-btn active" data-tab="pending" role="tab" aria-selected="true">
+          Chờ thực hiện <span class="sv-tab-cnt" id="cntPending">2</span>
+        </button>
+        <button type="button" class="sv-tab-btn" data-tab="completed" role="tab" aria-selected="false">
+          Đã hoàn thành <span class="sv-tab-cnt" id="cntCompleted">1</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Danh sách khảo sát chờ thực hiện / đã hoàn thành -->
+    <section class="sv-selector-list" id="svSelectorList" aria-label="Danh sách phiếu khảo sát của học viên"></section>
+
+    <div class="sv-empty-tab" id="svEmptyTab">
+      <h3 style="font-size:16px;font-weight:700;color:var(--text)">Bạn đã hoàn thành toàn bộ khảo sát!</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin:6px 0 14px">Hiện không còn khóa học nào chờ đánh giá. Bạn có thể xem lại các phiếu đã gửi ở mục Đã hoàn thành.</p>
+      <button type="button" class="btn primary" id="svSwitchToCompletedBtn">Xem khảo sát đã hoàn thành</button>
+    </div>
+
+    <!-- Khối thông tin khóa học (Khớp KhaoSat.png) -->
+    <section class="sv-course-banner" id="svCourseBanner" aria-labelledby="svCourseTitle">
+      <div class="sv-illust-box" aria-hidden="true">
+        <svg width="108" height="78" viewBox="0 0 108 78" fill="none">
+          <!-- Bảng kẹp hồ sơ khảo sát -->
+          <rect x="18" y="10" width="48" height="60" rx="5" fill="#2A4D87"/>
+          <rect x="22" y="15" width="40" height="51" rx="3" fill="#FFFFFF"/>
+          <rect x="33" y="6" width="18" height="8" rx="3" fill="#5D7FB9"/>
+          <circle cx="42" cy="9.5" r="1.8" fill="#FFFFFF"/>
+          <!-- 3 mục đánh dấu trên bảng -->
+          <rect x="27" y="23" width="7.5" height="7.5" rx="1.5" fill="#3B82F6"/>
+          <path d="M29 26.8l1.6 1.6 2.8-3" stroke="#FFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="38" y="24.5" width="18" height="2.2" rx="1.1" fill="#CBD5E1"/>
+          <rect x="38" y="28.5" width="13" height="2" rx="1" fill="#E2E8F0"/>
+
+          <rect x="27" y="36" width="7.5" height="7.5" rx="1.5" fill="#3B82F6"/>
+          <path d="M29 39.8l1.6 1.6 2.8-3" stroke="#FFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="38" y="37.5" width="18" height="2.2" rx="1.1" fill="#CBD5E1"/>
+          <rect x="38" y="41.5" width="11" height="2" rx="1" fill="#E2E8F0"/>
+
+          <rect x="27" y="49" width="7.5" height="7.5" rx="1.5" fill="#3B82F6"/>
+          <path d="M29 52.8l1.6 1.6 2.8-3" stroke="#FFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="38" y="50.5" width="16" height="2.2" rx="1.1" fill="#CBD5E1"/>
+          <rect x="38" y="54.5" width="10" height="2" rx="1" fill="#E2E8F0"/>
+
+          <!-- Bút chì vàng nghiêng -->
+          <g transform="rotate(18 65 44)">
+            <rect x="63" y="22" width="4.5" height="34" rx="1" fill="#F59E0B"/>
+            <rect x="63" y="19" width="4.5" height="4" rx="1" fill="#F87171"/>
+            <polygon points="63,56 67.5,56 65.25,62" fill="#FDE68A"/>
+            <polygon points="64.5,60 66,60 65.25,62" fill="#1E293B"/>
+          </g>
+
+          <!-- 4 biểu tượng mặt cười dọc bên phải -->
+          <circle cx="84" cy="17" r="6" fill="#FBBF24"/>
+          <circle cx="82" cy="15.7" r=".8" fill="#78350F"/><circle cx="86" cy="15.7" r=".8" fill="#78350F"/>
+          <line x1="81.8" y1="19.2" x2="86.2" y2="19.2" stroke="#78350F" stroke-width="1.1" stroke-linecap="round"/>
+
+          <circle cx="84" cy="32" r="6" fill="#FB923C"/>
+          <circle cx="82" cy="30.7" r=".8" fill="#7C2D12"/><circle cx="86" cy="30.7" r=".8" fill="#7C2D12"/>
+          <path d="M81.6 34.8c1-1.2 3.8-1.2 4.8 0" stroke="#7C2D12" stroke-width="1.1" stroke-linecap="round"/>
+
+          <circle cx="84" cy="47" r="6" fill="#A3E635"/>
+          <circle cx="82" cy="45.7" r=".8" fill="#365314"/><circle cx="86" cy="45.7" r=".8" fill="#365314"/>
+          <path d="M81.5 48.6c1.1 1.4 3.9 1.4 5 0" stroke="#365314" stroke-width="1.1" stroke-linecap="round"/>
+
+          <circle cx="84" cy="62" r="6" fill="#22C55E"/>
+          <circle cx="82" cy="60.7" r=".8" fill="#052E16"/><circle cx="86" cy="60.7" r=".8" fill="#052E16"/>
+          <path d="M81.3 63.3c1.2 1.8 4.2 1.8 5.4 0" stroke="#052E16" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="sv-course-main">
+        <h2 id="svCourseTitle">Huấn luyện An toàn vệ sinh lao động hầm lò — Nhóm 2</h2>
+        <div class="sv-course-line">Giảng viên: <strong id="svLecturer">TS. Trần Minh</strong> · Mã lớp: <strong id="svClassCode">AT-2026-12</strong></div>
+        <div class="sv-course-line">Thời gian học: <span id="svPeriod">02/11/2026 - 05/12/2026</span></div>
+      </div>
+
+      <div class="sv-deadline-box" id="svDeadlineBox">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/><path d="m9.5 14 2 2 3.5-3.5"/></svg>
+        <span id="svDeadlineText">Thời hạn khảo sát: 20/12/2026</span>
+      </div>
+    </section>
+
+    <!-- Phiếu khảo sát chi tiết (Khớp KhaoSat.png) -->
+    <form class="sv-form-card" id="svFormCard" novalidate>
+      <div class="sv-form-header">
+        <div>
+          <h3>Khảo sát sau đào tạo</h3>
+          <p>Ý kiến của bạn rất quan trọng để chúng tôi cải thiện chất lượng khóa học tốt hơn. Vui lòng dành vài phút để hoàn thành khảo sát.</p>
+        </div>
+        <div class="sv-header-tools">
+          <label class="anon-toggle checked" id="anonToggleWrap" title="Ẩn họ tên và mã nhân viên trên báo cáo gửi Giảng viên">
+            <input type="checkbox" id="anonInput" checked>
+            <span>Gửi khảo sát ẩn danh</span>
+          </label>
+          <button type="button" class="sv-reset-link" id="svResetBtn">Đặt lại lựa chọn</button>
+        </div>
+      </div>
+
+      <!-- Thông báo khi phiếu đã hoàn thành -->
+      <div class="sv-done-banner" id="svDoneBanner" role="status">
+        <div class="sv-done-left">
+          <span class="sv-done-ic" aria-hidden="true">✓</span>
+          <div>
+            <strong id="svDoneTitle">Đã hoàn tất gửi phiếu khảo sát sau đào tạo!</strong>
+            <span id="svDoneMeta">Cảm ơn ý kiến đóng góp quý báu của bạn giúp Trường VBS nâng cao chất lượng giảng dạy.</span>
+          </div>
+        </div>
+        <button type="button" class="btn primary sm" id="svNextPendingBtn" style="display:none">Khảo sát khóa tiếp theo →</button>
+      </div>
+
+      <!-- Cảnh báo kiểm tra hợp lệ -->
+      <div class="sv-validation-box" id="svValidationBox" role="alert">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><circle cx="12" cy="16" r=".8" fill="currentColor"/></svg>
+        <span id="svValidationText">Vui lòng chọn đầy đủ các tiêu chí đánh giá bắt buộc từ Câu 1 đến Câu 5 trước khi gửi khảo sát.</span>
+      </div>
+
+      <!-- Câu 1: Mức độ phù hợp mục tiêu & công việc -->
+      <div class="sv-q-block" id="qBlock1">
+        <label class="sv-q-label">1. Nội dung khóa học đáp ứng được mục tiêu học tập và phù hợp với công việc thực tế của bạn<span class="req">*</span></label>
+        <div class="likert-grid" data-question="q1" role="radiogroup" aria-label="Câu 1: Nội dung khóa học đáp ứng mục tiêu học tập và công việc"></div>
+        <div class="sv-q-err">Vui lòng chọn mức độ đánh giá về sự phù hợp của nội dung khóa học.</div>
+      </div>
+
+      <!-- Câu 2: Đánh giá Giảng viên (1-5 sao tương tác) -->
+      <div class="sv-q-block" id="qBlock2">
+        <label class="sv-q-label">2. Giảng viên truyền đạt dễ hiểu, rõ ràng và gắn sát thực tiễn sản xuất<span class="req">*</span></label>
+        <div class="star-rating-wrap">
+          <div class="star-row" id="starRatingRow" role="radiogroup" aria-label="Câu 2: Chọn số sao đánh giá giảng viên từ 1 đến 5 sao"></div>
+          <span class="star-caption" id="starCaption">4/5 sao — Truyền đạt tốt</span>
+        </div>
+        <div class="sv-q-err">Vui lòng chọn từ 1 đến 5 sao để đánh giá chất lượng giảng dạy của giảng viên.</div>
+      </div>
+
+      <!-- Câu 3: Đánh giá Tài liệu, học liệu -->
+      <div class="sv-q-block" id="qBlock3">
+        <label class="sv-q-label">3. Tài liệu, học liệu của khóa học đầy đủ và hữu ích<span class="req">*</span></label>
+        <div class="likert-grid" data-question="q3" role="radiogroup" aria-label="Câu 3: Tài liệu, học liệu của khóa học hữu ích"></div>
+        <div class="sv-q-err">Vui lòng chọn mức độ đánh giá về chất lượng tài liệu, học liệu.</div>
+      </div>
+
+      <!-- Câu 4: Đánh giá Hệ thống học trực tuyến -->
+      <div class="sv-q-block" id="qBlock4">
+        <label class="sv-q-label">4. Hệ thống học trực tuyến dễ sử dụng và hỗ trợ học tập ổn định<span class="req">*</span></label>
+        <div class="likert-grid" data-question="q4" role="radiogroup" aria-label="Câu 4: Hệ thống học trực tuyến dễ sử dụng"></div>
+        <div class="sv-q-err">Vui lòng chọn mức độ đánh giá về hệ thống học trực tuyến.</div>
+      </div>
+
+      <!-- Câu 5: Mức độ hài lòng tổng thể (5 thẻ biểu cảm khớp KhaoSat.png) -->
+      <div class="sv-q-block" id="qBlock5">
+        <label class="sv-q-label">5. Bạn có hài lòng với khóa học này không?<span class="req">*</span></label>
+        <div class="face-grid" id="faceGrid" role="radiogroup" aria-label="Câu 5: Mức độ hài lòng chung với khóa học"></div>
+        <div class="sv-q-err">Vui lòng chọn mức độ hài lòng tổng thể của bạn đối với khóa học.</div>
+      </div>
+
+      <!-- Câu 6: Ý kiến đóng góp (0/500 ký tự) -->
+      <div class="sv-q-block" id="qBlock6" style="margin-bottom:8px">
+        <label class="sv-q-label" for="svCommentInput">6. Ý kiến đóng góp của bạn để giúp chúng tôi cải thiện khóa học tốt hơn:</label>
+        <div class="sv-textarea-wrap">
+          <textarea id="svCommentInput" maxlength="500" placeholder="Nhập ý kiến đóng góp về chuyên đề, giảng viên, tài liệu hoặc công tác tổ chức lớp học tại đây..."></textarea>
+          <span class="sv-char-count" id="svCharCount">0/500</span>
+        </div>
+      </div>
+
+      <!-- Nút hành động căn giữa khớp KhaoSat.png -->
+      <div class="sv-actions" id="svFooterActions">
+        <button type="button" class="sv-btn-back" id="svBackBtn">Quay lại</button>
+        <button type="submit" class="sv-btn-submit" id="svSubmitBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+          <span>Gửi khảo sát</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<!-- Toast thông báo -->
+<div class="sv-toast" id="svToast" role="status" aria-live="polite">
+  <span class="sv-toast-ic" aria-hidden="true">✓</span>
+  <span id="svToastText">Đã gửi khảo sát thành công.</span>
+</div>
+
+<script src="../../js/app.js"></script>
+<script>
+(() => {
+  const LIKERT_OPTIONS = [
+    { value: 1, label: 'Rất không đồng ý' },
+    { value: 2, label: 'Không đồng ý' },
+    { value: 3, label: 'Bình thường' },
+    { value: 4, label: 'Đồng ý' },
+    { value: 5, label: 'Rất đồng ý' }
+  ];
+
+  const STAR_LABELS = {
+    0: 'Chưa chọn mức sao đánh giá',
+    1: '1/5 sao — Cần cải thiện nhiều',
+    2: '2/5 sao — Chưa thật sự rõ ràng',
+    3: '3/5 sao — Đạt yêu cầu cơ bản',
+    4: '4/5 sao — Truyền đạt tốt, dễ hiểu',
+    5: '5/5 sao — Xuất sắc, rất sát thực tế'
+  };
+
+  const FACE_OPTIONS = [
+    {
+      value: 1,
+      label: 'Rất không hài lòng',
+      svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#EF4444"/><path d="M11.5 13l3.5 2M24.5 13l-3.5 2" stroke="#450A0A" stroke-width="1.8" stroke-linecap="round"/><circle cx="13.5" cy="16.5" r="1.4" fill="#450A0A"/><circle cx="22.5" cy="16.5" r="1.4" fill="#450A0A"/><path d="M12.5 25c1.8-2.6 9.2-2.6 11 0" stroke="#450A0A" stroke-width="2" stroke-linecap="round"/></svg>'
+    },
+    {
+      value: 2,
+      label: 'Không hài lòng',
+      svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#FB923C"/><circle cx="13.5" cy="15.5" r="1.5" fill="#431407"/><circle cx="22.5" cy="15.5" r="1.5" fill="#431407"/><path d="M13 24.2c1.8-2 8.2-2 10 0" stroke="#431407" stroke-width="1.9" stroke-linecap="round"/></svg>'
+    },
+    {
+      value: 3,
+      label: 'Bình thường',
+      svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#FBBF24"/><circle cx="13.5" cy="15.5" r="1.5" fill="#451A03"/><circle cx="22.5" cy="15.5" r="1.5" fill="#451A03"/><line x1="13" y1="23" x2="23" y2="23" stroke="#451A03" stroke-width="2" stroke-linecap="round"/></svg>'
+    },
+    {
+      value: 4,
+      label: 'Hài lòng',
+      svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#4ADE80"/><circle cx="13.5" cy="15.2" r="1.5" fill="#052E16"/><circle cx="22.5" cy="15.2" r="1.5" fill="#052E16"/><path d="M12.5 21.5c1.8 3 9.2 3 11 0" stroke="#052E16" stroke-width="2" stroke-linecap="round"/></svg>'
+    },
+    {
+      value: 5,
+      label: 'Rất hài lòng',
+      svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#14B8A6"/><path d="m13.5 12.2.8 1.7 1.8.3-1.3 1.2.3 1.8-1.6-.8-1.6.8.3-1.8-1.3-1.2 1.8-.3zM22.5 12.2l.8 1.7 1.8.3-1.3 1.2.3 1.8-1.6-.8-1.6.8.3-1.8-1.3-1.2 1.8-.3z" fill="#FFFFFF"/><path d="M12 21.2c2 3.8 10 3.8 12 0Z" fill="#042F2E" stroke="#042F2E" stroke-width="1.4" stroke-linejoin="round"/></svg>'
+    }
+  ];
+
+  const surveys = [
+    {
+      id: 'sv-1',
+      status: 'pending',
+      title: 'Huấn luyện An toàn vệ sinh lao động hầm lò — Nhóm 2',
+      classCode: 'AT-2026-12',
+      lecturer: 'TS. Trần Minh',
+      period: '02/11/2026 - 05/12/2026',
+      deadline: '20/12/2026',
+      submittedDate: '',
+      answers: {
+        q1: 4,
+        q2: 4,
+        q3: 4,
+        q4: 3,
+        q5: 4,
+        comment: '',
+        anonymous: true
+      }
+    },
+    {
+      id: 'sv-2',
+      status: 'pending',
+      title: 'Chuyển đổi số & Tự động hóa khai thác mỏ TKV',
+      classCode: 'CDS-2026-03',
+      lecturer: 'ThS. Lê Quang Hải',
+      period: '15/11/2026 - 08/12/2026',
+      deadline: '25/12/2026',
+      submittedDate: '',
+      answers: {
+        q1: 0,
+        q2: 0,
+        q3: 0,
+        q4: 0,
+        q5: 0,
+        comment: '',
+        anonymous: true
+      }
+    },
+    {
+      id: 'sv-3',
+      status: 'completed',
+      title: 'Quản trị sản xuất cấp trung các đơn vị TKV',
+      classCode: 'QT-2026-05',
+      lecturer: 'PGS.TS. Nguyễn Hoàng',
+      period: '01/10/2026 - 25/11/2026',
+      deadline: '05/12/2026',
+      submittedDate: '28/11/2026',
+      answers: {
+        q1: 5,
+        q2: 5,
+        q3: 5,
+        q4: 4,
+        q5: 5,
+        comment: 'Các tình huống tính toán định mức chi phí và điều hành ca sản xuất rất thiết thực, áp dụng được ngay tại phân xưởng.',
+        anonymous: true
+      }
+    }
+  ];
+
+  let activeTab = 'pending';
+  let activeSurveyId = 'sv-1';
+  let hoverStars = 0;
+  let toastTimer = null;
+
+  const showToast = (msg) => {
+    const toast = document.getElementById('svToast');
+    document.getElementById('svToastText').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3600);
+  };
+
+  const getActiveSurvey = () => surveys.find((s) => s.id === activeSurveyId) || surveys[0];
+
+  const clearValidationErrors = () => {
+    document.getElementById('svValidationBox').classList.remove('show');
+    [1, 2, 3, 4, 5].forEach((n) => document.getElementById(`qBlock${n}`).classList.remove('invalid'));
+  };
+
+  const renderTabsAndSelector = () => {
+    const pendingList = surveys.filter((s) => s.status === 'pending');
+    const completedList = surveys.filter((s) => s.status === 'completed');
+
+    document.getElementById('cntPending').textContent = pendingList.length;
+    document.getElementById('cntCompleted').textContent = completedList.length;
+
+    document.querySelectorAll('#svTabGroup .sv-tab-btn').forEach((btn) => {
+      const isAct = btn.dataset.tab === activeTab;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+
+    const listForTab = activeTab === 'pending' ? pendingList : completedList;
+    const selectorEl = document.getElementById('svSelectorList');
+    const emptyTabEl = document.getElementById('svEmptyTab');
+    const bannerEl = document.getElementById('svCourseBanner');
+    const formEl = document.getElementById('svFormCard');
+
+    if (listForTab.length === 0) {
+      selectorEl.innerHTML = '';
+      selectorEl.style.display = 'none';
+      emptyTabEl.classList.add('show');
+      bannerEl.style.display = 'none';
+      formEl.style.display = 'none';
+      return;
+    }
+
+    emptyTabEl.classList.remove('show');
+    selectorEl.style.display = 'grid';
+    bannerEl.style.display = 'flex';
+    formEl.style.display = 'block';
+
+    if (!listForTab.some((s) => s.id === activeSurveyId)) {
+      activeSurveyId = listForTab[0].id;
+    }
+
+    selectorEl.innerHTML = listForTab.map((sv) => {
+      const isAct = sv.id === activeSurveyId;
+      const badge = sv.status === 'pending'
+        ? `<span class="sv-pill pending">Hạn ${sv.deadline}</span>`
+        : `<span class="sv-pill done">Đã gửi ${sv.submittedDate}</span>`;
+      return `
+        <button type="button" class="sv-select-card ${isAct ? 'active' : ''}" data-survey-id="${sv.id}">
+          <span class="sv-select-info">
+            <strong>${sv.title}</strong>
+            <small>Lớp ${sv.classCode} · GV: ${sv.lecturer}</small>
+          </span>
+          ${badge}
+        </button>
+      `;
+    }).join('');
+  };
+
+  const renderLikertQuestions = (survey) => {
+    const isCompleted = survey.status === 'completed';
+    ['q1', 'q3', 'q4'].forEach((qKey) => {
+      const grid = document.querySelector(`.likert-grid[data-question="${qKey}"]`);
+      const currentVal = survey.answers[qKey];
+      if (!grid.children.length) {
+        grid.innerHTML = LIKERT_OPTIONS.map((opt) => `
+          <label class="likert-opt" data-val="${opt.value}">
+            <input type="radio" name="${qKey}" value="${opt.value}">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span>${opt.label}</span>
+          </label>
+        `).join('');
+      }
+      grid.querySelectorAll('.likert-opt').forEach((label) => {
+        const val = Number(label.dataset.val);
+        const selected = currentVal === val;
+        label.classList.toggle('selected', selected);
+        const input = label.querySelector('input');
+        input.checked = selected;
+        input.disabled = isCompleted;
+      });
+    });
+  };
+
+  const renderStars = (survey) => {
+    const starRow = document.getElementById('starRatingRow');
+    if (!starRow.children.length) {
+      starRow.innerHTML = [1, 2, 3, 4, 5].map((num) => `
+        <button type="button" class="star-btn" data-star="${num}" role="radio" aria-checked="false" aria-label="${num} sao">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 2.6 2.9 6 6.6.95-4.78 4.65 1.13 6.58L12 17.67l-5.85 3.11 1.13-6.58L2.5 9.55l6.6-.95Z"/>
+          </svg>
+        </button>
+      `).join('');
+    }
+    const isCompleted = survey.status === 'completed';
+    const displayCount = hoverStars || survey.answers.q2;
+    starRow.querySelectorAll('.star-btn').forEach((btn) => {
+      const num = Number(btn.dataset.star);
+      const isFilled = survey.answers.q2 >= num && !hoverStars;
+      const isPreview = hoverStars >= num;
+      btn.classList.toggle('filled', isFilled);
+      btn.classList.toggle('preview', isPreview);
+      btn.setAttribute('aria-checked', String(survey.answers.q2 === num));
+      btn.disabled = isCompleted;
+    });
+    document.getElementById('starCaption').textContent = STAR_LABELS[displayCount] || STAR_LABELS[0];
+  };
+
+  const renderFaces = (survey) => {
+    const faceGrid = document.getElementById('faceGrid');
+    const currentVal = survey.answers.q5;
+    const isCompleted = survey.status === 'completed';
+    if (!faceGrid.children.length) {
+      faceGrid.innerHTML = FACE_OPTIONS.map((face) => `
+        <label class="face-card" data-val="${face.value}">
+          <input type="radio" name="q5" value="${face.value}">
+          ${face.svg}
+          <span>${face.label}</span>
+        </label>
+      `).join('');
+    }
+    faceGrid.querySelectorAll('.face-card').forEach((card) => {
+      const val = Number(card.dataset.val);
+      const selected = currentVal === val;
+      card.classList.toggle('selected', selected);
+      const input = card.querySelector('input');
+      input.checked = selected;
+      input.disabled = isCompleted;
+    });
+  };
+
+  const renderActiveSurvey = () => {
+    renderTabsAndSelector();
+    const survey = getActiveSurvey();
+    if (!survey) return;
+
+    const isDone = survey.status === 'completed';
+
+    document.getElementById('svCourseTitle').textContent = survey.title;
+    document.getElementById('svLecturer').textContent = survey.lecturer;
+    document.getElementById('svClassCode').textContent = survey.classCode;
+    document.getElementById('svPeriod').textContent = survey.period;
+
+    const deadlineBox = document.getElementById('svDeadlineBox');
+    deadlineBox.classList.toggle('is-done', isDone);
+    document.getElementById('svDeadlineText').textContent = isDone
+      ? `Đã hoàn thành: ${survey.submittedDate}`
+      : `Thời hạn khảo sát: ${survey.deadline}`;
+
+    const formCard = document.getElementById('svFormCard');
+    formCard.classList.toggle('readonly', isDone);
+
+    // Trạng thái ẩn danh
+    const anonInput = document.getElementById('anonInput');
+    const anonWrap = document.getElementById('anonToggleWrap');
+    anonInput.checked = Boolean(survey.answers.anonymous);
+    anonInput.disabled = isDone;
+    anonWrap.classList.toggle('checked', anonInput.checked);
+
+    document.getElementById('svResetBtn').style.display = isDone ? 'none' : 'inline-block';
+
+    // Banner hoàn thành
+    const doneBanner = document.getElementById('svDoneBanner');
+    const nextPendingBtn = document.getElementById('svNextPendingBtn');
+    const remainingPending = surveys.filter((s) => s.status === 'pending');
+
+    if (isDone) {
+      doneBanner.classList.add('show');
+      const modeText = survey.answers.anonymous ? 'Chế độ ẩn danh' : 'Định danh học viên';
+      document.getElementById('svDoneTitle').textContent = `Phiếu khảo sát lớp ${survey.classCode} đã được ghi nhận (${survey.submittedDate})`;
+      document.getElementById('svDoneMeta').textContent = `Đánh giá giảng viên: ${survey.answers.q2}/5 sao · Hình thức gửi: ${modeText}.`;
+      nextPendingBtn.style.display = remainingPending.length > 0 ? 'inline-flex' : 'none';
+    } else {
+      doneBanner.classList.remove('show');
+    }
+
+    renderLikertQuestions(survey);
+    renderStars(survey);
+    renderFaces(survey);
+
+    const commentEl = document.getElementById('svCommentInput');
+    commentEl.value = survey.answers.comment || '';
+    commentEl.readOnly = isDone;
+    document.getElementById('svCharCount').textContent = `${commentEl.value.length}/500`;
+
+    const submitBtn = document.getElementById('svSubmitBtn');
+    submitBtn.style.display = isDone ? 'none' : 'inline-flex';
+  };
+
+  // Chuyển tab Chờ thực hiện / Đã hoàn thành
+  document.getElementById('svTabGroup').addEventListener('click', (e) => {
+    const btn = e.target.closest('.sv-tab-btn');
+    if (!btn) return;
+    activeTab = btn.dataset.tab;
+    const candidates = surveys.filter((s) => s.status === activeTab);
+    if (candidates.length > 0) activeSurveyId = candidates[0].id;
+    clearValidationErrors();
+    renderActiveSurvey();
+  });
+
+  document.getElementById('svSwitchToCompletedBtn').addEventListener('click', () => {
+    activeTab = 'completed';
+    const candidates = surveys.filter((s) => s.status === 'completed');
+    if (candidates.length > 0) activeSurveyId = candidates[0].id;
+    renderActiveSurvey();
+  });
+
+  // Chọn khảo sát trong danh sách
+  document.getElementById('svSelectorList').addEventListener('click', (e) => {
+    const card = e.target.closest('[data-survey-id]');
+    if (!card) return;
+    activeSurveyId = card.dataset.surveyId;
+    clearValidationErrors();
+    renderActiveSurvey();
+  });
+
+  // Chọn đáp án Likert (Câu 1, 3, 4)
+  document.querySelectorAll('.likert-grid').forEach((grid) => {
+    grid.addEventListener('change', (e) => {
+      const survey = getActiveSurvey();
+      if (survey.status === 'completed') return;
+      const qKey = grid.dataset.question;
+      survey.answers[qKey] = Number(e.target.value);
+      const blockNum = qKey.slice(1);
+      document.getElementById(`qBlock${blockNum}`).classList.remove('invalid');
+      renderLikertQuestions(survey);
+    });
+  });
+
+  // Tương tác 1-5 Sao (Câu 2)
+  const starRow = document.getElementById('starRatingRow');
+  starRow.addEventListener('mouseover', (e) => {
+    const survey = getActiveSurvey();
+    if (survey.status === 'completed') return;
+    const btn = e.target.closest('[data-star]');
+    if (!btn) return;
+    const next = Number(btn.dataset.star);
+    if (hoverStars === next) return;
+    hoverStars = next;
+    renderStars(survey);
+  });
+
+  starRow.addEventListener('mouseleave', () => {
+    const survey = getActiveSurvey();
+    if (survey.status === 'completed') return;
+    if (hoverStars === 0) return;
+    hoverStars = 0;
+    renderStars(survey);
+  });
+
+  starRow.addEventListener('click', (e) => {
+    const survey = getActiveSurvey();
+    if (survey.status === 'completed') return;
+    const btn = e.target.closest('[data-star]');
+    if (!btn) return;
+    survey.answers.q2 = Number(btn.dataset.star);
+    hoverStars = 0;
+    document.getElementById('qBlock2').classList.remove('invalid');
+    renderStars(survey);
+  });
+
+  // Chọn biểu cảm Hài lòng (Câu 5)
+  document.getElementById('faceGrid').addEventListener('change', (e) => {
+    const survey = getActiveSurvey();
+    if (survey.status === 'completed') return;
+    survey.answers.q5 = Number(e.target.value);
+    document.getElementById('qBlock5').classList.remove('invalid');
+    renderFaces(survey);
+  });
+
+  // Nhập góp ý & đếm ký tự 0/500 (Câu 6)
+  const commentInput = document.getElementById('svCommentInput');
+  commentInput.addEventListener('input', () => {
+    const survey = getActiveSurvey();
+    if (survey.status === 'completed') return;
+    survey.answers.comment = commentInput.value;
+    document.getElementById('svCharCount').textContent = `${commentInput.value.length}/500`;
+  });
+
+  // Chế độ ẩn danh
+  document.getElementById('anonInput').addEventListener('change', (e) => {
+    const survey = getActiveSurvey();
+    if (survey.status === 'completed') return;
+    survey.answers.anonymous = e.target.checked;
+    document.getElementById('anonToggleWrap').classList.toggle('checked', e.target.checked);
+  });
+
+  // Đặt lại lựa chọn
+  document.getElementById('svResetBtn').addEventListener('click', () => {
+    const survey = getActiveSurvey();
+    if (survey.status === 'completed') return;
+    survey.answers = { q1: 0, q2: 0, q3: 0, q4: 0, q5: 0, comment: '', anonymous: survey.answers.anonymous };
+    clearValidationErrors();
+    renderActiveSurvey();
+    showToast('Đã đặt lại các lựa chọn trên phiếu khảo sát.');
+  });
+
+  // Nút Quay lại
+  document.getElementById('svBackBtn').addEventListener('click', () => {
+    if (activeTab === 'completed') {
+      const pending = surveys.filter((s) => s.status === 'pending');
+      if (pending.length > 0) {
+        activeTab = 'pending';
+        activeSurveyId = pending[0].id;
+        renderActiveSurvey();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+    }
+    window.location.href = 'khoa-hoc-cua-toi.html';
+  });
+
+  // Chuyển sang khảo sát chờ tiếp theo
+  document.getElementById('svNextPendingBtn').addEventListener('click', () => {
+    const nextPending = surveys.find((s) => s.status === 'pending');
+    if (nextPending) {
+      activeTab = 'pending';
+      activeSurveyId = nextPending.id;
+      clearValidationErrors();
+      renderActiveSurvey();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  // Kiểm tra hợp lệ & Gửi khảo sát
+  document.getElementById('svFormCard').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const survey = getActiveSurvey();
+    if (!survey || survey.status === 'completed') return;
+
+    clearValidationErrors();
+    const missing = [];
+    [1, 2, 3, 4, 5].forEach((num) => {
+      if (!survey.answers[`q${num}`]) {
+        missing.push(num);
+        document.getElementById(`qBlock${num}`).classList.add('invalid');
+      }
+    });
+
+    if (missing.length > 0) {
+      const valBox = document.getElementById('svValidationBox');
+      document.getElementById('svValidationText').textContent =
+        `Vui lòng hoàn thành các câu hỏi bắt buộc (còn thiếu Câu ${missing.join(', ')}) trước khi gửi khảo sát.`;
+      valBox.classList.add('show');
+      document.getElementById(`qBlock${missing[0]}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    survey.status = 'completed';
+    survey.submittedDate = '10/12/2026';
+    activeTab = 'completed';
+
+    renderActiveSurvey();
+    document.getElementById('svCourseBanner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast(survey.answers.anonymous
+      ? 'Đã gửi phiếu khảo sát ẩn danh thành công!'
+      : 'Đã gửi phiếu khảo sát sau đào tạo thành công!');
+  });
+
+  renderActiveSurvey();
+})();
+</script>
+</body>
+</html>

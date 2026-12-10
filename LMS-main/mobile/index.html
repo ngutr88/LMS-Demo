@@ -1,0 +1,1473 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0868f3">
+  <title>E-Learning VBS Mobile — Cổng Học viên TKV</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Bộ biểu tượng SVG nội bộ 100% (chạy hoàn toàn không cần Internet) -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="ic-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+      <symbol id="ic-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="ic-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="ic-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="ic-chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></symbol>
+      <symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></symbol>
+      <symbol id="ic-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></symbol>
+      <symbol id="ic-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></symbol>
+      <symbol id="ic-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4.5L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="ic-bookmark-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-4.5L19 21V5a2 2 0 0 0-2-2z"/></symbol>
+      <symbol id="ic-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+      <symbol id="ic-upload-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l-4-4-4 4"/><path d="M12 12v9"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></symbol>
+      <symbol id="ic-more-v" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></symbol>
+      <symbol id="ic-more-h" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></symbol>
+      <symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="ic-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+      <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 14 15 14 15 22"/></symbol>
+      <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+      <symbol id="ic-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="9.5" x2="21" y2="9.5"/></symbol>
+      <symbol id="ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/></symbol>
+      <symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+      <symbol id="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.2v13.6c0 .8.9 1.3 1.6.8l10.6-6.8c.6-.4.6-1.3 0-1.7L8.6 4.4c-.7-.5-1.6 0-1.6.8z"/></symbol>
+      <symbol id="ic-video" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="m17 10.2 4.2-2.6a.8.8 0 0 1 1.2.7v7.4a.8.8 0 0 1-1.2.7L17 13.8z"/></symbol>
+      <symbol id="ic-users" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 18.5c0-2.8 2.7-4.8 6-4.8s6 2 6 4.8v.5H3z"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16 14.2c2.6.3 4.8 1.9 5 4.3v.5h-4.2"/></symbol>
+      <symbol id="ic-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 11h6M9 15h4"/></symbol>
+      <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></symbol>
+      <symbol id="ic-pin-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 14.9 8.4 21.5 9.3 16.7 13.9 17.8 20.5 12 17.4 6.2 20.5 7.3 13.9 2.5 9.3 9.1 8.4 12 2.5"/></symbol>
+      <symbol id="ic-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 2 21 6 17 10"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><polyline points="7 22 3 18 7 14"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+      <symbol id="ic-alert-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><circle cx="12" cy="16" r=".8" fill="currentColor"/></symbol>
+      <symbol id="ic-alert-triangle" viewBox="0 0 24 24" fill="currentColor"><path d="M10.3 3.9 1.8 18.2a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9c.6 0 1 .4 1 1v3.8a1 1 0 1 1-2 0V10c0-.6.4-1 1-1zm0 8.5a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z"/></symbol>
+      <symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r=".8" fill="currentColor"/></symbol>
+      <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+      <symbol id="ic-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-4.8"/></symbol>
+      <symbol id="ic-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol>
+      <symbol id="ic-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+      <symbol id="ic-key" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 3a5.5 5.5 0 0 0-4.9 8L3 18.6V22h3.5v-2H9v-2.5h2.2l1.8-1.8A5.5 5.5 0 1 0 15.5 3zm1 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></symbol>
+      <symbol id="ic-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><path d="M13 13h4v4h-4z"/></symbol>
+      <symbol id="ic-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></symbol>
+      <symbol id="ic-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="8" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></symbol>
+      <symbol id="ic-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></symbol>
+      <symbol id="ic-pin" viewBox="0 0 24 24" fill="currentColor"><path d="m16 3 5 5-2 2-1.5-1.5-4.2 4.2.7 4.3-1.8 1.8-3.7-3.7L4 19.6 2.6 18.2l4.5-4.5-3.7-3.7L5.2 8.2l4.3.7 4.2-4.2L12.2 3.2z"/></symbol>
+      <symbol id="ic-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 0 1 5.3 1c0 1.8-2.6 2.3-2.6 3.8"/><circle cx="12" cy="17.2" r=".8" fill="currentColor"/></symbol>
+      <symbol id="ic-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 15-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/><path d="M21 9.5a3.5 3.5 0 0 1 0 5"/></symbol>
+      <symbol id="ic-thumb-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></symbol>
+      <symbol id="ic-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+      <symbol id="ic-at" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+      <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="ic-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="5.5"/><path d="m8.5 13-1.5 8 5-2.5 5 2.5-1.5-8"/></symbol>
+      <symbol id="ic-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+      <symbol id="ic-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
+      <symbol id="ic-grad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/></symbol>
+      <symbol id="ic-wifi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 12.86a10 10 0 0 1 5.17-2.89"/><circle cx="12" cy="20" r="1" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <main class="phone-shell" id="phoneShell" aria-label="Ứng dụng học tập di động E-Learning VBS (TKV)">
+    <!-- Cảnh báo chế độ ngoại tuyến khu vực mỏ sóng yếu -->
+    <div class="offline-banner" id="offlineBanner" hidden>
+      <svg class="svg-ic sm"><use href="#ic-wifi-off"/></svg>
+      <span>Chế độ ngoại tuyến — Đang mở học liệu đã tải về máy</span>
+    </div>
+
+    <!-- ================================================================
+         1. TAB 1: TRANG CHỦ (#trang-chu)
+         ================================================================ -->
+    <section class="screen is-active" id="screen-home" data-route="trang-chu" data-tab="home" aria-labelledby="home-title" aria-hidden="false">
+      <header class="top-header theme-blue">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="device-status"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></div>
+        </div>
+        <div class="home-topbar">
+          <div class="home-user">
+            <div class="avatar-circle lg" aria-hidden="true">NA</div>
+            <div class="home-greeting">
+              <span class="vbs-kicker">E-Learning VBS • TKV</span>
+              <h1 id="home-title">Xin chào, Nguyễn Văn An</h1>
+              <p>Kỹ sư khai thác hầm lò • Than Hà Lầm</p>
+            </div>
+          </div>
+          <div class="app-actions">
+            <button class="icon-btn light" type="button" id="homeQrBtn" aria-label="Quét mã QR điểm danh lớp học">
+              <svg class="svg-ic"><use href="#ic-qr"/></svg>
+            </button>
+            <button class="icon-btn light has-dot" type="button" id="homeNotifBtn" aria-label="Mở thông báo nhắc nhở (2 chưa đọc)">
+              <svg class="svg-ic"><use href="#ic-bell"/></svg>
+              <span class="notif-badge" id="notifCountBadge">2</span>
+            </button>
+          </div>
+        </div>
+        <div class="home-kpi-strip" aria-label="Thống kê học tập nhanh">
+          <div class="home-kpi"><strong>4</strong><span>Đang học</span></div>
+          <div class="home-kpi"><strong>68,5%</strong><span>Tiến độ TB</span></div>
+          <div class="home-kpi"><strong>2</strong><span>Ca thi tới</span></div>
+          <div class="home-kpi"><strong>1.240</strong><span>Điểm XP</span></div>
+        </div>
+      </header>
+
+      <div class="screen-scroll with-nav" id="homeScroll">
+        <!-- Nhắc lịch ca thi sắp tới -->
+        <article class="exam-alert-card surface">
+          <div class="exam-alert-head">
+            <span class="pill-tag warning"><svg class="svg-ic xs"><use href="#ic-clock"/></svg>Ca thi sắp diễn ra • 15:30 hôm nay</span>
+            <span class="code-tag">VBS2026</span>
+          </div>
+          <h2>Sát hạch An toàn VSLĐ hầm lò (Nhóm 3)</h2>
+          <p class="muted-line">26/06/2026 • 60 phút • 40 câu hỏi • Có giám sát chống chuyển tab</p>
+          <div class="exam-alert-actions">
+            <button class="btn-primary sm-block" type="button" data-go="exam-detail">
+              <svg class="svg-ic sm"><use href="#ic-play"/></svg>
+              <span>Xem quy chế &amp; vào phòng thi</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Lối tắt nhanh 4 nghiệp vụ -->
+        <section class="home-section" aria-label="Lối tắt nghiệp vụ">
+          <div class="quick-grid">
+            <button class="quick-tile" type="button" data-go="course-list" aria-label="Mở danh sách 12 khóa học">
+              <span class="quick-icon blue"><svg class="svg-ic"><use href="#ic-book"/></svg></span>
+              <strong>Khóa học</strong>
+              <small>12 chuyên đề</small>
+            </button>
+            <button class="quick-tile" type="button" data-go="assignment-detail" aria-label="Mở bài tập thực hành cần nộp">
+              <span class="quick-icon green"><svg class="svg-ic"><use href="#ic-clipboard"/></svg></span>
+              <strong>Bài tập</strong>
+              <small>1 chờ nộp</small>
+            </button>
+            <button class="quick-tile" type="button" data-go="exam-detail" aria-label="Mở ca thi trực tuyến">
+              <span class="quick-icon purple"><svg class="svg-ic"><use href="#ic-doc"/></svg></span>
+              <strong>Bài thi</strong>
+              <small>Ca A • 15:30</small>
+            </button>
+            <button class="quick-tile" type="button" id="quickQrTile" aria-label="Quét mã QR điểm danh lớp trực tiếp">
+              <span class="quick-icon orange"><svg class="svg-ic"><use href="#ic-qr"/></svg></span>
+              <strong>Điểm danh QR</strong>
+              <small>Lớp trực tiếp</small>
+            </button>
+          </div>
+        </section>
+
+        <!-- Tiếp tục học bài đang dở -->
+        <section class="home-section" aria-labelledby="home-continue-heading">
+          <div class="sec-head">
+            <h2 id="home-continue-heading">Tiếp tục học bài đang dở</h2>
+            <button class="link-btn" type="button" data-go="course-list">Xem tất cả ›</button>
+          </div>
+          <div id="homeContinueList" class="stack-gap"></div>
+        </section>
+
+        <!-- Tiến độ Khung năng lực theo chức danh -->
+        <section class="home-section" aria-labelledby="home-comp-heading">
+          <div class="sec-head">
+            <h2 id="home-comp-heading">Khung năng lực chức danh</h2>
+            <span class="pill-tag blue">Bậc 3/5</span>
+          </div>
+          <article class="surface comp-card" id="homeCompetencyCard"></article>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         2. TAB 2: DANH SÁCH KHÓA HỌC (#khoa-hoc) — Khớp KhoaHoc.png
+         ================================================================ -->
+    <section class="screen" id="course-list" data-route="khoa-hoc" data-tab="courses" aria-labelledby="list-title" aria-hidden="true">
+      <header class="top-header theme-light">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="device-status"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></div>
+        </div>
+        <div class="app-bar">
+          <button class="icon-btn nav-back" type="button" data-fallback="screen-home" aria-label="Quay lại Trang chủ">
+            <svg class="svg-ic"><use href="#ic-arrow-left"/></svg>
+          </button>
+          <h1 id="list-title">Khóa học</h1>
+          <div class="app-actions">
+            <button class="icon-btn" type="button" id="toggleCourseSearchBtn" aria-label="Tìm kiếm khóa học" aria-expanded="false">
+              <svg class="svg-ic"><use href="#ic-search"/></svg>
+            </button>
+            <button class="icon-btn" type="button" id="toggleCourseFilterBtn" aria-label="Bộ lọc hình thức và chuyên đề" aria-expanded="false">
+              <svg class="svg-ic"><use href="#ic-filter"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Thanh tìm kiếm tiếng Việt mở rộng -->
+        <div class="collapsible-bar" id="courseSearchPanel" hidden>
+          <div class="search-input-wrap">
+            <svg class="svg-ic sm muted"><use href="#ic-search"/></svg>
+            <input type="search" id="courseSearchInput" placeholder="Tìm tên khóa học, giảng viên, mã lớp..." aria-label="Từ khóa tìm kiếm khóa học">
+            <button class="icon-btn sm-hit" type="button" id="clearCourseSearchBtn" aria-label="Xóa từ khóa tìm kiếm">
+              <svg class="svg-ic sm"><use href="#ic-close"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bộ lọc hình thức đào tạo -->
+        <div class="collapsible-bar filter-drawer" id="courseFilterPanel" hidden>
+          <div class="filter-chip-group" role="group" aria-label="Lọc theo hình thức lớp học">
+            <button class="chip-btn active" type="button" data-mode="all">Tất cả hình thức</button>
+            <button class="chip-btn" type="button" data-mode="Trực tuyến">Trực tuyến</button>
+            <button class="chip-btn" type="button" data-mode="Kết hợp">Kết hợp</button>
+            <button class="chip-btn" type="button" data-mode="Trực tiếp">Trực tiếp</button>
+          </div>
+        </div>
+
+        <nav class="filter-tabs" aria-label="Lọc trạng thái khóa học">
+          <button class="filter-tab active" type="button" data-status="all">Tất cả</button>
+          <button class="filter-tab" type="button" data-status="learning">Đang học</button>
+          <button class="filter-tab" type="button" data-status="new">Chưa bắt đầu</button>
+          <button class="filter-tab" type="button" data-status="done">Đã hoàn thành</button>
+          <button class="filter-tab" type="button" data-status="overdue">Quá hạn</button>
+        </nav>
+      </header>
+
+      <div class="screen-scroll with-nav" id="courseListScroll">
+        <div class="list-heading">
+          <strong id="courseCountHeading">Tất cả khóa học <span class="course-count">(12)</span></strong>
+          <button class="sort-btn" type="button" id="courseSortBtn" aria-label="Đổi thứ tự sắp xếp khóa học">
+            <svg class="svg-ic xs"><use href="#ic-sort"/></svg>
+            <span id="courseSortLabel">Mới nhất</span>
+          </button>
+        </div>
+
+        <div class="course-list" id="courseCardsContainer"></div>
+
+        <div class="empty-box surface" id="courseEmptyState" hidden>
+          <div class="empty-icon" aria-hidden="true"><svg class="svg-ic lg"><use href="#ic-search"/></svg></div>
+          <h3>Không tìm thấy khóa học phù hợp</h3>
+          <p>Chưa có khóa học nào khớp với trạng thái hoặc từ khóa bạn đang lọc.</p>
+          <button class="btn-outline" type="button" id="resetCourseFiltersBtn">Đặt lại bộ lọc</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. CHI TIẾT KHÓA HỌC (#chi-tiet-khoa-hoc) — KhoaHoc_ChiTietKhoaHoc.png
+         ================================================================ -->
+    <section class="screen" id="course-detail" data-route="chi-tiet-khoa-hoc" data-tab="courses" aria-labelledby="detail-title" aria-hidden="true">
+      <header class="top-header theme-light">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="device-status"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></div>
+        </div>
+        <div class="app-bar">
+          <button class="icon-btn nav-back" type="button" data-fallback="course-list" aria-label="Quay lại danh sách khóa học">
+            <svg class="svg-ic"><use href="#ic-arrow-left"/></svg>
+          </button>
+          <h1 id="detail-title">Chi tiết khóa học</h1>
+          <div class="app-actions">
+            <button class="icon-btn" type="button" id="courseShareBtn" aria-label="Chia sẻ khóa học">
+              <svg class="svg-ic"><use href="#ic-share"/></svg>
+            </button>
+            <button class="icon-btn bookmark-toggle" type="button" id="courseBookmarkBtn" aria-label="Lưu dấu khóa học" aria-pressed="true">
+              <svg class="svg-ic icon-outline"><use href="#ic-bookmark"/></svg>
+              <svg class="svg-ic icon-filled"><use href="#ic-bookmark-fill"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="screen-scroll with-sticky-cta" id="courseDetailScroll">
+        <div id="courseDetailHeaderArea"></div>
+
+        <nav class="content-tabs" aria-label="Phân mục chi tiết khóa học">
+          <button class="active" type="button" data-detail-tab="curriculum">Nội dung</button>
+          <button type="button" data-detail-tab="assignments">Bài tập</button>
+          <button type="button" data-detail-tab="discussions">Thảo luận</button>
+          <button type="button" data-detail-tab="results">Kết quả</button>
+        </nav>
+
+        <div id="courseDetailTabBody"></div>
+      </div>
+
+      <div class="sticky-cta-bar above-nav">
+        <button class="btn-primary full" type="button" id="courseContinueBtn">
+          <svg class="svg-ic sm"><use href="#ic-play"/></svg>
+          <span>Tiếp tục học</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. XEM TÀI LIỆU / BÀI GIẢNG (#xem-tai-lieu) — XemTaiLieu.png
+         ================================================================ -->
+    <section class="screen" id="material-viewer" data-route="xem-tai-lieu" data-tab="courses" aria-labelledby="viewer-title" aria-hidden="true">
+      <header class="top-header theme-light">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="device-status"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></div>
+        </div>
+        <div class="app-bar">
+          <button class="icon-btn nav-back" type="button" data-fallback="course-detail" aria-label="Quay lại chi tiết khóa học">
+            <svg class="svg-ic"><use href="#ic-arrow-left"/></svg>
+          </button>
+          <h1 id="viewer-title">Tài liệu bài học</h1>
+          <div class="app-actions three">
+            <button class="icon-btn" type="button" id="viewerShareBtn" aria-label="Chia sẻ học liệu">
+              <svg class="svg-ic"><use href="#ic-share"/></svg>
+            </button>
+            <button class="icon-btn" type="button" id="viewerDownloadBtn" aria-label="Tải tài liệu học ngoại tuyến">
+              <svg class="svg-ic"><use href="#ic-download"/></svg>
+            </button>
+            <button class="icon-btn bookmark-toggle is-saved" type="button" id="viewerBookmarkBtn" aria-label="Bỏ lưu học liệu" aria-pressed="true">
+              <svg class="svg-ic icon-outline"><use href="#ic-bookmark"/></svg>
+              <svg class="svg-ic icon-filled"><use href="#ic-bookmark-fill"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="screen-scroll with-sticky-cta" id="viewerScroll">
+        <!-- Thẻ thông tin tệp -->
+        <article class="surface doc-meta-card">
+          <div class="file-badge pdf" id="viewerFileBadge" aria-hidden="true">PDF</div>
+          <div class="doc-meta-copy">
+            <h2 id="viewerDocName">Tài liệu trình chiếu: Giám sát khí CH4 tự động</h2>
+            <div class="doc-meta-row">
+              <span class="ext-pill" id="viewerExtPill">PDF</span>
+              <span class="meta-sep">|</span>
+              <span id="viewerSizeText">2,5 MB</span>
+              <span class="meta-sep">|</span>
+              <span class="allow-dl"><svg class="svg-ic xs"><use href="#ic-check-circle"/></svg>Cho phép tải xuống</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chuyển nhanh chế độ Trình chiếu PDF / Video bài giảng -->
+        <div class="viewer-mode-switch" role="tablist" aria-label="Chế độ học liệu">
+          <button class="mode-pill active" type="button" data-viewer-mode="slide">Tài liệu &amp; Trình chiếu (20 trang)</button>
+          <button class="mode-pill" type="button" data-viewer-mode="video">Video bài giảng (15 phút)</button>
+        </div>
+
+        <!-- Khung trình xem Slide/PDF khớp XemTaiLieu.png -->
+        <section class="surface slide-viewer-box" id="slideViewerBox" aria-label="Trình đọc tài liệu">
+          <div class="slide-stage-top">
+            <span class="page-counter-pill" id="slideCounterPill">8 / 20</span>
+          </div>
+
+          <div class="slide-canvas-wrap">
+            <article class="slide-canvas" id="slideCanvas"></article>
+          </div>
+
+          <div class="viewer-toolbar">
+            <div class="zoom-controls">
+              <button class="circle-ctrl" type="button" id="zoomOutBtn" aria-label="Thu nhỏ trang tài liệu">
+                <svg class="svg-ic xs"><use href="#ic-minus"/></svg>
+              </button>
+              <strong id="zoomValueLabel">100%</strong>
+              <button class="circle-ctrl" type="button" id="zoomInBtn" aria-label="Phóng to trang tài liệu">
+                <svg class="svg-ic xs"><use href="#ic-plus"/></svg>
+              </button>
+            </div>
+            <span class="toolbar-divider" aria-hidden="true"></span>
+            <button class="page-step-btn" type="button" id="prevPageBtn" aria-label="Chuyển về trang trước">
+              <span class="circle-arrow"><svg class="svg-ic xs"><use href="#ic-arrow-left"/></svg></span>
+              <span>Trang trước</span>
+            </button>
+            <span class="toolbar-divider" aria-hidden="true"></span>
+            <button class="page-step-btn" type="button" id="nextPageBtn" aria-label="Chuyển sang trang sau">
+              <span>Trang sau</span>
+              <span class="circle-arrow"><svg class="svg-ic xs"><use href="#ic-arrow-left"/></svg></span>
+            </button>
+          </div>
+
+          <div class="thumb-strip-row">
+            <button class="all-pages-btn" type="button" id="toggleAllPagesBtn" aria-expanded="false" aria-label="Mở danh sách toàn bộ 20 trang">
+              <svg class="svg-ic"><use href="#ic-list"/></svg>
+              <span>Danh sách<br>trang</span>
+            </button>
+            <div class="page-thumbs" id="pageThumbsStrip" role="list" aria-label="Chọn trang nhanh"></div>
+          </div>
+
+          <div class="all-pages-grid" id="allPagesGrid" hidden></div>
+        </section>
+
+        <!-- Khung phát Video bài giảng HLS chống tua -->
+        <section class="surface video-player-box" id="videoViewerBox" hidden aria-label="Trình phát video bài giảng">
+          <div class="video-stage">
+            <div class="video-poster">
+              <span class="live-chip">HLS Chuẩn nội bộ VBS • Chống tua vượt tiến độ</span>
+              <h3>Bài 1: Kỹ thuật thông gió &amp; Kiểm soát khí CH4 hầm lò</h3>
+              <p>Giảng viên: ThS. Nguyễn Văn Minh • Thời lượng 15:00</p>
+              <button class="video-play-btn" type="button" id="toggleVideoPlayBtn" aria-label="Phát hoặc tạm dừng video bài giảng">
+                <svg class="svg-ic lg"><use href="#ic-play"/></svg>
+              </button>
+            </div>
+            <div class="video-controls-bar">
+              <span id="videoTimeText">09:45 / 15:00</span>
+              <div class="video-progress"><i id="videoProgressFill" style="width:65%"></i></div>
+              <span>1,0x • HD</span>
+            </div>
+          </div>
+          <div class="video-notes">
+            <strong>Tóm tắt nội dung chính:</strong>
+            <p>Hướng dẫn xác định ngưỡng cảnh báo CH4 tự động (0,8% – 1,0% – 1,5%), kiểm tra lưu lượng quạt cục bộ và thao tác khóa liên động điện tại gương lò.</p>
+          </div>
+        </section>
+
+        <!-- Thanh đánh dấu trang -->
+        <div class="page-bookmark-bar" id="pageBookmarkBar">
+          <div class="bm-status">
+            <svg class="svg-ic sm"><use href="#ic-bookmark"/></svg>
+            <span id="pageBookmarkText">Đã đánh dấu trang này</span>
+          </div>
+          <button class="bm-action-btn" type="button" id="togglePageBookmarkBtn">Bỏ đánh dấu</button>
+        </div>
+      </div>
+
+      <div class="sticky-cta-bar above-nav">
+        <button class="btn-primary full" type="button" id="viewerNextLessonBtn">
+          <svg class="svg-ic sm"><use href="#ic-play"/></svg>
+          <span>Tiếp tục học</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         5. TAB 3: LỊCH HỌC & THI (#lich-hoc) — Khớp LichHoc.png
+         ================================================================ -->
+    <section class="screen" id="schedule-screen" data-route="lich-hoc" data-tab="schedule" aria-labelledby="schedule-title" aria-hidden="true">
+      <header class="top-header theme-light">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="device-status"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></div>
+        </div>
+        <div class="app-bar">
+          <button class="icon-btn nav-back" type="button" data-fallback="screen-home" aria-label="Quay lại">
+            <svg class="svg-ic"><use href="#ic-chevron-left"/></svg>
+          </button>
+          <h1 id="schedule-title">Lịch học</h1>
+          <div class="app-actions">
+            <button class="icon-btn" type="button" id="scheduleAddRemindBtn" aria-label="Đồng bộ nhắc lịch ca thi">
+              <svg class="svg-ic"><use href="#ic-plus"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="schedule-controls">
+          <div class="segmented-tabs" role="tablist" aria-label="Chế độ xem lịch">
+            <button class="seg-btn active" type="button" data-cal-mode="day">Ngày</button>
+            <button class="seg-btn" type="button" data-cal-mode="week">Tuần</button>
+            <button class="seg-btn" type="button" data-cal-mode="month">Tháng</button>
+          </div>
+          <button class="exam-only-btn" type="button" id="toggleExamOnlyBtn" aria-pressed="false">
+            <svg class="svg-ic xs"><use href="#ic-calendar"/></svg>
+            <span>Lịch thi</span>
+          </button>
+        </div>
+
+        <div class="date-stepper">
+          <button class="icon-btn" type="button" id="prevDayBtn" aria-label="Xem ngày trước đó">
+            <svg class="svg-ic sm"><use href="#ic-chevron-left"/></svg>
+          </button>
+          <div class="current-date-label">
+            <svg class="svg-ic sm muted"><use href="#ic-calendar"/></svg>
+            <strong id="scheduleDateHeading">Thứ Năm, 26/06/2026</strong>
+          </div>
+          <button class="icon-btn" type="button" id="nextDayBtn" aria-label="Xem ngày kế tiếp">
+            <svg class="svg-ic sm"><use href="#ic-chevron-right"/></svg>
+          </button>
+        </div>
+
+        <!-- Lưới chọn nhanh ngày theo Tuần / Tháng -->
+        <div class="calendar-picker-strip" id="calendarPickerStrip" hidden></div>
+      </header>
+
+      <div class="screen-scroll with-nav" id="scheduleScroll">
+        <!-- Khung timeline theo giờ khớp LichHoc.png -->
+        <div class="timeline-board" id="scheduleTimelineBoard"></div>
+
+        <!-- Chú giải màu sự kiện -->
+        <div class="schedule-legend" aria-label="Chú giải loại sự kiện">
+          <span><i class="lg-dot online"></i>Học trực tuyến</span>
+          <span><i class="lg-dot offline"></i>Học trực tiếp</span>
+          <span><i class="lg-dot exam"></i>Lịch thi</span>
+          <span><i class="lg-dot assignment"></i>Hạn nộp bài</span>
+          <span><i class="lg-dot deadline"></i>Thời hạn khóa học</span>
+        </div>
+
+        <!-- Danh sách sự kiện trong ngày -->
+        <section class="day-events-section" aria-labelledby="day-events-heading">
+          <h2 id="day-events-heading">Sự kiện trong ngày</h2>
+          <div class="day-events-list surface" id="dayEventsList"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. CHI TIẾT LỊCH (Bottom Sheet trên Lịch học — #chi-tiet-lich)
+            Khớp LichHoc_ChiTietLich.png
+         ================================================================ -->
+    <div class="sheet-backdrop" id="schedule-detail" data-route="chi-tiet-lich" role="dialog" aria-modal="true" aria-labelledby="sched-sheet-title" aria-hidden="true" hidden>
+      <div class="bottom-sheet schedule-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <span class="sheet-spacer" aria-hidden="true"></span>
+          <h2 id="sched-sheet-title">Chi tiết lịch</h2>
+          <button class="icon-btn" type="button" id="closeScheduleSheetBtn" aria-label="Đóng chi tiết lịch">
+            <svg class="svg-ic"><use href="#ic-close"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body" id="scheduleSheetBody"></div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         7. CHI TIẾT BÀI TẬP & NỘP BÀI (#chi-tiet-bai-tap)
+            Khớp BaiTap_ChiTietBaiTap.png
+         ================================================================ -->
+    <section class="screen" id="assignment-detail" data-route="chi-tiet-bai-tap" data-tab="courses" aria-labelledby="asg-title" aria-hidden="true">
+      <header class="top-header theme-light">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="device-status"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></div>
+        </div>
+        <div class="app-bar">
+          <button class="icon-btn nav-back" type="button" data-fallback="course-detail" aria-label="Quay lại">
+            <svg class="svg-ic"><use href="#ic-arrow-left"/></svg>
+          </button>
+          <h1 id="asg-title">Chi tiết bài tập</h1>
+          <div class="app-actions">
+            <button class="icon-btn" type="button" data-toast="Đã sao chép liên kết bài tập thực hành" aria-label="Chia sẻ bài tập">
+              <svg class="svg-ic"><use href="#ic-share"/></svg>
+            </button>
+            <button class="icon-btn" type="button" data-go="assignment-result" aria-label="Xem kết quả chấm mẫu">
+              <svg class="svg-ic"><use href="#ic-more-h"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="screen-scroll with-sticky-cta" id="assignmentDetailScroll">
+        <!-- Tóm tắt đầu trang -->
+        <article class="surface asg-hero-card">
+          <div class="course-art safety sm-art" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40" fill="none"><path d="M10 28c0-8 6-14 14-14s14 6 14 14H10z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.2"/><path d="M21 14v-3h6v3M7 28h34v4H7z" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="22" r="3" fill="#fde047"/></svg>
+          </div>
+          <div class="asg-hero-copy">
+            <h2 id="asgHeroTitle">Bài tập thực hành: Tính toán lưu lượng thông gió lò chợ</h2>
+            <p class="asg-course-line"><svg class="svg-ic xs"><use href="#ic-grad"/></svg><span>Khóa học: An toàn vệ sinh lao động hầm lò (Nhóm 3)</span></p>
+            <div class="asg-meta-grid">
+              <div><svg class="svg-ic xs"><use href="#ic-calendar"/></svg><span>Hạn nộp: 18:00, 25/07/2026</span></div>
+              <div><svg class="svg-ic xs"><use href="#ic-star"/></svg><span>Điểm tối đa: 10 điểm</span></div>
+              <div><svg class="svg-ic xs"><use href="#ic-alert-circle"/></svg><span>Trạng thái: <em class="badge overdue" id="asgStatusBadge">Chưa nộp</em></span></div>
+              <div><svg class="svg-ic xs"><use href="#ic-refresh"/></svg><span>Số lần nộp: 2 lần</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1. Nội dung yêu cầu -->
+        <section class="surface numbered-card">
+          <div class="num-card-head">
+            <span class="num-icon blue"><svg class="svg-ic sm"><use href="#ic-doc"/></svg></span>
+            <h3>1. Nội dung yêu cầu</h3>
+          </div>
+          <p class="card-desc" id="asgDescText"></p>
+          <ul class="bullet-list" id="asgReqList"></ul>
+        </section>
+
+        <!-- 2. Tài liệu hướng dẫn -->
+        <section class="surface numbered-card">
+          <div class="num-card-head">
+            <span class="num-icon blue"><svg class="svg-ic sm"><use href="#ic-clipboard"/></svg></span>
+            <h3>2. Tài liệu hướng dẫn</h3>
+          </div>
+          <div class="file-table" id="asgGuideFiles"></div>
+        </section>
+
+        <!-- 3. Thông tin bài tập -->
+        <section class="surface numbered-card">
+          <div class="num-card-head">
+            <span class="num-icon blue"><svg class="svg-ic sm"><use href="#ic-info"/></svg></span>
+            <h3>3. Thông tin bài tập</h3>
+          </div>
+          <div class="mini-stats-4">
+            <div class="mini-stat">
+              <svg class="svg-ic sm text-orange"><use href="#ic-alert-circle"/></svg>
+              <div><small>Trạng thái</small><strong class="text-red" id="asgStatText">Chưa nộp</strong></div>
+            </div>
+            <div class="mini-stat">
+              <svg class="svg-ic sm text-blue"><use href="#ic-calendar"/></svg>
+              <div><small>Ngày giao</small><strong>20/07/2026</strong></div>
+            </div>
+            <div class="mini-stat">
+              <svg class="svg-ic sm text-ink"><use href="#ic-star"/></svg>
+              <div><small>Điểm tối đa</small><strong>10 điểm</strong></div>
+            </div>
+            <div class="mini-stat">
+              <svg class="svg-ic sm text-blue"><use href="#ic-refresh"/></svg>
+              <div><small>Số lần đã nộp</small><strong id="asgAttemptCount">0/2</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Tải bài làm lên & Nhập nội dung -->
+        <section class="surface numbered-card">
+          <div class="num-card-head">
+            <span class="num-icon blue"><svg class="svg-ic sm"><use href="#ic-upload-cloud"/></svg></span>
+            <h3>4. Tải bài làm lên</h3>
+          </div>
+
+          <input type="file" id="asgFileInput" multiple accept=".pdf,.doc,.docx,.xlsx,.zip,.html" hidden>
+          <button class="upload-dropzone" type="button" id="asgDropzoneBtn" aria-label="Chọn tệp bài làm để đính kèm">
+            <svg class="svg-ic lg text-blue"><use href="#ic-upload-cloud"/></svg>
+            <p>Kéo thả tệp vào đây hoặc <b>chọn tệp</b> để tải lên</p>
+            <small>Hỗ trợ: .pdf, .docx, .xlsx, .zip (Tối đa 20 MB)</small>
+          </button>
+
+          <div class="sample-attach-row">
+            <button class="chip-btn" type="button" id="attachSampleZipBtn">+ Đính kèm tệp bai-lam-thong-gio-ct3.zip (1,6 MB)</button>
+          </div>
+
+          <div class="attached-list" id="asgAttachedList"></div>
+
+          <label class="form-field-block" for="asgNoteInput">
+            <span class="field-label">Nội dung thuyết minh / Ghi chú gửi giảng viên</span>
+            <textarea id="asgNoteInput" rows="3" placeholder="Nhập tóm tắt kết quả tính toán lưu lượng gió hoặc ghi chú bài nộp..."></textarea>
+          </label>
+          <p class="draft-hint" id="asgDraftHint">Chưa có bản lưu nháp.</p>
+        </section>
+      </div>
+
+      <div class="sticky-cta-bar dual above-nav">
+        <button class="btn-outline" type="button" id="asgSaveDraftBtn">
+          <svg class="svg-ic sm"><use href="#ic-save"/></svg>
+          <span>Lưu nháp</span>
+        </button>
+        <button class="btn-primary" type="button" id="asgSubmitBtn">
+          <svg class="svg-ic sm"><use href="#ic-send"/></svg>
+          <span>Nộp bài</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         8. KẾT QUẢ BÀI TẬP (#ket-qua-bai-tap) — Khớp BaiTap_KetQuaBaiTap.png
+         ================================================================ -->
+    <section class="screen" id="assignment-result" data-route="ket-qua-bai-tap" data-tab="courses" aria-labelledby="asg-res-title" aria-hidden="true">
+      <header class="top-header theme-light">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="device-status"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></div>
+        </div>
+        <div class="app-bar">
+          <button class="icon-btn nav-back" type="button" data-fallback="assignment-detail" aria-label="Quay lại">
+            <svg class="svg-ic"><use href="#ic-arrow-left"/></svg>
+          </button>
+          <h1 id="asg-res-title">Kết quả bài tập</h1>
+          <div class="app-actions">
+            <button class="icon-btn" type="button" data-toast="Đã sao chép kết quả bài tập" aria-label="Chia sẻ kết quả bài tập">
+              <svg class="svg-ic"><use href="#ic-share"/></svg>
+            </button>
+            <button class="icon-btn" type="button" data-go="course-detail" aria-label="Về khóa học">
+              <svg class="svg-ic"><use href="#ic-more-h"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="screen-scroll with-sticky-cta" id="assignmentResultScroll">
+        <article class="surface asg-hero-card">
+          <div class="course-art safety sm-art" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40" fill="none"><path d="M10 28c0-8 6-14 14-14s14 6 14 14H10z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.2"/><path d="M21 14v-3h6v3M7 28h34v4H7z" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="22" r="3" fill="#fde047"/></svg>
+          </div>
+          <div class="asg-hero-copy">
+            <h2>Bài tập thực hành: Tính toán lưu lượng thông gió lò chợ</h2>
+            <p class="asg-course-line"><svg class="svg-ic xs"><use href="#ic-grad"/></svg><span>Khóa học: An toàn vệ sinh lao động hầm lò (Nhóm 3)</span></p>
+            <div class="graded-status-row">
+              <span class="badge done"><svg class="svg-ic xs"><use href="#ic-check-circle"/></svg>Đã chấm</span>
+              <span class="submitted-time" id="asgResTime"><svg class="svg-ic xs"><use href="#ic-calendar"/></svg>Đã nộp lúc 17:35, 24/07/2026</span>
+            </div>
+            <div class="graded-score-row">
+              <div class="big-score"><strong>8,5</strong><span>/ 10 điểm</span></div>
+              <div class="attempt-meta"><svg class="svg-ic xs"><use href="#ic-refresh"/></svg><span>Lần nộp: 1/2</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1. Bài đã nộp -->
+        <section class="surface numbered-card">
+          <div class="num-card-head">
+            <span class="num-icon blue"><svg class="svg-ic sm"><use href="#ic-doc"/></svg></span>
+            <h3>1. Bài đã nộp</h3>
+          </div>
+          <div class="file-table" id="asgSubmittedFilesList"></div>
+          <p class="submitted-note-box" id="asgSubmittedNoteBox"></p>
+        </section>
+
+        <!-- 2. Nhận xét của giảng viên -->
+        <section class="surface numbered-card">
+          <div class="num-card-head">
+            <span class="num-icon blue"><svg class="svg-ic sm"><use href="#ic-chat"/></svg></span>
+            <h3>2. Nhận xét của giảng viên</h3>
+          </div>
+          <div class="teacher-feedback-head">
+            <div class="avatar-circle md navy" aria-hidden="true">NM</div>
+            <div>
+              <strong>ThS. Nguyễn Văn Minh</strong>
+              <span class="feedback-pill"><svg class="svg-ic xs"><use href="#ic-star"/></svg>Phản hồi chính</span>
+            </div>
+          </div>
+          <p class="feedback-copy" id="asgTeacherComment"></p>
+        </section>
+
+        <!-- 3. Tệp giảng viên phản hồi -->
+        <section class="surface numbered-card">
+          <div class="num-card-head">
+            <span class="num-icon blue"><svg class="svg-ic sm"><use href="#ic-paperclip"/></svg></span>
+            <h3>3. Tệp giảng viên phản hồi</h3>
+          </div>
+          <div class="file-table" id="asgFeedbackFilesList"></div>
+        </section>
+
+        <!-- 4. Thông tin kết quả -->
+        <section class="surface numbered-card">
+          <div class="num-card-head">
+            <span class="num-icon blue"><svg class="svg-ic sm"><use href="#ic-info"/></svg></span>
+            <h3>4. Thông tin kết quả</h3>
+          </div>
+          <div class="mini-stats-4">
+            <div class="mini-stat">
+              <svg class="svg-ic sm text-green"><use href="#ic-check-circle"/></svg>
+              <div><small>Trạng thái</small><strong class="text-green">Đạt</strong></div>
+            </div>
+            <div class="mini-stat">
+              <svg class="svg-ic sm text-blue"><use href="#ic-star"/></svg>
+              <div><small>Điểm số</small><strong class="text-blue">8,5/10</strong></div>
+            </div>
+            <div class="mini-stat">
+              <svg class="svg-ic sm text-blue"><use href="#ic-calendar"/></svg>
+              <div><small>Hạn nộp</small><strong>25/07/2026</strong></div>
+            </div>
+            <div class="mini-stat">
+              <svg class="svg-ic sm text-blue"><use href="#ic-refresh"/></svg>
+              <div><small>Lần nộp còn lại</small><strong>1</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="soft-info-banner">
+          <svg class="svg-ic sm text-blue"><use href="#ic-info"/></svg>
+          <span>Bạn vẫn có thể nộp lại trước hạn nếu muốn cải thiện kết quả.</span>
+        </div>
+      </div>
+
+      <div class="sticky-cta-bar dual above-nav">
+        <button class="btn-outline" type="button" id="viewSubmittedWorkBtn">
+          <svg class="svg-ic sm"><use href="#ic-save"/></svg>
+          <span>Xem bài đã nộp</span>
+        </button>
+        <button class="btn-primary" type="button" id="resubmitAssignmentBtn">
+          <svg class="svg-ic sm"><use href="#ic-send"/></svg>
+          <span>Nộp lại</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         9. CHI TIẾT BÀI THI TRƯỚC GIỜ VÀO THI (#chi-tiet-bai-thi)
+            Khớp BaiThi_ChiTietBaiThi.png
+         ================================================================ -->
+    <section class="screen" id="exam-detail" data-route="chi-tiet-bai-thi" data-tab="courses" aria-labelledby="exam-info-title" aria-hidden="true">
+      <header class="top-header theme-light">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="device-status"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></div>
+        </div>
+        <div class="app-bar">
+          <button class="icon-btn nav-back" type="button" data-fallback="course-detail" aria-label="Quay lại">
+            <svg class="svg-ic"><use href="#ic-arrow-left"/></svg>
+          </button>
+          <h1 id="exam-info-title">Chi tiết bài thi</h1>
+          <div class="app-actions">
+            <button class="icon-btn" type="button" data-toast="Đã sao chép thông tin ca thi" aria-label="Chia sẻ thông tin ca thi">
+              <svg class="svg-ic"><use href="#ic-share"/></svg>
+            </button>
+            <button class="icon-btn" type="button" data-go="exam-result" aria-label="Xem kết quả thi gần nhất">
+              <svg class="svg-ic"><use href="#ic-more-v"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="screen-scroll with-sticky-cta" id="examDetailScroll">
+        <article class="surface exam-hero-card">
+          <div class="exam-hero-top">
+            <div class="exam-illustration" aria-hidden="true">
+              <svg viewBox="0 0 96 80" width="84" height="72">
+                <rect x="8" y="10" width="68" height="52" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+                <rect x="8" y="10" width="68" height="12" rx="4" fill="#60a5fa"/>
+                <circle cx="16" cy="16" r="2" fill="#fff"/><circle cx="23" cy="16" r="2" fill="#fff"/>
+                <text x="42" y="45" text-anchor="middle" fill="#1d4ed8" font-size="16" font-weight="700">VBS</text>
+                <polygon points="72,44 90,52 72,60 54,52" fill="#1d4ed8"/>
+                <path d="M62 56v8c0 3 5 5 10 5s10-2 10-5v-8" fill="#2563eb"/>
+              </svg>
+            </div>
+            <div class="exam-hero-copy">
+              <h2>Chuyên đề An toàn VSLĐ hầm lò – Sát hạch cuối khóa</h2>
+              <p>Thông gió hầm lò &amp; Phòng chống cháy nổ</p>
+              <span class="pill-tag blue"><svg class="svg-ic xs"><use href="#ic-clock"/></svg>Sắp bắt đầu</span>
+            </div>
+          </div>
+
+          <div class="exam-facts-4">
+            <div>
+              <span><svg class="svg-ic xs"><use href="#ic-calendar"/></svg>Thời gian bắt đầu</span>
+              <strong>15:30, 26/06/2026</strong>
+            </div>
+            <div>
+              <span><svg class="svg-ic xs"><use href="#ic-clock"/></svg>Thời lượng</span>
+              <strong>60 phút</strong>
+            </div>
+            <div>
+              <span><svg class="svg-ic xs"><use href="#ic-doc"/></svg>Số câu hỏi</span>
+              <strong>40 câu</strong>
+            </div>
+            <div>
+              <span><svg class="svg-ic xs"><use href="#ic-refresh"/></svg>Số lần làm</span>
+              <strong>1/1</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1. Quy định thi -->
+        <section class="surface exam-sec-card">
+          <div class="exam-sec-icon"><svg class="svg-ic"><use href="#ic-doc"/></svg></div>
+          <div class="exam-sec-body">
+            <h3>1. Quy định thi</h3>
+            <ul class="bullet-list compact" id="examRulesList"></ul>
+          </div>
+        </section>
+
+        <!-- 2. Điều kiện tham gia -->
+        <section class="surface exam-sec-card align-center">
+          <div class="exam-sec-icon"><svg class="svg-ic"><use href="#ic-clipboard"/></svg></div>
+          <div class="exam-sec-body row-between">
+            <div>
+              <h3>2. Điều kiện tham gia</h3>
+              <p class="cond-ok"><svg class="svg-ic sm text-green"><use href="#ic-check-circle"/></svg>Đã hoàn thành 100% nội dung bắt buộc</p>
+            </div>
+            <span class="badge done">Đạt</span>
+          </div>
+        </section>
+
+        <!-- 3. Mã phòng thi -->
+        <section class="surface exam-sec-card">
+          <div class="exam-sec-icon"><svg class="svg-ic"><use href="#ic-key"/></svg></div>
+          <div class="exam-sec-body">
+            <h3>3. Mã phòng thi</h3>
+            <div class="room-code-field">
+              <input type="text" id="examRoomCodeInput" value="VBS2026" placeholder="Nhập mã phòng thi (VBS2026)" aria-label="Mã phòng thi">
+              <button class="icon-btn sm-hit" type="button" id="fillRoomCodeBtn" aria-label="Quét mã QR phòng thi">
+                <svg class="svg-ic sm"><use href="#ic-qr"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="soft-info-banner">
+          <svg class="svg-ic sm text-blue"><use href="#ic-info"/></svg>
+          <span>Vui lòng kiểm tra đầy đủ điều kiện và kết nối mạng trước khi bắt đầu.</span>
+        </div>
+      </div>
+
+      <div class="sticky-cta-bar above-nav">
+        <button class="btn-primary full" type="button" id="startExamBtn">
+          <svg class="svg-ic sm"><use href="#ic-play"/></svg>
+          <span>Bắt đầu làm bài</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         10. PHÒNG LÀM BÀI THI CẢM ỨNG (#lam-bai-thi)
+             Khớp BaiThi_ChiTietBaiThi_LamBai.png
+         ================================================================ -->
+    <section class="screen" id="exam-room" data-route="lam-bai-thi" data-hide-nav="true" aria-labelledby="exam-room-title" aria-hidden="true">
+      <header class="top-header theme-blue">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="device-status"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></div>
+        </div>
+        <div class="app-bar">
+          <button class="icon-btn light" type="button" id="examLeaveBtn" aria-label="Rời phòng thi hoặc nộp bài">
+            <svg class="svg-ic"><use href="#ic-arrow-left"/></svg>
+          </button>
+          <h1 id="exam-room-title">Làm bài thi</h1>
+          <div class="app-actions">
+            <button class="header-pill-btn" type="button" id="examHeaderSubmitBtn" aria-label="Mở màn hình xác nhận nộp bài">Nộp bài</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Thanh đếm ngược & tiến độ câu hỏi -->
+      <div class="exam-subheader">
+        <div class="exam-sub-row">
+          <div>
+            <strong class="exam-sub-title">Sát hạch An toàn VSLĐ hầm lò – Cuối khóa</strong>
+            <div class="exam-q-counter">Câu <b id="examCurrentNumLabel">12</b>/40 <span class="proctor-tag" id="proctorBadge">• Giám sát: 0/3 cảnh báo</span></div>
+          </div>
+          <div class="timer-pill" id="examTimerPill" aria-live="off">
+            <svg class="svg-ic sm"><use href="#ic-clock"/></svg>
+            <strong id="examTimerText">00:42:18</strong>
+          </div>
+        </div>
+        <div class="exam-top-progress" aria-hidden="true"><i id="examProgressFill" style="width:30%"></i></div>
+      </div>
+
+      <div class="screen-scroll no-nav" id="examRoomScroll">
+        <!-- Thẻ câu hỏi -->
+        <article class="surface question-card">
+          <div class="question-head">
+            <strong class="question-num" id="questionTitleNum">Câu 12.</strong>
+            <button class="icon-btn flag-btn" type="button" id="toggleFlagQuestionBtn" aria-label="Đánh dấu câu hỏi cần xem lại" aria-pressed="false">
+              <svg class="svg-ic icon-outline"><use href="#ic-bookmark"/></svg>
+              <svg class="svg-ic icon-filled"><use href="#ic-bookmark-fill"/></svg>
+            </button>
+          </div>
+
+          <h2 class="question-stem" id="questionStemText"></h2>
+
+          <div class="options-stack" id="questionOptionsList" role="radiogroup" aria-labelledby="questionStemText"></div>
+
+          <div class="autosave-strip">
+            <span><svg class="svg-ic sm text-blue"><use href="#ic-check-circle"/></svg>Đáp án được tự động lưu</span>
+            <span class="meta-sep">|</span>
+            <span id="examLastSavedText">Lần lưu: 09:40:32</span>
+          </div>
+        </article>
+
+        <!-- Nút chuyển câu Trước / Tiếp theo -->
+        <div class="exam-step-actions">
+          <button class="btn-outline" type="button" id="prevQuestionBtn">
+            <svg class="svg-ic sm"><use href="#ic-chevron-left"/></svg>
+            <span>Câu trước</span>
+          </button>
+          <button class="btn-primary" type="button" id="nextQuestionBtn">
+            <span id="nextQuestionBtnLabel">Câu tiếp theo</span>
+            <svg class="svg-ic sm"><use href="#ic-chevron-right"/></svg>
+          </button>
+        </div>
+
+        <!-- Bảng danh sách câu hỏi (Palette 1..40) -->
+        <section class="surface palette-card" aria-label="Bảng danh sách câu hỏi">
+          <div class="palette-head">
+            <strong>Bảng câu hỏi (<span id="answeredCountMini">32</span>/40 đã trả lời)</strong>
+            <button class="link-btn" type="button" id="toggleFullPaletteBtn" aria-expanded="false">Xem đủ 40 câu ⌄</button>
+          </div>
+          <div class="palette-grid" id="questionPaletteGrid"></div>
+          <div class="palette-legend">
+            <span><i class="p-dot answered"></i>Đã trả lời</span>
+            <span><i class="p-dot current"></i>Đang làm</span>
+            <span><i class="p-flag"></i>Đánh dấu xem lại</span>
+            <span><i class="p-dot empty"></i>Chưa trả lời</span>
+          </div>
+        </section>
+
+        <div class="soft-info-banner">
+          <svg class="svg-ic sm text-blue"><use href="#ic-info"/></svg>
+          <div>
+            <strong>Bạn có thể đánh dấu câu hỏi để xem lại sau</strong>
+            <p>Nhấn vào số thứ tự câu hỏi ở trên để chuyển nhanh đến câu bất kỳ.</p>
+          </div>
+        </div>
+
+        <button class="btn-primary full exam-bottom-submit" type="button" id="examBottomSubmitBtn">
+          Hoàn tất &amp; Kiểm tra trước khi nộp bài
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         11. XÁC NHẬN NỘP BÀI THI (#xac-nhan-nop-bai)
+             Khớp 100% ảnh Bai Thi_KetQuaBaiThi.png
+         ================================================================ -->
+    <section class="screen" id="exam-confirm" data-route="xac-nhan-nop-bai" data-hide-nav="true" aria-labelledby="exam-confirm-title" aria-hidden="true">
+      <header class="top-header theme-blue">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="device-status"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></div>
+        </div>
+        <div class="app-bar">
+          <button class="icon-btn light nav-back" type="button" data-fallback="exam-room" aria-label="Quay lại phòng làm bài thi">
+            <svg class="svg-ic"><use href="#ic-arrow-left"/></svg>
+          </button>
+          <h1 id="exam-confirm-title">Xác nhận nộp bài</h1>
+          <span aria-hidden="true"></span>
+        </div>
+      </header>
+
+      <div class="screen-scroll no-nav confirm-layout">
+        <article class="surface confirm-exam-card">
+          <div class="confirm-exam-top">
+            <div class="circle-doc-icon" aria-hidden="true"><svg class="svg-ic lg"><use href="#ic-doc"/></svg></div>
+            <div>
+              <h2>Chuyên đề An toàn VSLĐ hầm lò – Sát hạch cuối khóa</h2>
+              <p><svg class="svg-ic xs"><use href="#ic-clock"/></svg>Thời gian làm bài: 60 phút</p>
+            </div>
+          </div>
+          <div class="confirm-q-pos">Câu <b id="confirmCurrentQuestion">12</b>/40</div>
+        </article>
+
+        <h3 class="confirm-sec-title">Tổng quan bài làm</h3>
+        <section class="surface summary-rows-card" aria-label="Thống kê trạng thái câu hỏi">
+          <div class="sum-row">
+            <span class="sum-icon blue"><svg class="svg-ic sm"><use href="#ic-list"/></svg></span>
+            <span class="sum-label">Tổng số câu</span>
+            <span class="sum-dots" aria-hidden="true"></span>
+            <strong id="sumTotalCount">40</strong>
+          </div>
+          <div class="sum-row">
+            <span class="sum-icon green"><svg class="svg-ic sm"><use href="#ic-check"/></svg></span>
+            <span class="sum-label">Đã làm</span>
+            <span class="sum-dots" aria-hidden="true"></span>
+            <strong id="sumAnsweredCount">32</strong>
+          </div>
+          <div class="sum-row">
+            <span class="sum-icon orange"><span class="hollow-circle"></span></span>
+            <span class="sum-label">Chưa làm</span>
+            <span class="sum-dots" aria-hidden="true"></span>
+            <strong id="sumUnansweredCount">8</strong>
+          </div>
+          <div class="sum-row">
+            <span class="sum-icon purple"><svg class="svg-ic sm"><use href="#ic-bookmark"/></svg></span>
+            <span class="sum-label">Đánh dấu xem lại</span>
+            <span class="sum-dots" aria-hidden="true"></span>
+            <strong id="sumFlaggedCount">3</strong>
+          </div>
+        </section>
+
+        <div class="warning-alert-box" id="confirmWarningBox">
+          <div class="warn-circle" aria-hidden="true"><svg class="svg-ic"><use href="#ic-alert-triangle"/></svg></div>
+          <div>
+            <strong id="confirmWarningTitle">Bạn vẫn còn 8 câu chưa trả lời.</strong>
+            <p>Sau khi nộp bài, bạn sẽ không thể chỉnh sửa đáp án.</p>
+          </div>
+        </div>
+
+        <p class="confirm-question-prompt">Bạn có chắc chắn muốn nộp bài thi không?</p>
+
+        <div class="confirm-dual-btns">
+          <button class="btn-outline" type="button" id="backToExamRoomBtn">Quay lại làm bài</button>
+          <button class="btn-primary" type="button" id="finalSubmitExamBtn">Xác nhận nộp bài</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         12. KẾT QUẢ BÀI THI & XEM LẠI ĐÁP ÁN (#ket-qua-bai-thi)
+         ================================================================ -->
+    <section class="screen" id="exam-result" data-route="ket-qua-bai-thi" data-tab="courses" aria-labelledby="exam-result-title" aria-hidden="true">
+      <header class="top-header theme-blue">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="device-status"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></div>
+        </div>
+        <div class="app-bar">
+          <button class="icon-btn light nav-back" type="button" data-fallback="course-detail" aria-label="Quay lại khóa học">
+            <svg class="svg-ic"><use href="#ic-arrow-left"/></svg>
+          </button>
+          <h1 id="exam-result-title">Kết quả bài thi</h1>
+          <div class="app-actions">
+            <button class="icon-btn light" type="button" data-toast="Đã lưu biên bản điểm thi về máy" aria-label="Tải kết quả thi">
+              <svg class="svg-ic"><use href="#ic-download"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="screen-scroll with-sticky-cta" id="examResultScroll">
+        <article class="surface exam-score-card" id="examResultHeroCard"></article>
+
+        <section class="surface review-section">
+          <div class="review-head">
+            <h3>Xem lại đáp án chi tiết</h3>
+            <div class="filter-chip-group" id="examReviewFilterGroup" role="tablist" aria-label="Lọc câu xem lại">
+              <button class="chip-btn active" type="button" data-review-filter="all">Tất cả</button>
+              <button class="chip-btn" type="button" data-review-filter="correct">Câu đúng</button>
+              <button class="chip-btn" type="button" data-review-filter="wrong">Sai / Chưa làm</button>
+            </div>
+          </div>
+          <div class="review-list" id="examAnswerReviewList"></div>
+        </section>
+      </div>
+
+      <div class="sticky-cta-bar dual above-nav">
+        <button class="btn-outline" type="button" data-go="course-detail">Về khóa học</button>
+        <button class="btn-primary" type="button" id="retakeExamBtn">Làm lại bài thi</button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         13. TAB 4: DANH SÁCH THẢO LUẬN (#thao-luan) — Khớp ThaoLuan.png
+         ================================================================ -->
+    <section class="screen" id="discussion-list" data-route="thao-luan" data-tab="discussions" aria-labelledby="disc-title" aria-hidden="true">
+      <header class="top-header theme-blue">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="device-status"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></div>
+        </div>
+        <div class="app-bar two-line">
+          <button class="icon-btn light nav-back" type="button" data-fallback="screen-home" aria-label="Quay lại">
+            <svg class="svg-ic"><use href="#ic-arrow-left"/></svg>
+          </button>
+          <div class="bar-titles">
+            <h1 id="disc-title">Thảo luận</h1>
+            <small>Danh sách thảo luận chuyên đề</small>
+          </div>
+          <div class="app-actions">
+            <button class="icon-btn light" type="button" id="focusDiscSearchBtn" aria-label="Tìm kiếm thảo luận">
+              <svg class="svg-ic"><use href="#ic-search"/></svg>
+            </button>
+            <button class="icon-btn light" type="button" id="toggleDiscCourseFilterBtn" aria-label="Lọc thảo luận theo khóa học" aria-expanded="false">
+              <svg class="svg-ic"><use href="#ic-filter"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="screen-scroll with-nav" id="discussionListScroll">
+        <div class="disc-search-box">
+          <svg class="svg-ic sm muted"><use href="#ic-search"/></svg>
+          <input type="search" id="discSearchInput" placeholder="Tìm kiếm chủ đề, câu hỏi..." aria-label="Tìm kiếm chủ đề hoặc câu hỏi thảo luận">
+        </div>
+
+        <div class="disc-course-filter" id="discCourseFilterBar" hidden>
+          <select id="discCourseSelect" aria-label="Chọn khóa học cần lọc thảo luận">
+            <option value="all">Tất cả khóa học đang tham gia</option>
+            <option value="An toàn vệ sinh lao động hầm lò (Nhóm 3)">An toàn vệ sinh lao động hầm lò (Nhóm 3)</option>
+            <option value="Phân tích dữ liệu sản xuất với Excel">Phân tích dữ liệu sản xuất với Excel</option>
+          </select>
+        </div>
+
+        <div class="disc-filter-pills" role="tablist" aria-label="Lọc danh sách thảo luận">
+          <button class="disc-pill active" type="button" data-disc-filter="all">Tất cả</button>
+          <button class="disc-pill" type="button" data-disc-filter="pinned">
+            <svg class="svg-ic xs text-blue"><use href="#ic-pin"/></svg>
+            <span>Được ghim</span>
+          </button>
+          <button class="disc-pill" type="button" data-disc-filter="unanswered">
+            <svg class="svg-ic xs"><use href="#ic-help"/></svg>
+            <span>Chưa trả lời</span>
+          </button>
+          <button class="disc-pill" type="button" id="discSortBtn">
+            <svg class="svg-ic xs"><use href="#ic-clock"/></svg>
+            <span id="discSortLabel">Mới nhất</span>
+            <svg class="svg-ic xs"><use href="#ic-chevron-down"/></svg>
+          </button>
+        </div>
+
+        <div class="sec-head disc-heading-row">
+          <h2>Chủ đề lớp học</h2>
+          <button class="link-btn" type="button" data-go="discussion-create">+ Đặt câu hỏi mới</button>
+        </div>
+
+        <div class="disc-cards-stack" id="discussionCardsContainer"></div>
+
+        <div class="empty-box surface" id="discEmptyState" hidden>
+          <h3>Chưa có chủ đề thảo luận phù hợp</h3>
+          <p>Hãy thử từ khóa khác hoặc tạo câu hỏi mới để giảng viên VBS giải đáp.</p>
+          <button class="btn-primary" type="button" data-go="discussion-create">Tạo câu hỏi mới</button>
+        </div>
+      </div>
+
+      <!-- Nút nổi (+) mở Tạo câu hỏi mới -->
+      <button class="fab-create-btn" type="button" data-go="discussion-create" aria-label="Tạo câu hỏi thảo luận mới">
+        <svg class="svg-ic"><use href="#ic-plus"/></svg>
+      </button>
+    </section>
+
+    <!-- ================================================================
+         14. CHI TIẾT THẢO LUẬN (#chi-tiet-thao-luan)
+             Khớp ThaoLuan_ChiTietThaoLuan.png
+         ================================================================ -->
+    <section class="screen" id="discussion-detail" data-route="chi-tiet-thao-luan" data-hide-nav="true" aria-labelledby="disc-detail-title" aria-hidden="true">
+      <header class="top-header theme-light">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="device-status"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></div>
+        </div>
+        <div class="app-bar">
+          <button class="icon-btn nav-back" type="button" data-fallback="discussion-list" aria-label="Quay lại danh sách thảo luận">
+            <svg class="svg-ic"><use href="#ic-arrow-left"/></svg>
+          </button>
+          <h1 id="disc-detail-title">Chi tiết thảo luận</h1>
+          <div class="app-actions">
+            <button class="icon-btn" type="button" data-go="discussion-create" aria-label="Đặt câu hỏi thảo luận mới">
+              <svg class="svg-ic"><use href="#ic-more-h"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="screen-scroll with-composer" id="discussionDetailScroll">
+        <div id="discussionDetailContainer"></div>
+      </div>
+
+      <!-- Ô nhập trả lời cố định dưới đáy -->
+      <form class="reply-composer-bar" id="replyComposerForm">
+        <input type="text" id="replyInput" placeholder="Viết trả lời... (@ để gắn thẻ)" aria-label="Nội dung bình luận trả lời">
+        <button class="icon-btn sm-hit" type="button" id="mentionReplyBtn" aria-label="Gắn thẻ giảng viên">
+          <svg class="svg-ic sm"><use href="#ic-at"/></svg>
+        </button>
+        <button class="icon-btn sm-hit" type="button" id="attachReplyBtn" aria-label="Đính kèm hình ảnh hoặc tài liệu">
+          <svg class="svg-ic sm"><use href="#ic-paperclip"/></svg>
+        </button>
+        <button class="send-circle-btn" type="submit" aria-label="Gửi bình luận trả lời">
+          <svg class="svg-ic sm"><use href="#ic-send"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- ================================================================
+         15. TẠO CÂU HỎI MỚI (#tao-cau-hoi) — Khớp ThaoLuan_TaoCauHoi.png
+         ================================================================ -->
+    <section class="screen" id="discussion-create" data-route="tao-cau-hoi" data-tab="discussions" aria-labelledby="create-q-title" aria-hidden="true">
+      <header class="top-header theme-blue">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="device-status"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></div>
+        </div>
+        <div class="app-bar two-line">
+          <button class="icon-btn light nav-back" type="button" data-fallback="discussion-list" aria-label="Quay lại danh sách thảo luận">
+            <svg class="svg-ic"><use href="#ic-arrow-left"/></svg>
+          </button>
+          <div class="bar-titles">
+            <h1 id="create-q-title">Tạo câu hỏi</h1>
+            <small>Thảo luận &amp; Hỏi đáp lớp học</small>
+          </div>
+          <div class="app-actions">
+            <button class="header-text-btn" type="button" id="previewQuestionBtn" aria-label="Xem trước câu hỏi">Xem trước</button>
+          </div>
+        </div>
+      </header>
+
+      <form class="screen-scroll with-sticky-cta form-pad" id="createQuestionForm" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="newQCourseSelect">Khóa học <b class="req">*</b></label>
+          <div class="select-box">
+            <svg class="svg-ic sm text-blue"><use href="#ic-book"/></svg>
+            <select id="newQCourseSelect" required></select>
+            <svg class="svg-ic sm muted"><use href="#ic-chevron-down"/></svg>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="newQLessonSelect">Bài học liên quan <b class="req">*</b></label>
+          <div class="select-box">
+            <svg class="svg-ic sm text-blue"><use href="#ic-doc"/></svg>
+            <select id="newQLessonSelect" required></select>
+            <svg class="svg-ic sm muted"><use href="#ic-chevron-down"/></svg>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="newQTitleInput">Tiêu đề <b class="req">*</b></label>
+          <input class="text-input" type="text" id="newQTitleInput" maxlength="150" placeholder="Ví dụ: Quy định khoảng cách đặt quạt cục bộ trước ngã ba lò..." required>
+          <div class="field-foot">
+            <span class="field-error" id="newQTitleError"></span>
+            <span class="char-counter" id="newQTitleCounter">0/150</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="newQBodyInput">Nội dung <b class="req">*</b></label>
+          <textarea class="text-area" id="newQBodyInput" rows="5" maxlength="2000" placeholder="Mô tả chi tiết câu hỏi của bạn. Cung cấp bối cảnh ca sản xuất, thông số kỹ thuật hoặc phần bài giảng chưa rõ..." required></textarea>
+          <div class="field-foot">
+            <span class="field-error" id="newQBodyError"></span>
+            <span class="char-counter" id="newQBodyCounter">0/2000</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Thẻ chủ đề gắn kèm</span>
+          <div class="tag-picker" id="newQTagPicker" role="group" aria-label="Chọn thẻ chủ đề">
+            <button class="chip-btn active" type="button" data-tag="Thông gió hầm lò"># Thông gió hầm lò</button>
+            <button class="chip-btn" type="button" data-tag="An toàn Nhóm 3"># An toàn Nhóm 3</button>
+            <button class="chip-btn" type="button" data-tag="Bài tập thực hành"># Bài tập thực hành</button>
+            <button class="chip-btn" type="button" data-tag="Quy chế thi"># Quy chế thi</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Tệp đính kèm</span>
+          <input type="file" id="newQFileInput" multiple accept=".jpg,.jpeg,.png,.pdf,.docx,.txt" hidden>
+          <button class="upload-dropzone compact" type="button" id="newQAttachBtn">
+            <svg class="svg-ic lg text-blue"><use href="#ic-upload-cloud"/></svg>
+            <div>
+              <p><b>Tải tệp lên</b> hoặc kéo thả vào đây</p>
+              <small>Hỗ trợ: JPG, PNG, PDF, DOCX, TXT (tối đa 10 MB/tệp)</small>
+            </div>
+          </button>
+          <div class="attached-list" id="newQAttachedList"></div>
+        </div>
+      </form>
+
+      <div class="sticky-cta-bar above-nav">
+        <button class="btn-primary full" type="button" id="submitNewQuestionBtn">
+          <svg class="svg-ic sm"><use href="#ic-send"/></svg>
+          <span>Gửi câu hỏi</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         16. TAB 5: CÁ NHÂN (#ca-nhan) — Hồ sơ HR-TKV, Chứng chỉ, QR, Offline
+         ================================================================ -->
+    <section class="screen" id="profile-screen" data-route="ca-nhan" data-tab="profile" aria-labelledby="profile-title" aria-hidden="true">
+      <header class="top-header theme-blue">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="device-status"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></div>
+        </div>
+        <div class="app-bar">
+          <button class="icon-btn light nav-back" type="button" data-fallback="screen-home" aria-label="Quay lại Trang chủ">
+            <svg class="svg-ic"><use href="#ic-arrow-left"/></svg>
+          </button>
+          <h1 id="profile-title">Cá nhân</h1>
+          <div class="app-actions">
+            <button class="icon-btn light" type="button" id="profileQrTopBtn" aria-label="Quét mã QR điểm danh">
+              <svg class="svg-ic"><use href="#ic-qr"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="screen-scroll with-nav" id="profileScroll">
+        <!-- Thẻ định danh Học viên VBS-TKV -->
+        <article class="surface profile-id-card">
+          <div class="profile-id-top">
+            <div class="avatar-circle xl" aria-hidden="true">NA</div>
+            <div>
+              <span class="pill-tag blue"><svg class="svg-ic xs"><use href="#ic-shield"/></svg>Đồng bộ HR-TKV • AD-SSO</span>
+              <h2>Nguyễn Văn An</h2>
+              <p>Mã NV: <b>20260145</b> • Kỹ sư khai thác hầm lò</p>
+              <p class="unit-line">Công ty Than Hà Lầm - TKV</p>
+            </div>
+          </div>
+          <div class="profile-stats-3">
+            <div><strong>30,5 / 36</strong><span>Giờ học năm</span></div>
+            <div><strong>3</strong><span>Chứng chỉ VBS</span></div>
+            <div><strong>4</strong><span>Khóa hoàn thành</span></div>
+          </div>
+        </article>
+
+        <!-- Mô phỏng Quét QR điểm danh Offline/Blended -->
+        <article class="surface qr-cta-card">
+          <div>
+            <h3>Điểm danh lớp Trực tiếp / Kết hợp</h3>
+            <p>Quét mã QR tại giảng đường VBS để đồng bộ ngay vào bảng xét hoàn thành.</p>
+          </div>
+          <button class="btn-primary" type="button" id="openQrScannerBtn">
+            <svg class="svg-ic sm"><use href="#ic-qr"/></svg>
+            <span>Quét QR</span>
+          </button>
+        </article>
+
+        <!-- Hồ sơ nhân sự đồng bộ HR-TKV (Chỉ xem) -->
+        <section class="surface profile-sec-card" aria-labelledby="hr-info-heading">
+          <div class="sec-head">
+            <h3 id="hr-info-heading">Thông tin hồ sơ nhân sự</h3>
+            <span class="readonly-tag">HR-TKV • Chỉ xem</span>
+          </div>
+          <div class="hr-fields-list">
+            <div class="hr-field">
+              <span>Mã nhân viên</span>
+              <strong>20260145 <em class="lock-chip">HR-TKV</em></strong>
+            </div>
+            <div class="hr-field">
+              <span>Họ và tên</span>
+              <strong>Nguyễn Văn An <em class="lock-chip">HR-TKV</em></strong>
+            </div>
+            <div class="hr-field">
+              <span>Đơn vị thành viên</span>
+              <strong>Công ty Than Hà Lầm - TKV <em class="lock-chip">HR-TKV</em></strong>
+            </div>
+            <div class="hr-field">
+              <span>Chức danh</span>
+              <strong>Kỹ sư khai thác hầm lò <em class="lock-chip">HR-TKV</em></strong>
+            </div>
+          </div>
+          <p class="hr-footnote">Các trường gốc đồng bộ tự động từ hệ thống Nhân sự Tập đoàn (HR-TKV). Nếu có thay đổi quyết định điều động, vui lòng liên hệ Phòng Tổ chức Nhân sự đơn vị.</p>
+        </section>
+
+        <!-- Danh sách Chứng chỉ VBS-YYYY-XXXX -->
+        <section class="surface profile-sec-card" aria-labelledby="cert-list-heading">
+          <div class="sec-head">
+            <h3 id="cert-list-heading">Chứng chỉ đào tạo VBS</h3>
+            <span class="pill-tag green">3 chứng chỉ</span>
+          </div>
+          <div class="cert-list" id="profileCertList"></div>
+        </section>
+
+        <!-- Tài liệu đã lưu / Tải ngoại tuyến -->
+        <section class="surface profile-sec-card" aria-labelledby="offline-list-heading">
+          <div class="sec-head">
+            <h3 id="offline-list-heading">Học liệu đã lưu &amp; Tải ngoại tuyến</h3>
+            <button class="chip-btn" type="button" id="toggleOfflineModeBtn" aria-pressed="false">Bật chế độ ngoại tuyến</button>
+          </div>
+          <div class="offline-list" id="profileOfflineList"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         THANH ĐIỀU HƯỚNG 5 PHÂN MỤC CỐ ĐỊNH (.bottom-nav)
+         ================================================================ -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Điều hướng chính 5 phân mục">
+      <button class="nav-item active" type="button" data-nav-tab="home" data-target="screen-home" aria-label="Trang chủ" aria-current="page">
+        <svg class="svg-ic nav-svg"><use href="#ic-home"/></svg>
+        <span>Trang chủ</span>
+      </button>
+      <button class="nav-item" type="button" data-nav-tab="courses" data-target="course-list" aria-label="Khóa học">
+        <svg class="svg-ic nav-svg"><use href="#ic-book"/></svg>
+        <span>Khóa học</span>
+      </button>
+      <button class="nav-item" type="button" data-nav-tab="schedule" data-target="schedule-screen" aria-label="Lịch">
+        <svg class="svg-ic nav-svg"><use href="#ic-calendar"/></svg>
+        <span>Lịch</span>
+      </button>
+      <button class="nav-item" type="button" data-nav-tab="discussions" data-target="discussion-list" aria-label="Thảo luận">
+        <svg class="svg-ic nav-svg"><use href="#ic-chat"/></svg>
+        <span>Thảo luận</span>
+      </button>
+      <button class="nav-item" type="button" data-nav-tab="profile" data-target="profile-screen" aria-label="Cá nhân">
+        <svg class="svg-ic nav-svg"><use href="#ic-user"/></svg>
+        <span>Cá nhân</span>
+      </button>
+    </nav>
+
+    <div class="home-indicator" aria-hidden="true"></div>
+
+    <!-- ================================================================
+         MODAL QUÉT QR ĐIỂM DANH & XEM CHỨNG CHỈ & THÔNG BÁO
+         ================================================================ -->
+    <div class="sheet-backdrop" id="genericModal" role="dialog" aria-modal="true" aria-labelledby="genericModalTitle" aria-hidden="true" hidden>
+      <div class="bottom-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <span class="sheet-spacer" aria-hidden="true"></span>
+          <h2 id="genericModalTitle">Thông tin</h2>
+          <button class="icon-btn" type="button" id="closeGenericModalBtn" aria-label="Đóng hộp thoại">
+            <svg class="svg-ic"><use href="#ic-close"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body" id="genericModalBody"></div>
+      </div>
+    </div>
+
+    <!-- Thông báo Toast gọn gàng -->
+    <div class="toast-msg" id="appToast" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Build & Framework Outputs (Phase 1+ Monorepo)
+dist/
+build/
+out/
+.next/
+.turbo/
+.expo/
+
+# Test & Coverage
+coverage/
+playwright-report/
+test-results/
+
+# Python & Local Tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Logs & Runtime
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.pid
+*.seed
+*.pid.lock
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~

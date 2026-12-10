@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị người dùng | E-Learning VBS</title>
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/quan-ly-nguoi-dung.css">
+</head>
+<body data-role="ad" data-page="ad-users">
+
+<div id="loginScreen">
+  <div class="lg-brand">
+    <div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:700">VBS</div><div style="font-weight:700;font-size:17px">E-Learning VBS<div style="font-weight:400;font-size:11.5px;opacity:.8">Hệ thống Quản lý Đào tạo — TKV</div></div></div>
+    <div><div style="font-size:30px;font-weight:700;line-height:1.25;max-width:420px">Nền tảng đào tạo trực tuyến của Trường Quản trị Kinh doanh Vinacomin</div><p style="opacity:.85;margin-top:14px;font-size:14px;max-width:400px">Học mọi lúc mọi nơi · Thi trực tuyến an toàn · Lộ trình theo chức danh.</p></div>
+    <div style="opacity:.6;font-size:12px">© VBS — TKV 2026 · An toàn thông tin cấp độ 2</div>
+  </div>
+  <div class="lg-form">
+    <div class="lg-card">
+      <h1 style="font-size:24px;font-weight:700">Đăng nhập</h1>
+      <p class="muted" style="font-size:13.5px;margin:6px 0 22px">Chào mừng trở lại. Vui lòng đăng nhập để tiếp tục.</p>
+      <button class="btn primary" type="button" style="width:100%;justify-content:center;padding:13px;margin-bottom:16px" onclick="hideLogin()"><svg class="ic sm"><use href="#i-shield"/></svg>Đăng nhập bằng tài khoản AD-Domain (SSO)</button>
+      <div style="display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12px;margin-bottom:16px"><span style="flex:1;height:1px;background:var(--border)"></span>hoặc tài khoản cục bộ<span style="flex:1;height:1px;background:var(--border)"></span></div>
+      <label class="fl">Tên đăng nhập / Email</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-users"/></svg><input value="an.nv@vbs.edu.vn" aria-label="Tên đăng nhập"></div>
+      <label class="fl">Mật khẩu</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-lock"/></svg><input type="password" value="123456" aria-label="Mật khẩu"><svg class="ic sm" style="cursor:pointer"><use href="#i-eye"/></svg></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin:2px 0 18px"><label style="display:flex;align-items:center;gap:6px;color:var(--muted)"><input type="checkbox" checked style="accent-color:var(--brand)">Ghi nhớ đăng nhập</label><a href="#quen-mat-khau" onclick="event.preventDefault()" style="color:var(--brand);font-weight:600">Quên mật khẩu?</a></div>
+      <button class="btn primary" type="button" style="width:100%;justify-content:center;padding:13px" onclick="hideLogin()">Đăng nhập</button>
+      <div class="notice" style="margin-top:18px"><div class="ic-wrap"><svg class="ic sm"><use href="#i-shield"/></svg></div><div style="font-size:12px">Tài khoản cục bộ (ngoài AD) yêu cầu <b>xác thực 2 lớp (MFA)</b>. Máy trong mạng nội bộ ưu tiên đăng nhập AD-Domain.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5l4 2.5-4 2.5z" fill="currentColor"/><path d="M8 21h8"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h5"/></symbol>
+<symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13l-1.5 7L12 18l4.5 2L15 13"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 6.5a3 3 0 0 1 0 5.6"/><path d="M17 15c2 .4 3.5 2 3.5 4.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.5 21a2 2 0 0 1-3 0"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M22 12h-3M5 12H2M18.4 5.6l-2 2M7.6 16.4l-2 2M18.4 18.4l-2-2M7.6 7.6l-2-2"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5V3h4"/><path d="M14 12H3m0 0 4-4m-4 4 4 4"/><path d="M14 8V5h7v14h-7v-3"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.8z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+
+<!-- ===== TOPBAR ===== -->
+<header class="topbar">
+  <button class="hamb" type="button" aria-label="Mở menu điều hướng" onclick="document.body.classList.toggle('nav-open')"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <div class="brand">
+    <img src="../../public/logo-school-round.png" alt="Logo Trường Quản trị Kinh doanh Vinacomin">
+    <div class="bt">E-Learning VBS<small>Hệ thống Quản lý Đào tạo — TKV</small></div>
+  </div>
+  <div class="searchbar"><svg class="ic sm"><use href="#i-search"/></svg><input id="globalTopSearch" placeholder="Tìm khóa học, học viên, tài liệu..." aria-label="Tìm kiếm nhanh"></div>
+  <div class="top-right">
+    <div class="role-switch" id="roleSwitch">
+      <button type="button" data-role="hv" data-href="../../index.html">Học viên</button>
+      <button type="button" data-role="gv" data-href="../gv/dashboard-giang-vien.html">Giảng viên / CBQL</button>
+      <button type="button" data-role="ad" data-href="quan-ly-nguoi-dung.html" class="active">Quản trị HT</button>
+      <button type="button" data-role="ld" data-href="../ld/dashboard-lanh-dao.html">Lãnh đạo</button>
+    </div>
+    <button class="iconbtn" id="bellBtn" type="button" aria-label="Thông báo"><svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span></button>
+    <div class="avatar" id="topAvatar" title="Nguyễn Văn An — Quản trị hệ thống">NA</div>
+    <button class="iconbtn" type="button" onclick="showLogin()" title="Đăng nhập / Đăng xuất" aria-label="Đăng nhập hoặc đăng xuất"><svg class="ic"><use href="#i-logout"/></svg></button>
+  </div>
+</header>
+<div class="scrim" onclick="document.body.classList.remove('nav-open')"></div>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <nav class="side-role" data-role="hv">
+    <div class="side-cap">Học tập</div>
+    <a class="nav-item" data-target="hv-dash" data-href="../../index.html"><svg class="ic"><use href="#i-home"/></svg>Trang chủ</a>
+    <a class="nav-item" data-target="hv-courses" data-href="../hv/khoa-hoc-cua-toi.html"><svg class="ic"><use href="#i-book"/></svg>Khóa học của tôi<span class="badge2">4</span></a>
+    <a class="nav-item" data-target="hv-learn" data-href="../hv/hoc-bai-giang.html"><svg class="ic"><use href="#i-play"/></svg>Học bài giảng</a>
+    <a class="nav-item" data-target="hv-essay" data-href="../hv/bai-tu-luan.html"><svg class="ic"><use href="#i-doc"/></svg>Bài tự luận</a>
+    <a class="nav-item" data-target="hv-schedule" data-href="../hv/lich-hoc-thi.html"><svg class="ic"><use href="#i-cal"/></svg>Lịch học &amp; thi</a>
+    <a class="nav-item" data-target="hv-exam" data-href="../hv/lam-bai-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Làm bài thi</a>
+    <a class="nav-item" data-target="hv-result" data-href="../hv/ket-qua-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Kết quả bài thi</a>
+    <div class="side-cap">Tương tác</div>
+    <a class="nav-item" data-target="hv-discussion" data-href="../hv/thao-luan.html"><svg class="ic"><use href="#i-users"/></svg>Thảo luận &amp; hỏi đáp</a>
+    <a class="nav-item" data-target="hv-survey" data-href="../hv/khao-sat.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát</a>
+    <div class="side-cap">Thành tích</div>
+    <a class="nav-item" data-target="hv-cert" data-href="../hv/chung-chi-hoc-vien.html"><svg class="ic"><use href="#i-cert"/></svg>Chứng chỉ</a>
+    <a class="nav-item" data-target="hv-rank" data-href="../hv/xep-hang.html"><svg class="ic"><use href="#i-star"/></svg>Xếp hạng &amp; điểm</a>
+    <div class="side-cap">Tài khoản</div>
+    <a class="nav-item" data-target="hv-profile" data-href="../hv/thong-tin-ca-nhan.html"><svg class="ic"><use href="#i-settings"/></svg>Thông tin cá nhân</a>
+  </nav>
+  <nav class="side-role" data-role="gv">
+    <div class="side-cap">Nghiệp vụ đào tạo</div>
+    <a class="nav-item" data-target="gv-dash" data-href="../gv/dashboard-giang-vien.html"><svg class="ic"><use href="#i-home"/></svg>Tổng quan</a>
+    <a class="nav-item" data-target="gv-classes" data-href="../gv/quan-ly-lop-hoc.html"><svg class="ic"><use href="#i-book"/></svg>Quản lý lớp học</a>
+    <a class="nav-item" data-target="gv-content" data-href="../gv/quan-ly-hoc-lieu.html"><svg class="ic"><use href="#i-video"/></svg>Nội dung &amp; học liệu</a>
+    <a class="nav-item" data-target="gv-exam" data-href="../gv/ngan-hang-de-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Ngân hàng đề thi</a>
+    <a class="nav-item" data-target="gv-proctor" data-href="../gv/giam-sat-thi.html"><svg class="ic"><use href="#i-shield"/></svg>Giám sát thi</a>
+    <a class="nav-item" data-target="gv-examsession" data-href="../gv/ca-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Tổ chức ca thi</a>
+    <a class="nav-item" data-target="gv-grade" data-href="../gv/diem-danh-cham-diem.html"><svg class="ic"><use href="#i-check"/></svg>Điểm danh &amp; chấm điểm</a>
+    <a class="nav-item" data-target="gv-cert" data-href="../gv/quan-ly-chung-chi.html"><svg class="ic"><use href="#i-cert"/></svg>Quản lý chứng chỉ</a>
+    <div class="side-cap">Kế hoạch</div>
+    <a class="nav-item" data-target="gv-plan" data-href="../gv/ke-hoach-dao-tao.html"><svg class="ic"><use href="#i-cal"/></svg>Kế hoạch &amp; nhu cầu</a>
+    <a class="nav-item" data-target="gv-needsurvey" data-href="../gv/khao-sat-nhu-cau.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát nhu cầu</a>
+    <a class="nav-item" data-target="gv-completion" data-href="../gv/xet-hoan-thanh.html"><svg class="ic"><use href="#i-check"/></svg>Xét hoàn thành</a>
+    <a class="nav-item" data-target="gv-cost" data-href="../gv/chi-phi-dao-tao.html"><svg class="ic"><use href="#i-money"/></svg>Chi phí đào tạo</a>
+    <div class="side-cap">Chương trình</div>
+    <a class="nav-item" data-target="gv-instructor" data-href="../gv/quan-ly-giang-vien.html"><svg class="ic"><use href="#i-users"/></svg>Quản lý giảng viên</a>
+    <a class="nav-item" data-target="gv-competency" data-href="../gv/khung-nang-luc.html"><svg class="ic"><use href="#i-target"/></svg>Khung năng lực</a>
+    <a class="nav-item" data-target="gv-program" data-href="../gv/chu-de-chuong-trinh.html"><svg class="ic"><use href="#i-book"/></svg>Chủ đề &amp; chương trình</a>
+  </nav>
+  <nav class="side-role active" data-role="ad">
+    <div class="side-cap">Quản trị hệ thống</div>
+    <a class="nav-item" data-target="ad-report" data-href="bao-cao.html"><svg class="ic"><use href="#i-chart"/></svg>Báo cáo</a>
+    <a class="nav-item active" data-target="ad-users" data-href="quan-ly-nguoi-dung.html"><svg class="ic"><use href="#i-users"/></svg>Người dùng<span class="badge2">5k</span></a>
+    <a class="nav-item" data-target="ad-rbac" data-href="phan-quyen.html"><svg class="ic"><use href="#i-shield"/></svg>Phân quyền (RBAC)</a>
+    <a class="nav-item" data-target="ad-catalog" data-href="danh-muc-he-thong.html"><svg class="ic"><use href="#i-list"/></svg>Danh mục hệ thống</a>
+    <div class="side-cap">Cấu hình</div>
+    <a class="nav-item" data-target="ad-config" data-href="thiet-lap-he-thong.html"><svg class="ic"><use href="#i-settings"/></svg>Thiết lập hệ thống</a>
+    <a class="nav-item" data-target="ad-log" data-href="nhat-ky-he-thong.html"><svg class="ic"><use href="#i-doc"/></svg>Nhật ký (log)</a>
+  </nav>
+  <nav class="side-role" data-role="ld">
+    <div class="side-cap">Báo cáo &amp; phân tích</div>
+    <a class="nav-item" data-target="ld-dash" data-href="../ld/dashboard-lanh-dao.html"><svg class="ic"><use href="#i-chart"/></svg>Dashboard tổng hợp</a>
+    <a class="nav-item" data-target="ld-kpi" data-href="../ld/bao-cao-kpi.html"><svg class="ic"><use href="#i-target"/></svg>KPI đào tạo</a>
+    <a class="nav-item" data-target="ld-unit" data-href="../ld/bao-cao-don-vi.html"><svg class="ic"><use href="#i-users"/></svg>Báo cáo theo đơn vị</a>
+  </nav>
+  <div class="side-foot">Prototype giao diện · v0.2<br>© VBS — TKV 2026</div>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main">
+  <div class="ad-users-page">
+    <nav class="usr-breadcrumb" aria-label="Đường dẫn điều hướng">
+      <a href="../../index.html">Trang chủ</a>
+      <span class="sep" aria-hidden="true">›</span>
+      <a href="bao-cao.html">Quản trị hệ thống</a>
+      <span class="sep" aria-hidden="true">›</span>
+      <span class="current">Quản trị người dùng</span>
+    </nav>
+
+    <header class="usr-header">
+      <div class="usr-header-title">
+        <h1>Quản trị người dùng</h1>
+        <p id="syncSubtitle">Quản lý danh sách người dùng thuộc Trường VBS &amp; 42 đơn vị thành viên TKV · Đồng bộ HR-TKV gần nhất: 10/12/2026 06:00</p>
+      </div>
+      <div class="usr-header-actions">
+        <button class="usr-btn sync" type="button" id="btnOpenSync">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-15.5-6.36L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15.5 6.36L21 16"/><path d="M16 16h5v5"/></svg>
+          Đồng bộ HR-TKV
+        </button>
+        <button class="usr-btn" type="button" id="btnOpenImport">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Nhập Excel
+        </button>
+        <button class="usr-btn" type="button" id="btnExportCsv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Xuất dữ liệu
+        </button>
+        <button class="usr-btn primary" type="button" id="btnOpenAdd">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Thêm người dùng
+        </button>
+      </div>
+    </header>
+
+    <!-- Thẻ thống kê KPI -->
+    <section class="usr-kpi-grid" aria-label="Thống kê tài khoản hệ thống">
+      <article class="usr-kpi-card">
+        <div class="usr-kpi-info">
+          <span>Tổng tài khoản hệ thống</span>
+          <strong id="kpiTotal">5.024</strong>
+          <small>VBS &amp; 42 đơn vị thành viên TKV</small>
+        </div>
+        <div class="usr-kpi-icon tone-brand" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+      </article>
+      <article class="usr-kpi-card">
+        <div class="usr-kpi-info">
+          <span>Xác thực AD-Domain (SSO)</span>
+          <strong id="kpiAdSso">4.680</strong>
+          <small>93,15% · Đồng bộ hồ sơ HR-TKV</small>
+        </div>
+        <div class="usr-kpi-icon tone-green" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+      </article>
+      <article class="usr-kpi-card">
+        <div class="usr-kpi-info">
+          <span>Tài khoản Cục bộ + MFA</span>
+          <strong id="kpiLocalMfa">344</strong>
+          <small>6,85% · Bắt buộc xác thực 2 lớp</small>
+        </div>
+        <div class="usr-kpi-icon tone-amber" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+      </article>
+      <article class="usr-kpi-card">
+        <div class="usr-kpi-info">
+          <span>Tài khoản đang bị khóa</span>
+          <strong id="kpiLocked">18</strong>
+          <small>Khóa bảo mật ATTT Cấp độ 2</small>
+        </div>
+        <div class="usr-kpi-icon tone-red" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- Khung danh sách người dùng chính -->
+    <section class="usr-card" aria-label="Danh sách người dùng">
+      <div class="usr-toolbar">
+        <div class="usr-search">
+          <input type="search" id="userSearchInput" placeholder="Tìm kiếm theo họ tên, mã NV, email, số điện thoại..." aria-label="Tìm kiếm người dùng">
+          <button type="button" class="usr-search-btn" id="btnTriggerSearch" aria-label="Thực hiện tìm kiếm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+
+        <div class="usr-select-wrap">
+          <select class="usr-select" id="filterRole" aria-label="Lọc theo vai trò">
+            <option value="">Vai trò: Tất cả</option>
+            <option value="AD">Quản trị hệ thống (AD)</option>
+            <option value="CBQL">CBQL Đào tạo (CBQL)</option>
+            <option value="GV">Giảng viên (GV)</option>
+            <option value="HV">Học viên (HV)</option>
+            <option value="LD">Lãnh đạo (LD)</option>
+          </select>
+        </div>
+
+        <div class="usr-select-wrap">
+          <select class="usr-select" id="filterStatus" aria-label="Lọc theo trạng thái">
+            <option value="">Trạng thái: Tất cả</option>
+            <option value="Hoạt động">Hoạt động</option>
+            <option value="Bị khóa">Bị khóa</option>
+          </select>
+        </div>
+
+        <div class="usr-select-wrap">
+          <select class="usr-select" id="filterUnit" aria-label="Lọc theo đơn vị thành viên">
+            <option value="">Đơn vị: Tất cả (42+ đơn vị)</option>
+            <option value="Trường QTKD Vinacomin (VBS)">Trường QTKD Vinacomin (VBS)</option>
+            <option value="Công ty CP Than Hà Lầm">Công ty CP Than Hà Lầm</option>
+            <option value="Công ty CP Than Núi Béo">Công ty CP Than Núi Béo</option>
+            <option value="Công ty CP Than Cao Sơn">Công ty CP Than Cao Sơn</option>
+            <option value="Công ty CP Than Vàng Danh">Công ty CP Than Vàng Danh</option>
+            <option value="Công ty Than Dương Huy">Công ty Than Dương Huy</option>
+            <option value="Công ty Than Mạo Khê">Công ty Than Mạo Khê</option>
+            <option value="Công ty CP Cơ khí Hòn Gai">Công ty CP Cơ khí Hòn Gai</option>
+            <option value="Tổng công ty Điện lực - TKV">Tổng công ty Điện lực - TKV</option>
+            <option value="Đối tác ngoài TKV">Đối tác ngoài TKV</option>
+          </select>
+        </div>
+
+        <div class="usr-select-wrap">
+          <select class="usr-select" id="filterAuth" aria-label="Lọc theo nguồn xác thực">
+            <option value="">Nguồn: Tất cả</option>
+            <option value="AD-Domain">AD-Domain (SSO)</option>
+            <option value="Cục bộ + MFA">Cục bộ + MFA</option>
+          </select>
+        </div>
+
+        <button type="button" class="usr-filter-btn" id="btnResetFilters" title="Đặt lại toàn bộ bộ lọc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Bộ lọc
+        </button>
+      </div>
+
+      <div class="usr-active-filters" id="activeFilterBar" hidden>
+        <span id="activeFilterSummary">Đang áp dụng bộ lọc tìm kiếm</span>
+        <button type="button" class="usr-reset-link" id="btnClearAllFilters">Xóa bộ lọc &amp; hiển thị tất cả</button>
+      </div>
+
+      <div class="usr-table-wrap">
+        <table class="usr-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Họ và tên</th>
+              <th>Email</th>
+              <th>Vai trò</th>
+              <th>Đơn vị</th>
+              <th>Nguồn xác thực</th>
+              <th>Trạng thái</th>
+              <th>Đăng nhập cuối</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="userTableBody">
+            <tr>
+              <td>1</td>
+              <td><div class="usr-person"><span class="usr-avatar" style="background:#1c498c">NA</span><div class="usr-person-meta"><strong>Nguyễn Văn An</strong><small>TKV-00102 <span class="usr-hr-tag">HR-TKV</span></small></div></div></td>
+              <td><div class="usr-contact"><span>an.nv@vbs.edu.vn</span><small>0912.340.102</small></div></td>
+              <td><span class="role-pill role-ad">Quản trị hệ thống</span></td>
+              <td><div class="usr-unit"><span>Trường QTKD Vinacomin (VBS)</span><small>Chuyên viên CNTT</small></div></td>
+              <td><span class="auth-pill ad-sso">AD-Domain</span></td>
+              <td><span class="status-dot active">Hoạt động</span></td>
+              <td class="usr-last-login">10/12/2026 10:30</td>
+              <td><div class="usr-actions"></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="usr-empty" id="userEmptyState" hidden>
+        <div class="usr-empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </div>
+        <h3>Không tìm thấy tài khoản phù hợp</h3>
+        <p>Không có người dùng nào khớp với điều kiện lọc hoặc từ khóa tìm kiếm hiện tại. Vui lòng thử từ khóa khác hoặc đặt lại bộ lọc.</p>
+        <button type="button" class="usr-btn primary" id="btnEmptyReset">Đặt lại bộ lọc</button>
+      </div>
+
+      <footer class="usr-footer" id="userFooter">
+        <div class="usr-page-info" id="userPageInfo">Hiển thị 1 - 10 trong tổng số 5.024 người dùng</div>
+        <nav class="usr-pagination" id="userPagination" aria-label="Phân trang danh sách người dùng"></nav>
+      </footer>
+    </section>
+  </div>
+</main>
+
+<!-- Menu ngữ cảnh nhanh cho nút 3 chấm -->
+<div class="usr-quick-menu" id="quickActionMenu" hidden role="menu">
+  <button type="button" data-quick="detail" role="menuitem">Xem hồ sơ &amp; nguồn HR-TKV</button>
+  <button type="button" data-quick="mfa" role="menuitem">Cấp lại mã xác thực MFA / OTP</button>
+  <button type="button" data-quick="toggle" class="danger" id="quickToggleLock" role="menuitem">Khóa / Mở khóa tài khoản</button>
+</div>
+
+<!-- Modal Xem chi tiết / Chỉnh sửa / Thêm mới người dùng -->
+<dialog class="usr-dialog" id="userModal" aria-labelledby="userModalTitle">
+  <form id="userForm" method="dialog">
+    <div class="usr-dialog-head">
+      <h2 id="userModalTitle">Chi tiết hồ sơ người dùng</h2>
+      <button type="button" class="usr-dialog-close" data-close-modal="userModal" aria-label="Đóng hộp thoại">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="usr-dialog-body">
+      <div class="usr-hr-banner" id="hrSyncNotice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div id="hrSyncNoticeText">
+          <strong>Hồ sơ đồng bộ từ hệ thống HR-TKV:</strong> Các trường gốc <em>Mã nhân viên, Họ và tên, Đơn vị thành viên, Chức danh</em> được khóa chỉ xem nhằm đảm bảo tính toàn vẹn dữ liệu nhân sự chuẩn ATTT Cấp độ 2.
+        </div>
+      </div>
+
+      <div class="usr-form-grid">
+        <div class="usr-form-field">
+          <label class="usr-form-label" for="fEmpCode">
+            <span>Mã nhân viên <span class="req">*</span></span>
+            <span class="usr-lock-chip" data-hr-lock><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Chỉ xem (HR-TKV)</span>
+          </label>
+          <input class="usr-input" id="fEmpCode" name="empCode" required placeholder="Ví dụ: TKV-10425">
+        </div>
+
+        <div class="usr-form-field">
+          <label class="usr-form-label" for="fFullName">
+            <span>Họ và tên <span class="req">*</span></span>
+            <span class="usr-lock-chip" data-hr-lock><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Chỉ xem (HR-TKV)</span>
+          </label>
+          <input class="usr-input" id="fFullName" name="fullName" required placeholder="Nhập họ và tên đầy đủ">
+        </div>
+
+        <div class="usr-form-field">
+          <label class="usr-form-label" for="fUnit">
+            <span>Đơn vị thành viên <span class="req">*</span></span>
+            <span class="usr-lock-chip" data-hr-lock><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Chỉ xem (HR-TKV)</span>
+          </label>
+          <select class="usr-input" id="fUnit" name="unit">
+            <option value="Trường QTKD Vinacomin (VBS)">Trường QTKD Vinacomin (VBS)</option>
+            <option value="Công ty CP Than Hà Lầm">Công ty CP Than Hà Lầm</option>
+            <option value="Công ty CP Than Núi Béo">Công ty CP Than Núi Béo</option>
+            <option value="Công ty CP Than Cao Sơn">Công ty CP Than Cao Sơn</option>
+            <option value="Công ty CP Than Vàng Danh">Công ty CP Than Vàng Danh</option>
+            <option value="Công ty Than Dương Huy">Công ty Than Dương Huy</option>
+            <option value="Công ty Than Mạo Khê">Công ty Than Mạo Khê</option>
+            <option value="Công ty CP Cơ khí Hòn Gai">Công ty CP Cơ khí Hòn Gai</option>
+            <option value="Tổng công ty Điện lực - TKV">Tổng công ty Điện lực - TKV</option>
+            <option value="Đối tác ngoài TKV">Đối tác ngoài TKV</option>
+          </select>
+        </div>
+
+        <div class="usr-form-field">
+          <label class="usr-form-label" for="fTitle">
+            <span>Chức danh <span class="req">*</span></span>
+            <span class="usr-lock-chip" data-hr-lock><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Chỉ xem (HR-TKV)</span>
+          </label>
+          <input class="usr-input" id="fTitle" name="title" required placeholder="Ví dụ: Kỹ sư khai thác hầm lò">
+        </div>
+
+        <div class="usr-form-field">
+          <label class="usr-form-label" for="fEmail"><span>Email công vụ / liên hệ <span class="req">*</span></span></label>
+          <input class="usr-input" type="email" id="fEmail" name="email" required placeholder="ten.ho@vinacomin.vn">
+        </div>
+
+        <div class="usr-form-field">
+          <label class="usr-form-label" for="fPhone"><span>Số điện thoại</span></label>
+          <input class="usr-input" id="fPhone" name="phone" placeholder="09xx.xxx.xxx">
+        </div>
+
+        <div class="usr-form-field">
+          <label class="usr-form-label" for="fRole"><span>Vai trò hệ thống (RBAC) <span class="req">*</span></span></label>
+          <select class="usr-input" id="fRole" name="role">
+            <option value="HV">Học viên (HV)</option>
+            <option value="GV">Giảng viên (GV)</option>
+            <option value="CBQL">CBQL Đào tạo (CBQL)</option>
+            <option value="AD">Quản trị hệ thống (AD)</option>
+            <option value="LD">Lãnh đạo (LD)</option>
+          </select>
+        </div>
+
+        <div class="usr-form-field">
+          <label class="usr-form-label" for="fAuth"><span>Nguồn xác thực <span class="req">*</span></span></label>
+          <select class="usr-input" id="fAuth" name="auth">
+            <option value="AD-Domain">AD-Domain (SSO Nội bộ TKV)</option>
+            <option value="Cục bộ + MFA">Cục bộ + MFA (Ngoài miền AD)</option>
+          </select>
+        </div>
+
+        <div class="usr-form-field">
+          <label class="usr-form-label" for="fStatus"><span>Trạng thái tài khoản</span></label>
+          <select class="usr-input" id="fStatus" name="status">
+            <option value="Hoạt động">Hoạt động</option>
+            <option value="Bị khóa">Bị khóa</option>
+          </select>
+        </div>
+
+        <div class="usr-form-field">
+          <label class="usr-form-label" for="fLastLogin"><span>Đăng nhập gần nhất</span></label>
+          <input class="usr-input" id="fLastLogin" readonly value="Chưa đăng nhập">
+        </div>
+
+        <div class="usr-form-field full">
+          <label class="usr-mfa-box">
+            <input type="checkbox" id="fRequireMfa" checked>
+            <span>Bắt buộc xác thực 2 lớp (<strong>MFA / TOTP</strong>) khi đăng nhập ngoài mạng WAN nội bộ TKV (Chuẩn ATTT Cấp độ 2)</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="usr-dialog-foot">
+      <button type="button" class="usr-btn" data-close-modal="userModal">Hủy</button>
+      <button type="submit" class="usr-btn primary" id="btnSaveUser">Lưu thông tin</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Modal Đồng bộ HR-TKV -->
+<dialog class="usr-dialog compact" id="syncModal" aria-labelledby="syncModalTitle">
+  <div class="usr-dialog-head">
+    <h2 id="syncModalTitle">Đồng bộ hồ sơ nhân sự HR-TKV</h2>
+    <button type="button" class="usr-dialog-close" data-close-modal="syncModal" aria-label="Đóng hộp thoại">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="usr-dialog-body">
+    <p style="font-size:13.5px;color:var(--muted)">Kết nối trực tiếp trục tích hợp nhân sự Tập đoàn TKV (<strong>HR-TKV &amp; Active Directory Domain</strong>) để cập nhật Mã NV, Đơn vị thành viên và Chức danh mới nhất.</p>
+    <div class="usr-sync-stats">
+      <div class="usr-sync-stat"><strong>42</strong><span>Đơn vị thành viên</span></div>
+      <div class="usr-sync-stat"><strong id="syncCountStat">4.680</strong><span>Hồ sơ AD / HR-TKV</span></div>
+      <div class="usr-sync-stat"><strong>ATTT Cấp 2</strong><span>Chuẩn mã hóa TLS 1.3</span></div>
+    </div>
+    <div class="prog" style="margin:14px 0 8px"><i id="syncProgressBar" style="width:100%"></i></div>
+    <div id="syncStatusLabel" style="font-size:12.5px;color:var(--muted)">Lần đồng bộ thành công gần nhất: <strong>10/12/2026 06:00</strong> (0 lỗi đối soát).</div>
+  </div>
+  <div class="usr-dialog-foot">
+    <button type="button" class="usr-btn" data-close-modal="syncModal">Đóng</button>
+    <button type="button" class="usr-btn primary" id="btnRunSyncNow">Chạy đồng bộ ngay</button>
+  </div>
+</dialog>
+
+<!-- Modal Nhập Excel hàng loạt -->
+<dialog class="usr-dialog compact" id="importModal" aria-labelledby="importModalTitle">
+  <div class="usr-dialog-head">
+    <h2 id="importModalTitle">Nhập danh sách người dùng từ Excel</h2>
+    <button type="button" class="usr-dialog-close" data-close-modal="importModal" aria-label="Đóng hộp thoại">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="usr-dialog-body">
+    <label class="usr-dropzone" for="excelFileInput" style="display:block">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+      <div style="font-weight:600;font-size:13.5px" id="selectedFileName">Chọn tệp Excel (.xlsx, .csv) hoặc kéo thả vào đây</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px">Hỗ trợ tối đa 2.000 dòng/lần nhập · Tự động bật MFA cho tài khoản ngoài AD</div>
+      <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" hidden>
+    </label>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12.5px">
+      <span class="muted">Chưa có biểu mẫu chuẩn VBS?</span>
+      <button type="button" class="usr-reset-link" id="btnDownloadTemplate">Tải tệp mẫu chuẩn (.CSV)</button>
+    </div>
+  </div>
+  <div class="usr-dialog-foot">
+    <button type="button" class="usr-btn" data-close-modal="importModal">Hủy</button>
+    <button type="button" class="usr-btn primary" id="btnConfirmImport">Kiểm tra &amp; Nhập dữ liệu</button>
+  </div>
+</dialog>
+
+<div class="usr-toast" id="userToast" role="status" aria-live="polite"></div>
+
+<script src="../../js/app.js"></script>
+<script>
+(() => {
+  const ROLE_META = {
+    AD: { label: 'Quản trị hệ thống', cls: 'role-ad' },
+    GV: { label: 'Giảng viên', cls: 'role-gv' },
+    HV: { label: 'Học viên', cls: 'role-hv' },
+    CBQL: { label: 'CBQL Đào tạo', cls: 'role-cbql' },
+    LD: { label: 'Lãnh đạo', cls: 'role-ld' }
+  };
+
+  const AVATAR_PALETTE = ['#1c498c', '#2156A3', '#1F9D57', '#B4791A', '#2D65B5', '#7B3F9E', '#0F766E', '#9A6710'];
+
+  const users = [
+    { id: 1, code: 'TKV-00102', name: 'Nguyễn Văn An', email: 'an.nv@vbs.edu.vn', phone: '0912.340.102', role: 'AD', unit: 'Trường QTKD Vinacomin (VBS)', title: 'Chuyên viên CNTT', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '10/12/2026 10:30', hrSynced: true },
+    { id: 2, code: 'TKV-00215', name: 'Trần Thị Bích', email: 'bich.tt@vbs.edu.vn', phone: '0988.412.215', role: 'GV', unit: 'Trường QTKD Vinacomin (VBS)', title: 'Giảng viên Khoa Quản trị', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '10/12/2026 09:15', hrSynced: true },
+    { id: 3, code: 'TKV-10482', name: 'Lê Văn Cường', email: 'cuong.lv@halamcoal.com.vn', phone: '0904.518.482', role: 'HV', unit: 'Công ty CP Than Hà Lầm', title: 'Kỹ sư khai thác hầm lò', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '10/12/2026 08:45', hrSynced: true },
+    { id: 4, code: 'TKV-00168', name: 'Phạm Thị Dung', email: 'dung.pt@vbs.edu.vn', phone: '0915.209.168', role: 'CBQL', unit: 'Trường QTKD Vinacomin (VBS)', title: 'Chuyên viên Phòng Đào tạo', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '09/12/2026 16:20', hrSynced: true },
+    { id: 5, code: 'EXT-20045', name: 'Hoàng Văn Em', email: 'hoangvanem.ks@partner.vn', phone: '0977.610.045', role: 'HV', unit: 'Đối tác ngoài TKV', title: 'Kỹ thuật viên bảo trì mỏ', auth: 'Cục bộ + MFA', status: 'Bị khóa', lastLogin: '08/12/2026 11:05', hrSynced: false },
+    { id: 6, code: 'TKV-11204', name: 'Nguyễn Thị Mai', email: 'mai.nt@nuibeocoal.com.vn', phone: '0913.884.204', role: 'CBQL', unit: 'Công ty CP Than Núi Béo', title: 'Cán bộ phụ trách đào tạo', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '09/12/2026 15:50', hrSynced: true },
+    { id: 7, code: 'TKV-12890', name: 'Đỗ Minh Nam', email: 'nam.dm@caosoncoal.vn', phone: '0936.701.890', role: 'HV', unit: 'Công ty CP Than Cao Sơn', title: 'Tổ trưởng vận hành máy xúc', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '09/12/2026 14:33', hrSynced: true },
+    { id: 8, code: 'EXT-20019', name: 'Vũ Thị Lan', email: 'lan.vt.expert@edu.vn', phone: '0982.311.019', role: 'GV', unit: 'Trường QTKD Vinacomin (VBS)', title: 'Giảng viên thỉnh giảng ATLĐ', auth: 'Cục bộ + MFA', status: 'Hoạt động', lastLogin: '09/12/2026 09:10', hrSynced: false },
+    { id: 9, code: 'TKV-14311', name: 'Bùi Quốc Anh', email: 'anh.bq@cokhihongai.vn', phone: '0919.445.311', role: 'HV', unit: 'Công ty CP Cơ khí Hòn Gai', title: 'Thợ bậc 6 Cơ điện mỏ', auth: 'AD-Domain', status: 'Bị khóa', lastLogin: '05/12/2026 17:40', hrSynced: true },
+    { id: 10, code: 'TKV-00018', name: 'Phan Thị Hằng', email: 'hang.pt@vinacomin.vn', phone: '0912.018.018', role: 'LD', unit: 'Trường QTKD Vinacomin (VBS)', title: 'Phó Hiệu trưởng phụ trách ĐT', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '10/12/2026 08:05', hrSynced: true },
+    { id: 11, code: 'TKV-15208', name: 'Vũ Đình Trọng', email: 'trong.vd@vangdanhcoal.vn', phone: '0903.225.208', role: 'HV', unit: 'Công ty CP Than Vàng Danh', title: 'Kỹ sư thông gió an toàn', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '09/12/2026 20:15', hrSynced: true },
+    { id: 12, code: 'TKV-16032', name: 'Đặng Thu Thảo', email: 'thao.dt@duonghuycoal.vn', phone: '0989.310.032', role: 'CBQL', unit: 'Công ty Than Dương Huy', title: 'Chuyên viên Phòng TCLĐ', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '09/12/2026 13:40', hrSynced: true },
+    { id: 13, code: 'TKV-17405', name: 'Ngô Quang Huy', email: 'huy.nq@maokhecoal.vn', phone: '0914.502.405', role: 'HV', unit: 'Công ty Than Mạo Khê', title: 'Quản đốc phân xưởng đào lò', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '08/12/2026 19:22', hrSynced: true },
+    { id: 14, code: 'TKV-18901', name: 'Trịnh Quốc Bảo', email: 'bao.tq@dienluctkv.vn', phone: '0916.774.901', role: 'LD', unit: 'Tổng công ty Điện lực - TKV', title: 'Phó Tổng Giám đốc Kỹ thuật', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '08/12/2026 16:00', hrSynced: true },
+    { id: 15, code: 'EXT-20108', name: 'Lương Thế Vinh', email: 'vinh.lt@safetypro.vn', phone: '0973.812.108', role: 'GV', unit: 'Trường QTKD Vinacomin (VBS)', title: 'Chuyên gia Cứu hộ mỏ', auth: 'Cục bộ + MFA', status: 'Hoạt động', lastLogin: '07/12/2026 14:12', hrSynced: false },
+    { id: 16, code: 'TKV-10899', name: 'Mai Xuân Trường', email: 'truong.mx@halamcoal.com.vn', phone: '0904.699.899', role: 'HV', unit: 'Công ty CP Than Hà Lầm', title: 'Công nhân cơ điện hầm lò', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '07/12/2026 21:05', hrSynced: true },
+    { id: 17, code: 'TKV-11540', name: 'Đinh Thị Ngọc', email: 'ngoc.dt@nuibeocoal.com.vn', phone: '0918.234.540', role: 'HV', unit: 'Công ty CP Than Núi Béo', title: 'Nhân viên Trắc địa mỏ', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '07/12/2026 10:18', hrSynced: true },
+    { id: 18, code: 'EXT-20144', name: 'Phùng Văn Tài', email: 'tai.pv@contractor.vn', phone: '0965.118.144', role: 'HV', unit: 'Đối tác ngoài TKV', title: 'Công nhân lắp đặt băng tải', auth: 'Cục bộ + MFA', status: 'Bị khóa', lastLogin: '03/12/2026 08:50', hrSynced: false },
+    { id: 19, code: 'TKV-12955', name: 'Hồ Sỹ Tiến', email: 'tien.hs@caosoncoal.vn', phone: '0912.955.955', role: 'LD', unit: 'Công ty CP Than Cao Sơn', title: 'Phó Giám đốc An toàn', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '09/12/2026 07:55', hrSynced: true },
+    { id: 20, code: 'TKV-00109', name: 'Lý Minh Tuấn', email: 'tuan.lm@vbs.edu.vn', phone: '0917.109.109', role: 'AD', unit: 'Trường QTKD Vinacomin (VBS)', title: 'Quản trị hạ tầng & Bảo mật', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '10/12/2026 10:12', hrSynced: true },
+    { id: 21, code: 'TKV-14522', name: 'Tạ Văn Kiên', email: 'kien.tv@cokhihongai.vn', phone: '0934.522.522', role: 'CBQL', unit: 'Công ty CP Cơ khí Hòn Gai', title: 'Cán bộ Đào tạo & ATLĐ', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '06/12/2026 15:30', hrSynced: true },
+    { id: 22, code: 'TKV-15780', name: 'Chu Thị Hương', email: 'huong.ct@vangdanhcoal.vn', phone: '0984.780.780', role: 'HV', unit: 'Công ty CP Than Vàng Danh', title: 'Kế toán chi phí sản xuất', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '06/12/2026 11:25', hrSynced: true },
+    { id: 23, code: 'TKV-16390', name: 'Dương Văn Phúc', email: 'phuc.dv@duonghuycoal.vn', phone: '0915.390.390', role: 'HV', unit: 'Công ty Than Dương Huy', title: 'Trưởng ca thông gió', auth: 'AD-Domain', status: 'Hoạt động', lastLogin: '06/12/2026 08:40', hrSynced: true },
+    { id: 24, code: 'EXT-20188', name: 'Nguyễn Hải Đăng', email: 'dang.nh@digitalacademy.vn', phone: '0909.188.188', role: 'GV', unit: 'Trường QTKD Vinacomin (VBS)', title: 'Giảng viên Chuyển đổi số', auth: 'Cục bộ + MFA', status: 'Hoạt động', lastLogin: '05/12/2026 16:45', hrSynced: false }
+  ];
+
+  const BASE_TOTAL_SCALE = 5000; // Quy mô 5.000+ tài khoản + số bản ghi mẫu
+  const PAGE_SIZE = 10;
+  let currentPage = 1;
+  let editingUserId = null;
+  let quickMenuUserId = null;
+
+  const tbody = document.getElementById('userTableBody');
+  const emptyState = document.getElementById('userEmptyState');
+  const footer = document.getElementById('userFooter');
+  const pageInfo = document.getElementById('userPageInfo');
+  const pagination = document.getElementById('userPagination');
+  const searchInput = document.getElementById('userSearchInput');
+  const filterRole = document.getElementById('filterRole');
+  const filterStatus = document.getElementById('filterStatus');
+  const filterUnit = document.getElementById('filterUnit');
+  const filterAuth = document.getElementById('filterAuth');
+  const activeFilterBar = document.getElementById('activeFilterBar');
+  const activeFilterSummary = document.getElementById('activeFilterSummary');
+  const btnResetFilters = document.getElementById('btnResetFilters');
+  const toastEl = document.getElementById('userToast');
+
+  const userModal = document.getElementById('userModal');
+  const syncModal = document.getElementById('syncModal');
+  const importModal = document.getElementById('importModal');
+  const quickMenu = document.getElementById('quickActionMenu');
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3600);
+  }
+
+  function getInitials(name) {
+    const parts = name.trim().split(/\s+/);
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function normalizeVi(str) {
+    return (str || '').toLocaleLowerCase('vi').trim();
+  }
+
+  function stripDiacritics(str) {
+    return normalizeVi(str).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  }
+
+  function isFilterActive() {
+    return Boolean(
+      normalizeVi(searchInput.value) ||
+      filterRole.value ||
+      filterStatus.value ||
+      filterUnit.value ||
+      filterAuth.value
+    );
+  }
+
+  function getFilteredUsers() {
+    const q = normalizeVi(searchInput.value);
+    const qPlain = stripDiacritics(searchInput.value);
+    return users.filter((u) => {
+      if (filterRole.value && u.role !== filterRole.value) return false;
+      if (filterStatus.value && u.status !== filterStatus.value) return false;
+      if (filterUnit.value && u.unit !== filterUnit.value) return false;
+      if (filterAuth.value && u.auth !== filterAuth.value) return false;
+      if (q) {
+        const haystack = normalizeVi(`${u.name} ${u.code} ${u.email} ${u.phone} ${u.unit} ${u.title}`);
+        const haystackPlain = stripDiacritics(`${u.name} ${u.code} ${u.email} ${u.phone} ${u.unit} ${u.title}`);
+        if (!haystack.includes(q) && !haystackPlain.includes(qPlain)) return false;
+      }
+      return true;
+    });
+  }
+
+  function updateKpis() {
+    const totalCount = BASE_TOTAL_SCALE + users.length;
+    const extraLocal = users.filter((u) => u.auth === 'Cục bộ + MFA').length - 5;
+    const lockedSample = users.filter((u) => u.status === 'Bị khóa').length;
+    const lockedTotal = 15 + lockedSample;
+    const localTotal = 344 + Math.max(0, extraLocal);
+    const adTotal = totalCount - localTotal;
+
+    document.getElementById('kpiTotal').textContent = totalCount.toLocaleString('vi-VN');
+    document.getElementById('kpiAdSso').textContent = adTotal.toLocaleString('vi-VN');
+    document.getElementById('kpiLocalMfa').textContent = localTotal.toLocaleString('vi-VN');
+    document.getElementById('kpiLocked').textContent = lockedTotal.toLocaleString('vi-VN');
+  }
+
+  function renderTable() {
+    updateKpis();
+    const filtered = getFilteredUsers();
+    const active = isFilterActive();
+
+    activeFilterBar.hidden = !active;
+    btnResetFilters.classList.toggle('has-active', active);
+    if (active) {
+      const tags = [];
+      if (searchInput.value.trim()) tags.push(`Từ khóa: “${searchInput.value.trim()}”`);
+      if (filterRole.value) tags.push(`Vai trò: ${ROLE_META[filterRole.value].label}`);
+      if (filterStatus.value) tags.push(`Trạng thái: ${filterStatus.value}`);
+      if (filterUnit.value) tags.push(`Đơn vị: ${filterUnit.value}`);
+      if (filterAuth.value) tags.push(`Nguồn: ${filterAuth.value}`);
+      activeFilterSummary.textContent = `Kết quả lọc (${filtered.length} tài khoản): ${tags.join(' · ')}`;
+    }
+
+    if (!filtered.length) {
+      tbody.innerHTML = '';
+      emptyState.hidden = false;
+      footer.style.display = 'none';
+      return;
+    }
+
+    emptyState.hidden = true;
+    footer.style.display = 'flex';
+
+    const realTotalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    const displayTotalCount = active ? filtered.length : (BASE_TOTAL_SCALE + users.length);
+    const displayTotalPages = active ? realTotalPages : Math.ceil(displayTotalCount / PAGE_SIZE);
+
+    if (currentPage > displayTotalPages) currentPage = 1;
+
+    // Map high simulated page (e.g. 503) to the last available page slice
+    const slicePage = currentPage <= realTotalPages ? currentPage : realTotalPages;
+    const startIdx = (slicePage - 1) * PAGE_SIZE;
+    const pageRows = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+    const displayStart = (currentPage - 1) * PAGE_SIZE + 1;
+    const displayEnd = active
+      ? Math.min(currentPage * PAGE_SIZE, filtered.length)
+      : Math.min(currentPage * PAGE_SIZE, displayTotalCount);
+
+    pageInfo.textContent = `Hiển thị ${displayStart.toLocaleString('vi-VN')} - ${displayEnd.toLocaleString('vi-VN')} trong tổng số ${displayTotalCount.toLocaleString('vi-VN')} người dùng`;
+
+    tbody.innerHTML = pageRows.map((u, idx) => {
+      const stt = displayStart + idx;
+      const roleMeta = ROLE_META[u.role] || ROLE_META.HV;
+      const bg = AVATAR_PALETTE[u.id % AVATAR_PALETTE.length];
+      const isLocked = u.status === 'Bị khóa';
+      const authClass = u.auth === 'AD-Domain' ? 'ad-sso' : 'local-mfa';
+      const hrBadge = u.hrSynced ? '<span class="usr-hr-tag" title="Đồng bộ từ HR-TKV">HR-TKV</span>' : '';
+
+      const lockSvg = isLocked
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+
+      return `
+        <tr data-user-id="${u.id}">
+          <td>${stt}</td>
+          <td>
+            <div class="usr-person">
+              <span class="usr-avatar" style="background:${bg}">${getInitials(u.name)}</span>
+              <div class="usr-person-meta">
+                <strong>${escapeHtml(u.name)}</strong>
+                <small>${escapeHtml(u.code)} ${hrBadge}</small>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="usr-contact">
+              <span>${escapeHtml(u.email)}</span>
+              <small>${escapeHtml(u.phone || '—')}</small>
+            </div>
+          </td>
+          <td><span class="role-pill ${roleMeta.cls}">${roleMeta.label}</span></td>
+          <td>
+            <div class="usr-unit">
+              <span>${escapeHtml(u.unit)}</span>
+              <small>${escapeHtml(u.title)}</small>
+            </div>
+          </td>
+          <td><span class="auth-pill ${authClass}">${escapeHtml(u.auth)}</span></td>
+          <td><span class="status-dot ${isLocked ? 'locked' : 'active'}">${escapeHtml(u.status)}</span></td>
+          <td class="usr-last-login">${escapeHtml(u.lastLogin)}</td>
+          <td>
+            <div class="usr-actions">
+              <button type="button" class="usr-icon-btn" data-action="edit" data-id="${u.id}" title="Xem chi tiết / Chỉnh sửa" aria-label="Chỉnh sửa ${escapeHtml(u.name)}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </button>
+              <button type="button" class="usr-icon-btn lock-btn ${isLocked ? 'is-locked' : ''}" data-action="lock" data-id="${u.id}" title="${isLocked ? 'Mở khóa tài khoản' : 'Khóa tài khoản'}" aria-label="${isLocked ? 'Mở khóa' : 'Khóa'} ${escapeHtml(u.name)}">
+                ${lockSvg}
+              </button>
+              <button type="button" class="usr-icon-btn" data-action="more" data-id="${u.id}" title="Tác vụ khác" aria-label="Tác vụ khác cho ${escapeHtml(u.name)}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/></svg>
+              </button>
+            </div>
+          </td>
+        </tr>`;
+    }).join('');
+
+    renderPagination(displayTotalPages);
+  }
+
+  function renderPagination(totalPages) {
+    const btns = [];
+    btns.push(`<button type="button" class="usr-page-btn" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''} aria-label="Trang trước">‹</button>`);
+
+    const pagesToShow = totalPages <= 6
+      ? Array.from({ length: totalPages }, (_, i) => i + 1)
+      : [1, 2, 3, '...', totalPages];
+
+    if (totalPages > 6 && currentPage > 3 && currentPage < totalPages) {
+      pagesToShow.splice(0, pagesToShow.length, 1, '...', currentPage, '...', totalPages);
+    }
+
+    pagesToShow.forEach((p) => {
+      if (p === '...') {
+        btns.push('<span class="usr-page-ellipsis">…</span>');
+      } else {
+        btns.push(`<button type="button" class="usr-page-btn ${p === currentPage ? 'active' : ''}" data-page="${p}">${p}</button>`);
+      }
+    });
+
+    btns.push(`<button type="button" class="usr-page-btn" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''} aria-label="Trang tiếp">›</button>`);
+    pagination.innerHTML = btns.join('');
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function openUserModal(user) {
+    const isEdit = Boolean(user);
+    editingUserId = isEdit ? user.id : null;
+    const isHrLocked = isEdit && user.hrSynced;
+
+    document.getElementById('userModalTitle').textContent = isEdit
+      ? (isHrLocked ? `Chi tiết & phân quyền người dùng (${user.code})` : `Chỉnh sửa tài khoản cục bộ (${user.code})`)
+      : 'Thêm người dùng mới';
+
+    const notice = document.getElementById('hrSyncNotice');
+    const noticeText = document.getElementById('hrSyncNoticeText');
+    if (isHrLocked) {
+      notice.classList.remove('local-mode');
+      noticeText.innerHTML = '<strong>Hồ sơ đồng bộ từ hệ thống HR-TKV:</strong> Các trường gốc <em>Mã nhân viên, Họ và tên, Đơn vị thành viên, Chức danh</em> được khóa chỉ xem nhằm đảm bảo tính toàn vẹn dữ liệu nhân sự chuẩn ATTT Cấp độ 2.';
+    } else {
+      notice.classList.add('local-mode');
+      noticeText.innerHTML = '<strong>Tài khoản khởi tạo trực tiếp / Đối tác ngoài AD:</strong> Cho phép nhập thông tin hồ sơ. Hệ thống tự động bắt buộc <strong>Xác thực 2 lớp (MFA/OTP)</strong> đối với nguồn <em>Cục bộ + MFA</em>.';
+    }
+
+    document.querySelectorAll('[data-hr-lock]').forEach((chip) => {
+      chip.style.display = isHrLocked ? 'inline-flex' : 'none';
+    });
+
+    const fEmpCode = document.getElementById('fEmpCode');
+    const fFullName = document.getElementById('fFullName');
+    const fUnit = document.getElementById('fUnit');
+    const fTitle = document.getElementById('fTitle');
+    const fEmail = document.getElementById('fEmail');
+    const fPhone = document.getElementById('fPhone');
+    const fRole = document.getElementById('fRole');
+    const fAuth = document.getElementById('fAuth');
+    const fStatus = document.getElementById('fStatus');
+    const fLastLogin = document.getElementById('fLastLogin');
+    const fRequireMfa = document.getElementById('fRequireMfa');
+
+    fEmpCode.readOnly = isHrLocked;
+    fFullName.readOnly = isHrLocked;
+    fUnit.disabled = isHrLocked;
+    fTitle.readOnly = isHrLocked;
+    fAuth.disabled = isHrLocked;
+
+    if (isEdit) {
+      fEmpCode.value = user.code;
+      fFullName.value = user.name;
+      fUnit.value = user.unit;
+      fTitle.value = user.title;
+      fEmail.value = user.email;
+      fPhone.value = user.phone || '';
+      fRole.value = user.role;
+      fAuth.value = user.auth;
+      fStatus.value = user.status;
+      fLastLogin.value = user.lastLogin;
+      fRequireMfa.checked = user.auth === 'Cục bộ + MFA' ? true : true;
+    } else {
+      fEmpCode.value = `EXT-${20200 + users.length + 1}`;
+      fFullName.value = '';
+      fUnit.value = 'Đối tác ngoài TKV';
+      fTitle.value = '';
+      fEmail.value = '';
+      fPhone.value = '';
+      fRole.value = 'HV';
+      fAuth.value = 'Cục bộ + MFA';
+      fStatus.value = 'Hoạt động';
+      fLastLogin.value = 'Chưa đăng nhập';
+      fRequireMfa.checked = true;
+    }
+
+    syncMfaRequirement();
+    userModal.showModal();
+  }
+
+  function syncMfaRequirement() {
+    const fAuth = document.getElementById('fAuth');
+    const fRequireMfa = document.getElementById('fRequireMfa');
+    if (fAuth.value === 'Cục bộ + MFA') {
+      fRequireMfa.checked = true;
+      fRequireMfa.disabled = true;
+    } else {
+      fRequireMfa.disabled = false;
+    }
+  }
+
+  document.getElementById('fAuth').addEventListener('change', syncMfaRequirement);
+
+  document.getElementById('userForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fEmpCode = document.getElementById('fEmpCode').value.trim();
+    const fFullName = document.getElementById('fFullName').value.trim();
+    const fUnit = document.getElementById('fUnit').value;
+    const fTitle = document.getElementById('fTitle').value.trim();
+    const fEmail = document.getElementById('fEmail').value.trim();
+    const fPhone = document.getElementById('fPhone').value.trim();
+    const fRole = document.getElementById('fRole').value;
+    const fAuth = document.getElementById('fAuth').value;
+    const fStatus = document.getElementById('fStatus').value;
+
+    if (!fEmpCode || !fFullName || !fEmail) return;
+
+    if (editingUserId !== null) {
+      const target = users.find((u) => u.id === editingUserId);
+      if (target) {
+        if (!target.hrSynced) {
+          target.code = fEmpCode;
+          target.name = fFullName;
+          target.unit = fUnit;
+          target.title = fTitle;
+          target.auth = fAuth;
+        }
+        target.email = fEmail;
+        target.phone = fPhone;
+        target.role = fRole;
+        target.status = fStatus;
+        showToast(`Đã lưu cập nhật tài khoản ${target.name} (${target.code})`);
+      }
+    } else {
+      const newId = Math.max(...users.map((u) => u.id)) + 1;
+      users.unshift({
+        id: newId,
+        code: fEmpCode,
+        name: fFullName,
+        email: fEmail,
+        phone: fPhone || '—',
+        role: fRole,
+        unit: fUnit,
+        title: fTitle || 'Học viên',
+        auth: fAuth,
+        status: fStatus,
+        lastLogin: 'Chưa đăng nhập',
+        hrSynced: fAuth === 'AD-Domain'
+      });
+      currentPage = 1;
+      showToast(`Đã thêm mới tài khoản ${fFullName} (${fAuth})`);
+    }
+
+    userModal.close();
+    renderTable();
+  });
+
+  function toggleUserLock(userId) {
+    const target = users.find((u) => u.id === userId);
+    if (!target) return;
+    target.status = target.status === 'Bị khóa' ? 'Hoạt động' : 'Bị khóa';
+    renderTable();
+    showToast(
+      target.status === 'Bị khóa'
+        ? `Đã khóa tạm thời tài khoản ${target.name} và ghi vào Nhật ký hệ thống`
+        : `Đã mở khóa tài khoản ${target.name} (${target.code})`
+    );
+  }
+
+  tbody.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const userId = Number(btn.dataset.id);
+    const action = btn.dataset.action;
+
+    if (action === 'edit') {
+      const target = users.find((u) => u.id === userId);
+      if (target) openUserModal(target);
+    } else if (action === 'lock') {
+      toggleUserLock(userId);
+    } else if (action === 'more') {
+      e.stopPropagation();
+      quickMenuUserId = userId;
+      const target = users.find((u) => u.id === userId);
+      document.getElementById('quickToggleLock').textContent =
+        target?.status === 'Bị khóa' ? 'Mở khóa tài khoản này' : 'Khóa tạm thời tài khoản';
+      const rect = btn.getBoundingClientRect();
+      quickMenu.hidden = false;
+      quickMenu.style.top = `${Math.min(window.innerHeight - 135, rect.bottom + 6)}px`;
+      quickMenu.style.left = `${Math.max(12, rect.right - 215)}px`;
+    }
+  });
+
+  quickMenu.addEventListener('click', (e) => {
+    const item = e.target.closest('[data-quick]');
+    if (!item || quickMenuUserId === null) return;
+    const target = users.find((u) => u.id === quickMenuUserId);
+    quickMenu.hidden = true;
+    if (!target) return;
+
+    if (item.dataset.quick === 'detail') {
+      openUserModal(target);
+    } else if (item.dataset.quick === 'mfa') {
+      showToast(`Đã gửi yêu cầu thiết lập lại MFA/OTP tới ${target.email}`);
+    } else if (item.dataset.quick === 'toggle') {
+      toggleUserLock(target.id);
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!quickMenu.hidden && !e.target.closest('#quickActionMenu')) {
+      quickMenu.hidden = true;
+    }
+  });
+
+  pagination.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-page]');
+    if (!btn || btn.disabled) return;
+    currentPage = Number(btn.dataset.page);
+    renderTable();
+  });
+
+  function resetAllFilters() {
+    searchInput.value = '';
+    filterRole.value = '';
+    filterStatus.value = '';
+    filterUnit.value = '';
+    filterAuth.value = '';
+    currentPage = 1;
+    renderTable();
+  }
+
+  [searchInput, filterRole, filterStatus, filterUnit, filterAuth].forEach((el) => {
+    el.addEventListener('input', () => { currentPage = 1; renderTable(); });
+    el.addEventListener('change', () => { currentPage = 1; renderTable(); });
+  });
+
+  document.getElementById('btnTriggerSearch').addEventListener('click', () => {
+    currentPage = 1;
+    renderTable();
+  });
+
+  btnResetFilters.addEventListener('click', () => {
+    if (isFilterActive()) {
+      resetAllFilters();
+      showToast('Đã đặt lại toàn bộ bộ lọc danh sách người dùng');
+    } else {
+      searchInput.focus();
+    }
+  });
+  document.getElementById('btnClearAllFilters').addEventListener('click', resetAllFilters);
+  document.getElementById('btnEmptyReset').addEventListener('click', resetAllFilters);
+
+  // Header Buttons
+  document.getElementById('btnOpenAdd').addEventListener('click', () => openUserModal(null));
+  document.getElementById('btnOpenSync').addEventListener('click', () => syncModal.showModal());
+  document.getElementById('btnOpenImport').addEventListener('click', () => importModal.showModal());
+
+  // Sync HR-TKV simulation
+  document.getElementById('btnRunSyncNow').addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    const bar = document.getElementById('syncProgressBar');
+    const lbl = document.getElementById('syncStatusLabel');
+    btn.disabled = true;
+    btn.textContent = 'Đang đối soát HR-TKV...';
+    bar.style.width = '35%';
+    lbl.innerHTML = 'Đang kết nối cổng dữ liệu nhân sự Tập đoàn TKV (42 đơn vị)...';
+
+    setTimeout(() => {
+      bar.style.width = '100%';
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const stamp = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      lbl.innerHTML = `Đồng bộ hoàn tất lúc <strong>${stamp}</strong>: Đối soát 4.680 hồ sơ HR-TKV, không có xung đột.`;
+      document.getElementById('syncSubtitle').textContent =
+        `Quản lý danh sách người dùng thuộc Trường VBS & 42 đơn vị thành viên TKV · Đồng bộ HR-TKV gần nhất: ${stamp}`;
+      btn.disabled = false;
+      btn.textContent = 'Chạy đồng bộ ngay';
+      showToast('Đã đồng bộ thành công 4.680 hồ sơ nhân sự từ HR-TKV');
+    }, 650);
+  });
+
+  // Excel import & template download
+  const excelInput = document.getElementById('excelFileInput');
+  excelInput.addEventListener('change', () => {
+    const file = excelInput.files?.[0];
+    document.getElementById('selectedFileName').textContent = file
+      ? `Đã chọn tệp: ${file.name}`
+      : 'Chọn tệp Excel (.xlsx, .csv) hoặc kéo thả vào đây';
+  });
+
+  document.getElementById('btnDownloadTemplate').addEventListener('click', () => {
+    const csv = '\uFEFFMã nhân viên,Họ và tên,Email,Số điện thoại,Đơn vị thành viên,Chức danh,Vai trò (HV/GV/CBQL/AD/LD),Nguồn xác thực\nEXT-20301,Nguyễn Văn Mẫu,mau.nv@partner.vn,0912345678,Đối tác ngoài TKV,Kỹ thuật viên,HV,Cục bộ + MFA\n';
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Mau_Nhap_Nguoi_Dung_VBS_TKV.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Đã tải tệp mẫu nhập người dùng chuẩn VBS (.CSV)');
+  });
+
+  document.getElementById('btnConfirmImport').addEventListener('click', () => {
+    const newId = Math.max(...users.map((u) => u.id)) + 1;
+    const fileName = excelInput.files?.[0]?.name || 'Danh_sach_HV_Than_Ha_Lam.xlsx';
+    users.unshift({
+      id: newId,
+      code: `TKV-${19200 + newId}`,
+      name: 'Phạm Quốc Khánh',
+      email: 'khanh.pq@halamcoal.com.vn',
+      phone: '0912.688.205',
+      role: 'HV',
+      unit: 'Công ty CP Than Hà Lầm',
+      title: 'Kỹ sư Cơ điện mỏ (Nhập theo lô)',
+      auth: 'AD-Domain',
+      status: 'Hoạt động',
+      lastLogin: 'Chưa đăng nhập',
+      hrSynced: true
+    });
+    importModal.close();
+    currentPage = 1;
+    renderTable();
+    showToast(`Đã nhập dữ liệu hợp lệ từ tệp “${fileName}”`);
+  });
+
+  // Export CSV
+  document.getElementById('btnExportCsv').addEventListener('click', () => {
+    const filtered = getFilteredUsers();
+    const header = ['STT', 'Mã NV', 'Họ và tên', 'Email', 'Số điện thoại', 'Vai trò', 'Đơn vị', 'Chức danh', 'Nguồn xác thực', 'Trạng thái', 'Đăng nhập cuối'];
+    const lines = filtered.map((u, idx) => [
+      idx + 1, u.code, `"${u.name}"`, u.email, u.phone, ROLE_META[u.role].label, `"${u.unit}"`, `"${u.title}"`, `"${u.auth}"`, u.status, u.lastLogin
+    ].join(','));
+    const csv = '\uFEFF' + [header.join(','), ...lines].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Danh_Sach_Nguoi_Dung_VBS_TKV.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`Đã xuất ${filtered.length} bản ghi người dùng ra tệp CSV`);
+  });
+
+  // Close dialogs via button or backdrop click
+  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => document.getElementById(btn.dataset.closeModal)?.close());
+  });
+  [userModal, syncModal, importModal].forEach((dlg) => {
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+  });
+
+  renderTable();
+})();
+</script>
+</body>
+</html>

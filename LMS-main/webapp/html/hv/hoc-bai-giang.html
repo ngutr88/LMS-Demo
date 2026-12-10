@@ -1,0 +1,1295 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học bài giảng | E-Learning VBS</title>
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/hoc-bai-giang.css">
+</head>
+<body data-role="hv" data-page="hv-learn">
+
+<div id="loginScreen">
+  <div class="lg-brand">
+    <div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:700">VBS</div><div style="font-weight:700;font-size:17px">E-Learning VBS<div style="font-weight:400;font-size:11.5px;opacity:.8">Hệ thống Quản lý Đào tạo — TKV</div></div></div>
+    <div><div style="font-size:30px;font-weight:700;line-height:1.25;max-width:420px">Nền tảng đào tạo trực tuyến của Trường Quản trị Kinh doanh Vinacomin</div><p style="opacity:.85;margin-top:14px;font-size:14px;max-width:400px">Học mọi lúc mọi nơi · Thi trực tuyến an toàn · Lộ trình theo chức danh.</p></div>
+    <div style="opacity:.6;font-size:12px">© VBS — TKV 2026 · An toàn thông tin cấp độ 2</div>
+  </div>
+  <div class="lg-form">
+    <div class="lg-card">
+      <h1 style="font-size:24px;font-weight:700">Đăng nhập</h1>
+      <p class="muted" style="font-size:13.5px;margin:6px 0 22px">Chào mừng trở lại. Vui lòng đăng nhập để tiếp tục.</p>
+      <button class="btn primary" style="width:100%;justify-content:center;padding:13px;margin-bottom:16px" onclick="hideLogin()"><svg class="ic sm"><use href="#i-shield"/></svg>Đăng nhập bằng tài khoản AD-Domain (SSO)</button>
+      <div style="display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12px;margin-bottom:16px"><span style="flex:1;height:1px;background:var(--border)"></span>hoặc tài khoản cục bộ<span style="flex:1;height:1px;background:var(--border)"></span></div>
+      <label class="fl">Tên đăng nhập / Email</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-users"/></svg><input value="an.nv@vbs.edu.vn"></div>
+      <label class="fl">Mật khẩu</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-lock"/></svg><input type="password" value="123456"><svg class="ic sm" style="cursor:pointer"><use href="#i-eye"/></svg></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin:2px 0 18px"><label style="display:flex;align-items:center;gap:6px;color:var(--muted)"><input type="checkbox" checked style="accent-color:var(--brand)">Ghi nhớ đăng nhập</label><a style="color:var(--brand);font-weight:600">Quên mật khẩu?</a></div>
+      <button class="btn primary" style="width:100%;justify-content:center;padding:13px" onclick="hideLogin()">Đăng nhập</button>
+      <div class="notice" style="margin-top:18px"><div class="ic-wrap"><svg class="ic sm"><use href="#i-shield"/></svg></div><div style="font-size:12px">Tài khoản cục bộ (ngoài AD) yêu cầu <b>xác thực 2 lớp (MFA)</b>. Máy trong mạng nội bộ ưu tiên đăng nhập AD-Domain.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5l4 2.5-4 2.5z" fill="currentColor"/><path d="M8 21h8"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h5"/></symbol>
+<symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13l-1.5 7L12 18l4.5 2L15 13"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 6.5a3 3 0 0 1 0 5.6"/><path d="M17 15c2 .4 3.5 2 3.5 4.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.5 21a2 2 0 0 1-3 0"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M22 12h-3M5 12H2M18.4 5.6l-2 2M7.6 16.4l-2 2M18.4 18.4l-2-2M7.6 7.6l-2-2"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5V3h4"/><path d="M14 12H3m0 0 4-4m-4 4 4 4"/><path d="M14 8V5h7v14h-7v-3"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.8z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+
+<!-- ===== TOPBAR ===== -->
+<header class="topbar">
+  <button class="hamb" type="button" aria-label="Mở menu điều hướng" onclick="document.body.classList.toggle('nav-open')"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <div class="brand">
+    <img src="../../public/logo-school-round.png" alt="VBS">
+    <div class="bt">E-Learning VBS<small>Hệ thống Quản lý Đào tạo — TKV</small></div>
+  </div>
+  <div class="searchbar"><svg class="ic sm"><use href="#i-search"/></svg><input placeholder="Tìm khóa học, học viên, tài liệu..."></div>
+  <div class="top-right">
+    <div class="role-switch" id="roleSwitch">
+      <button data-role="hv" data-href="../../index.html" class="active">Học viên</button>
+      <button data-role="gv" data-href="../gv/dashboard-giang-vien.html">Giảng viên / CBQL</button>
+      <button data-role="ad" data-href="../ad/quan-ly-nguoi-dung.html">Quản trị HT</button>
+      <button data-role="ld" data-href="../ld/dashboard-lanh-dao.html">Lãnh đạo</button>
+    </div>
+    <button class="iconbtn" id="bellBtn" type="button" aria-label="Thông báo"><svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span></button>
+    <div class="avatar" id="topAvatar">NA</div>
+    <button class="iconbtn" type="button" onclick="showLogin()" title="Đăng nhập / Đăng xuất" aria-label="Đăng nhập hoặc đăng xuất"><svg class="ic"><use href="#i-logout"/></svg></button>
+  </div>
+</header>
+<div class="scrim" onclick="document.body.classList.remove('nav-open')"></div>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <nav class="side-role active" data-role="hv">
+    <div class="side-cap">Học tập</div>
+    <a class="nav-item" data-target="hv-dash" data-href="../../index.html"><svg class="ic"><use href="#i-home"/></svg>Trang chủ</a>
+    <a class="nav-item" data-target="hv-courses" data-href="khoa-hoc-cua-toi.html"><svg class="ic"><use href="#i-book"/></svg>Khóa học của tôi<span class="badge2">4</span></a>
+    <a class="nav-item active" data-target="hv-learn" data-href="hoc-bai-giang.html"><svg class="ic"><use href="#i-play"/></svg>Học bài giảng</a>
+    <a class="nav-item" data-target="hv-essay" data-href="bai-tu-luan.html"><svg class="ic"><use href="#i-doc"/></svg>Bài tự luận</a>
+    <a class="nav-item" data-target="hv-schedule" data-href="lich-hoc-thi.html"><svg class="ic"><use href="#i-cal"/></svg>Lịch học &amp; thi</a>
+    <a class="nav-item" data-target="hv-exam" data-href="lam-bai-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Làm bài thi</a>
+    <a class="nav-item" data-target="hv-result" data-href="ket-qua-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Kết quả bài thi</a>
+    <div class="side-cap">Tương tác</div>
+    <a class="nav-item" data-target="hv-discussion" data-href="thao-luan.html"><svg class="ic"><use href="#i-users"/></svg>Thảo luận &amp; hỏi đáp</a>
+    <a class="nav-item" data-target="hv-survey" data-href="khao-sat.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát</a>
+    <div class="side-cap">Thành tích</div>
+    <a class="nav-item" data-target="hv-cert" data-href="chung-chi-hoc-vien.html"><svg class="ic"><use href="#i-cert"/></svg>Chứng chỉ</a>
+    <a class="nav-item" data-target="hv-rank" data-href="xep-hang.html"><svg class="ic"><use href="#i-star"/></svg>Xếp hạng &amp; điểm</a>
+    <div class="side-cap">Tài khoản</div>
+    <a class="nav-item" data-target="hv-profile" data-href="thong-tin-ca-nhan.html"><svg class="ic"><use href="#i-settings"/></svg>Thông tin cá nhân</a>
+  </nav>
+  <nav class="side-role" data-role="gv">
+    <div class="side-cap">Nghiệp vụ đào tạo</div>
+    <a class="nav-item" data-target="gv-dash" data-href="../gv/dashboard-giang-vien.html"><svg class="ic"><use href="#i-home"/></svg>Tổng quan</a>
+    <a class="nav-item" data-target="gv-classes" data-href="../gv/quan-ly-lop-hoc.html"><svg class="ic"><use href="#i-book"/></svg>Quản lý lớp học</a>
+    <a class="nav-item" data-target="gv-content" data-href="../gv/quan-ly-hoc-lieu.html"><svg class="ic"><use href="#i-video"/></svg>Nội dung &amp; học liệu</a>
+    <a class="nav-item" data-target="gv-exam" data-href="../gv/ngan-hang-de-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Ngân hàng đề thi</a>
+    <a class="nav-item" data-target="gv-proctor" data-href="../gv/giam-sat-thi.html"><svg class="ic"><use href="#i-shield"/></svg>Giám sát thi</a>
+    <a class="nav-item" data-target="gv-examsession" data-href="../gv/ca-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Tổ chức ca thi</a>
+    <a class="nav-item" data-target="gv-grade" data-href="../gv/diem-danh-cham-diem.html"><svg class="ic"><use href="#i-check"/></svg>Điểm danh &amp; chấm điểm</a>
+    <a class="nav-item" data-target="gv-cert" data-href="../gv/quan-ly-chung-chi.html"><svg class="ic"><use href="#i-cert"/></svg>Quản lý chứng chỉ</a>
+    <div class="side-cap">Kế hoạch</div>
+    <a class="nav-item" data-target="gv-plan" data-href="../gv/ke-hoach-dao-tao.html"><svg class="ic"><use href="#i-cal"/></svg>Kế hoạch &amp; nhu cầu</a>
+    <a class="nav-item" data-target="gv-needsurvey" data-href="../gv/khao-sat-nhu-cau.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát nhu cầu</a>
+    <a class="nav-item" data-target="gv-completion" data-href="../gv/xet-hoan-thanh.html"><svg class="ic"><use href="#i-check"/></svg>Xét hoàn thành</a>
+    <a class="nav-item" data-target="gv-cost" data-href="../gv/chi-phi-dao-tao.html"><svg class="ic"><use href="#i-money"/></svg>Chi phí đào tạo</a>
+    <div class="side-cap">Chương trình</div>
+    <a class="nav-item" data-target="gv-instructor" data-href="../gv/quan-ly-giang-vien.html"><svg class="ic"><use href="#i-users"/></svg>Quản lý giảng viên</a>
+    <a class="nav-item" data-target="gv-competency" data-href="../gv/khung-nang-luc.html"><svg class="ic"><use href="#i-target"/></svg>Khung năng lực</a>
+    <a class="nav-item" data-target="gv-program" data-href="../gv/chu-de-chuong-trinh.html"><svg class="ic"><use href="#i-book"/></svg>Chủ đề &amp; chương trình</a>
+  </nav>
+  <nav class="side-role" data-role="ad">
+    <div class="side-cap">Quản trị hệ thống</div>
+    <a class="nav-item" data-target="ad-users" data-href="../ad/quan-ly-nguoi-dung.html"><svg class="ic"><use href="#i-users"/></svg>Người dùng<span class="badge2">5k</span></a>
+    <a class="nav-item" data-target="ad-rbac" data-href="../ad/phan-quyen.html"><svg class="ic"><use href="#i-shield"/></svg>Phân quyền (RBAC)</a>
+    <a class="nav-item" data-target="ad-catalog" data-href="../ad/danh-muc-he-thong.html"><svg class="ic"><use href="#i-list"/></svg>Danh mục hệ thống</a>
+    <div class="side-cap">Cấu hình</div>
+    <a class="nav-item" data-target="ad-config" data-href="../ad/thiet-lap-he-thong.html"><svg class="ic"><use href="#i-settings"/></svg>Thiết lập hệ thống</a>
+    <a class="nav-item" data-target="ad-log" data-href="../ad/nhat-ky-he-thong.html"><svg class="ic"><use href="#i-doc"/></svg>Nhật ký (log)</a>
+  </nav>
+  <nav class="side-role" data-role="ld">
+    <div class="side-cap">Báo cáo &amp; phân tích</div>
+    <a class="nav-item" data-target="ld-dash" data-href="../ld/dashboard-lanh-dao.html"><svg class="ic"><use href="#i-chart"/></svg>Dashboard tổng hợp</a>
+    <a class="nav-item" data-target="ld-kpi" data-href="../ld/bao-cao-kpi.html"><svg class="ic"><use href="#i-target"/></svg>KPI đào tạo</a>
+    <a class="nav-item" data-target="ld-unit" data-href="../ld/bao-cao-don-vi.html"><svg class="ic"><use href="#i-users"/></svg>Báo cáo theo đơn vị</a>
+  </nav>
+  <div class="side-foot">Prototype giao diện · v0.2<br>© VBS — TKV 2026</div>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main">
+  <div class="learn-page">
+    <!-- Thanh đường dẫn (Breadcrumb) theo mockup -->
+    <div class="learn-topbar">
+      <nav class="learn-crumb" aria-label="Đường dẫn bài học">
+        <button class="crumb-toggle" id="toggleWideBtn" type="button" title="Mở rộng / Thu gọn khung bài giảng" aria-label="Chế độ xem rộng">
+          <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg>
+        </button>
+        <a href="khoa-hoc-cua-toi.html">Khóa học của tôi</a>
+        <span class="sep">›</span>
+        <a href="chi-tiet-khoa-hoc.html">An toàn lao động trong khai thác mỏ</a>
+        <span class="sep">›</span>
+        <span>Bài giảng</span>
+        <span class="sep">›</span>
+        <strong id="crumbLessonTitle">Bài 5: Kỹ thuật thông gió và kiểm soát khí mỏ</strong>
+      </nav>
+      <div class="learn-badges">
+        <span class="badge b-amber"><svg class="ic sm"><use href="#i-shield"/></svg>Huấn luyện ATLĐ bắt buộc</span>
+        <span class="badge b-blue">Lớp ATLD-K3-2026</span>
+      </div>
+    </div>
+
+    <!-- Khung 2 cột: Trình phát + Cây mục lục bên phải -->
+    <div class="learn-layout" id="learnLayout">
+      <div class="learn-main">
+        <!-- 1. Khu vực Trình phát học liệu (Video ATLĐ / PDF / SCORM) -->
+        <section class="player-shell" aria-labelledby="lessonTitle">
+          <div class="player-head">
+            <h1 id="lessonTitle">Bài 5: Kỹ thuật thông gió và kiểm soát khí mỏ</h1>
+            <span class="player-mode-tag" id="lessonTypeTag">Video bài giảng · Chống tua nhanh</span>
+          </div>
+
+          <div class="player-stage" id="playerStage">
+            <!-- Chế độ 1: Video bài giảng chống tua nhanh khóa ATLĐ -->
+            <div class="video-viewport is-paused" id="videoViewport">
+              <div class="antiskip-toast" id="antiSkipToast" role="status" aria-live="polite" hidden>
+                <svg class="ic sm"><use href="#i-lock"/></svg>
+                <span id="antiSkipMsg">Khóa huấn luyện ATLĐ bắt buộc: Không được tua nhanh vượt quá mốc đã học.</span>
+              </div>
+
+              <div class="slide-canvas">
+                <div class="slide-copy">
+                  <div class="slide-num" id="slideNumber">05</div>
+                  <h2 id="slideHeading">KỸ THUẬT THÔNG GIÓ HẦM LÒ</h2>
+                  <ul class="slide-points" id="slidePoints">
+                    <li>Nguyên lý phân phối luồng gió chính &amp; gió cục bộ</li>
+                    <li>Ngưỡng giới hạn khí CH4, CO và tốc độ gió tối thiểu</li>
+                    <li>Quy trình đo khí &amp; kiểm tra quạt gió trước ca sản xuất</li>
+                  </ul>
+                </div>
+
+                <div class="slide-diagram" aria-hidden="true">
+                  <span class="diagram-chip c1" id="chip1">CH4 &lt; 1,0%</span>
+                  <span class="diagram-chip c2" id="chip2">Qmin ≥ 6 m³/ph</span>
+                  <span class="diagram-chip c3" id="chip3">CO &lt; 0,002%</span>
+                  <span class="diagram-chip c4" id="chip4">Quạt cục bộ</span>
+                  <span class="diagram-chip c5" id="chip5">Cảm biến khí</span>
+                  <div class="diagram-screen">
+                    <div class="diagram-dots"><span></span><span></span><span></span></div>
+                    <div class="diagram-bars">
+                      <div class="diagram-bar"><i style="width:48%;background:#3B8BF5"></i><i style="width:24%;background:#E09F3E"></i></div>
+                      <div class="diagram-bar"><i style="width:65%;background:#5DA9FF"></i></div>
+                      <div class="diagram-bar"><i style="width:32%;background:#F07167"></i><i style="width:38%;background:#3B8BF5"></i></div>
+                      <div class="diagram-bar"><i style="width:74%;background:#2EC4B6"></i></div>
+                      <div class="diagram-bar"><i style="width:42%;background:#E09F3E"></i><i style="width:20%;background:#5DA9FF"></i></div>
+                      <div class="diagram-bar"><i style="width:58%;background:#3B8BF5"></i></div>
+                      <div class="diagram-bar"><i style="width:36%;background:#2EC4B6"></i><i style="width:28%;background:#E09F3E"></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button class="video-center-play" id="centerPlayBtn" type="button" aria-label="Phát hoặc tạm dừng bài giảng">
+                <span class="play-circle">
+                  <svg class="ic" id="centerPlayIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l10 6-10 6z" fill="currentColor" stroke="none"/></svg>
+                </span>
+              </button>
+
+              <div class="video-controls">
+                <div class="timeline-track" id="timelineTrack" role="slider" aria-label="Thanh tiến trình bài giảng" aria-valuemin="0" aria-valuemax="100" aria-valuenow="44" tabindex="0">
+                  <div class="timeline-rail">
+                    <div class="timeline-watched" id="timelineWatched" style="width:44%"></div>
+                    <div class="timeline-current" id="timelineCurrent" style="width:44%"></div>
+                    <div class="timeline-thumb" id="timelineThumb" style="left:44%"></div>
+                  </div>
+                </div>
+
+                <div class="controls-row">
+                  <div class="controls-left">
+                    <button class="ctrl-btn" id="playPauseBtn" type="button" aria-label="Phát hoặc tạm dừng">
+                      <svg class="ic sm" id="barPlayIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor" stroke="none"/></svg>
+                    </button>
+                    <button class="ctrl-btn" id="muteBtn" type="button" aria-label="Bật hoặc tắt âm thanh">
+                      <svg class="ic sm" id="muteIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+                    </button>
+                    <span class="time-readout" id="timeReadout">08:15 / 18:45</span>
+                    <span class="guard-pill" id="guardPill" title="Chỉ cho phép tua lại phần nội dung đã học">
+                      <svg class="ic sm"><use href="#i-shield"/></svg>Chống tua nhanh
+                    </span>
+                  </div>
+
+                  <div class="controls-right">
+                    <button class="ctrl-btn" id="speedBtn" type="button" title="Tốc độ phát (Khóa 1x với bài bắt buộc chưa hoàn thành)">1x</button>
+                    <button class="ctrl-btn" id="qualityBtn" type="button" title="Chất lượng phát HD tự động" aria-label="Cài đặt chất lượng">
+                      <svg class="ic sm"><use href="#i-settings"/></svg>
+                    </button>
+                    <button class="ctrl-btn" id="fullscreenBtn" type="button" title="Toàn màn hình" aria-label="Toàn màn hình">
+                      <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chế độ 2: Trình đọc Tài liệu PDF nội bộ -->
+            <div class="pdf-viewport" id="pdfViewport" hidden>
+              <div class="doc-toolbar">
+                <div><strong>QCVN 01:2011/BCT — Quy chuẩn kỹ thuật Quốc gia về An toàn trong khai thác than hầm lò</strong></div>
+                <div class="doc-toolbar-actions">
+                  <button class="ctrl-btn" id="pdfZoomOut" type="button" aria-label="Thu nhỏ">−</button>
+                  <span id="pdfZoomLabel" style="font-variant-numeric:tabular-nums">100%</span>
+                  <button class="ctrl-btn" id="pdfZoomIn" type="button" aria-label="Phóng to">+</button>
+                  <span style="opacity:.4">|</span>
+                  <span id="pdfPageInfo">Trang 1 / 6</span>
+                  <button class="btn ghost sm" id="pdfNextPageBtn" type="button" style="padding:4px 10px;font-size:12px">Trang tiếp ›</button>
+                </div>
+              </div>
+              <div class="doc-sheet">
+                <article class="doc-paper" id="pdfPaper">
+                  <h3 id="pdfDocHeading">Điều 24. Quy định kiểm soát khí Mê-tan (CH4) và thông gió cục bộ</h3>
+                  <p id="pdfDocBody1">1. Mọi gương lò độc đạo trong mỏ hầm lò có khí CH4 bắt buộc phải trang bị hệ thống quạt thông gió cục bộ hoạt động liên tục 24/24 giờ kèm thiết bị tự động cắt điện khi nồng độ CH4 vượt ngưỡng cho phép.</p>
+                  <div class="doc-callout" id="pdfDocCallout">
+                    <strong>Ngưỡng cảnh báo bắt buộc tại TKV:</strong> Khi hàm lượng khí CH4 tại gương lò đạt từ <strong>1,0%</strong> trở lên, phải ngừng ngay công tác nổ mìn và cắt nguồn điện khu vực, sơ tán công nhân ra luồng gió sạch và báo cáo Trạm Thông gió mỏ.
+                  </div>
+                  <p id="pdfDocBody2">2. Trước khi giao ca sản xuất 15 phút, cán bộ kỹ thuật an toàn và kíp trưởng phải thực hiện đo kiểm tra khí tại 3 vị trí: sát nóc lò, giữa tiết diện lò và cách gương lò không quá 0,3 mét; ghi đầy đủ thông số vào Sổ giao nhận ca điện tử.</p>
+                </article>
+              </div>
+            </div>
+
+            <!-- Chế độ 3: Học liệu tương tác SCORM 2004 -->
+            <div class="scorm-viewport" id="scormViewport" hidden>
+              <div class="doc-toolbar">
+                <div><strong>Gói học liệu tương tác chuẩn SCORM 2004 · Mô phỏng xử lý rò rỉ khí hầm lò</strong></div>
+                <span class="badge b-amber" id="scormStatusBadge">Trạng thái SCORM: Chưa hoàn thành</span>
+              </div>
+              <div class="scorm-body">
+                <div class="scorm-step-head">
+                  <span class="badge b-blue">Tình huống thực hành tại hiện trường</span>
+                  <span class="muted" style="font-size:12.5px">Hoàn thành câu hỏi tình huống để mở khóa bài kế tiếp</span>
+                </div>
+                <p class="scorm-question">Trong ca khai thác tại lò chợ mức -150, đầu đo tự động phát tín hiệu cảnh báo nồng độ khí CH4 đạt 1,25%. Là Kíp trưởng trực ca, thao tác ĐẦU TIÊN bạn phải thực hiện là gì?</p>
+                <div class="scorm-options" id="scormOptions">
+                  <label class="opt"><input type="radio" name="scormAns" value="a"><span>A. Tăng tốc độ máy khấu để hoàn thành nốt luồng than trước khi dừng ca.</span></label>
+                  <label class="opt"><input type="radio" name="scormAns" value="b"><span>B. Ngừng việc ngay lập tức, cắt điện thiết bị khu vực, đưa công nhân ra luồng gió chính và báo Trực ban Điều độ mỏ.</span></label>
+                  <label class="opt"><input type="radio" name="scormAns" value="c"><span>C. Tắt tạm thời chuông cảnh báo của cảm biến để kiểm tra lại sau 30 phút.</span></label>
+                </div>
+                <div id="scormFeedback" hidden></div>
+                <button class="btn primary sm" id="scormCheckBtn" type="button">Kiểm tra &amp; Ghi nhận tiến độ SCORM</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Điều hướng Bài trước / Đánh dấu hoàn thành / Bài tiếp theo -->
+          <div class="player-nav-row">
+            <button class="btn ghost" id="prevLessonBtn" type="button">‹ &nbsp;Bài trước</button>
+            <div class="player-nav-center">
+              <button class="btn ghost sm" id="markCompleteBtn" type="button">
+                <svg class="ic sm"><use href="#i-check"/></svg>
+                <span id="markCompleteLabel">Đánh dấu hoàn thành</span>
+              </button>
+            </div>
+            <button class="btn nav-next" id="nextLessonBtn" type="button">Bài tiếp theo &nbsp;›</button>
+          </div>
+        </section>
+
+        <!-- 2. Các Tab dưới bài giảng: Nội dung, Tài liệu, Thảo luận, Ghi chú cá nhân -->
+        <section class="lesson-info-card" id="lessonTabsSection">
+          <div class="lesson-tabs" role="tablist" aria-label="Thông tin chi tiết bài giảng">
+            <button class="lesson-tab is-active" type="button" role="tab" aria-selected="true" data-tab="overview">Nội dung</button>
+            <button class="lesson-tab" type="button" role="tab" aria-selected="false" data-tab="materials">Tài liệu <span class="tab-count">3</span></button>
+            <button class="lesson-tab" type="button" role="tab" aria-selected="false" data-tab="discussion">Thảo luận <span class="tab-count" id="qaCountBadge">3</span></button>
+            <button class="lesson-tab" type="button" role="tab" aria-selected="false" data-tab="notes">Ghi chú cá nhân <span class="tab-count" id="noteCountBadge">2</span></button>
+          </div>
+
+          <!-- Tab 1: Nội dung (khớp chuẩn Thông tin bài học trên Mockup HocTrucTuyen.png) -->
+          <div class="lesson-panel" data-panel="overview">
+            <h2>Thông tin bài học</h2>
+            <p class="lesson-summary-text" id="lessonSummary">Trong bài giảng này, học viên nắm vững nguyên lý phân phối gió trong mạng thông gió mỏ hầm lò, tiêu chuẩn nồng độ khí Mê-tan (CH4), khí CO theo quy chuẩn QCVN 01:2011/BCT và quy trình vận hành quạt gió cục bộ an toàn trước mỗi ca sản xuất tại các đơn vị khai thác than TKV.</p>
+            <div class="lesson-meta-bar">
+              <div class="lesson-meta-grid">
+                <div class="meta-item"><svg class="ic sm"><use href="#i-users"/></svg><span>Giảng viên: <strong id="metaInstructor">ThS. Trần Minh Tuấn</strong></span></div>
+                <div class="meta-item"><svg class="ic sm"><use href="#i-eye"/></svg><span>Lượt học: <strong id="metaViews">1.240 lượt</strong></span></div>
+                <div class="meta-item"><svg class="ic sm"><use href="#i-clock"/></svg><span>Thời lượng: <strong id="metaDuration">18:45 phút</strong></span></div>
+                <div class="meta-item"><svg class="ic sm"><use href="#i-cal"/></svg><span>Cập nhật: <strong id="metaUpdated">15/05/2026</strong></span></div>
+              </div>
+              <button class="rate-btn" id="openRateBtn" type="button">
+                <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.8z" fill="currentColor" stroke="none"/></svg>
+                <span id="rateBtnText">Đánh giá bài học</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab 2: Tài liệu tải về -->
+          <div class="lesson-panel" data-panel="materials" hidden>
+            <h2>Tài liệu đính kèm bài giảng</h2>
+            <div class="doc-list">
+              <div class="doc-row">
+                <div class="file-ext pdf">PDF</div>
+                <div class="doc-info">
+                  <strong>Giáo trình An toàn lao động khai thác mỏ hầm lò.pdf</strong>
+                  <small>2,45 MB · Ban hành bởi Trường Quản trị Kinh doanh Vinacomin (VBS)</small>
+                </div>
+                <button class="btn ghost sm" type="button" data-download="Giáo trình An toàn lao động khai thác mỏ hầm lò.pdf">Tải về</button>
+              </div>
+              <div class="doc-row">
+                <div class="file-ext ppt">PPT</div>
+                <div class="doc-info">
+                  <strong>Slide bài giảng - Chương 2 Kỹ thuật thông gió hầm lò.pptx</strong>
+                  <small>3,12 MB · ThS. Trần Minh Tuấn cập nhật ngày 15/05/2026</small>
+                </div>
+                <button class="btn ghost sm" type="button" data-download="Slide bài giảng - Chương 2 Kỹ thuật thông gió hầm lò.pptx">Tải về</button>
+              </div>
+              <div class="doc-row">
+                <div class="file-ext doc">W</div>
+                <div class="doc-info">
+                  <strong>Biểu mẫu kiểm tra thông số khí mỏ đầu ca - Chương 2.docx</strong>
+                  <small>1,07 MB · Biểu mẫu chuẩn áp dụng tại các đơn vị hầm lò TKV</small>
+                </div>
+                <button class="btn ghost sm" type="button" data-download="Biểu mẫu kiểm tra thông số khí mỏ đầu ca - Chương 2.docx">Tải về</button>
+              </div>
+            </div>
+            <p id="downloadFeedback" class="muted" style="font-size:12.5px;margin-top:10px" hidden></p>
+          </div>
+
+          <!-- Tab 3: Thảo luận bài học -->
+          <div class="lesson-panel" data-panel="discussion" hidden>
+            <h2>Thảo luận &amp; Hỏi đáp theo bài giảng</h2>
+            <form class="qa-composer" id="qaForm">
+              <input id="qaInput" type="text" placeholder="Đặt câu hỏi cho giảng viên về nội dung bài học này..." aria-label="Nội dung câu hỏi thảo luận">
+              <button class="btn primary sm" type="submit">Gửi câu hỏi</button>
+            </form>
+            <div class="qa-list" id="qaList"></div>
+          </div>
+
+          <!-- Tab 4: Ghi chú cá nhân kèm mốc thời gian -->
+          <div class="lesson-panel" data-panel="notes" hidden>
+            <h2>Ghi chú cá nhân theo mốc thời gian</h2>
+            <form class="note-composer" id="noteForm">
+              <div class="note-composer-head">
+                <span>Ghi chú sẽ tự động gắn với mốc thời gian hiện tại của bài giảng:</span>
+                <span class="time-anchor-badge"><svg class="ic sm"><use href="#i-clock"/></svg><span id="noteCurrentStamp">08:15</span></span>
+              </div>
+              <textarea id="noteInput" placeholder="Nhập nội dung cần lưu ý (ví dụ: Công thức tính lưu lượng gió tối thiểu theo số người trong ca)..."></textarea>
+              <div class="note-composer-actions">
+                <button class="btn primary sm" type="submit">
+                  <svg class="ic sm"><use href="#i-plus"/></svg>Lưu ghi chú
+                </button>
+              </div>
+            </form>
+            <div class="note-list" id="noteList"></div>
+          </div>
+        </section>
+
+        <!-- 3. Khối Bài học liên quan (Carousel đúng chuẩn Mockup) -->
+        <section class="related-card" aria-label="Bài học liên quan">
+          <h2>Bài học liên quan</h2>
+          <div class="related-carousel">
+            <button class="carousel-arrow" id="relPrevBtn" type="button" aria-label="Xem bài trước trong danh sách">‹</button>
+            <div class="related-track" id="relatedTrack"></div>
+            <button class="carousel-arrow" id="relNextBtn" type="button" aria-label="Xem bài kế tiếp trong danh sách">›</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Cột phải: Nội dung bài học + Tài liệu khóa học + Tiến độ học tập -->
+      <aside class="learn-side">
+        <!-- Card 1: Cây Chương / Bài học -->
+        <section class="side-card" aria-label="Cây nội dung chương bài học">
+          <div class="side-card-head">
+            <h2>Nội dung bài học</h2>
+            <button class="text-link-btn" id="expandAllChaptersBtn" type="button">Mở rộng tất cả</button>
+          </div>
+          <div class="chapter-tree" id="chapterTree"></div>
+        </section>
+
+        <!-- Card 2: Tài liệu khóa học -->
+        <section class="side-card" aria-label="Tài liệu khóa học">
+          <div class="side-card-head">
+            <h2>Tài liệu khóa học</h2>
+          </div>
+          <div class="side-docs">
+            <button class="side-doc-item" type="button" data-download="Giáo trình ATLĐ khai thác mỏ hầm lò.pdf">
+              <span class="file-ext pdf">PDF</span>
+              <span class="doc-info">
+                <strong>Giáo trình ATLĐ khai thác mỏ hầm lò.pdf</strong>
+                <small>2,45 MB</small>
+              </span>
+            </button>
+            <button class="side-doc-item" type="button" data-download="Slide bài giảng - Chương 2.pptx">
+              <span class="file-ext ppt">PPT</span>
+              <span class="doc-info">
+                <strong>Slide bài giảng - Chương 2.pptx</strong>
+                <small>3,12 MB</small>
+              </span>
+            </button>
+            <button class="side-doc-item" type="button" data-download="Bài tập thực hành đo khí - Chương 2.docx">
+              <span class="file-ext doc">W</span>
+              <span class="doc-info">
+                <strong>Bài tập thực hành đo khí - Chương 2.docx</strong>
+                <small>1,07 MB</small>
+              </span>
+            </button>
+          </div>
+          <button class="side-docs-more" id="viewAllDocsBtn" type="button">Xem tất cả tài liệu</button>
+        </section>
+
+        <!-- Card 3: Tiến độ học tập -->
+        <section class="side-card" aria-label="Tiến độ học tập">
+          <div class="side-card-head">
+            <h2>Tiến độ học tập</h2>
+          </div>
+          <div class="progress-bar-row">
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" id="courseProgressBar">
+              <div class="progress-fill" id="courseProgressFill" style="width:65%"></div>
+            </div>
+            <span class="progress-pct" id="courseProgressPct">65%</span>
+          </div>
+          <div class="progress-stats">
+            <div><span>Đã hoàn thành</span><strong id="completedCountText">13/20 bài</strong></div>
+            <div><span>Thời gian học</span><strong id="studyTimeText">12 giờ 45 phút</strong></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<!-- Modal Đánh giá bài học -->
+<dialog class="rate-dialog" id="rateDialog" aria-labelledby="rateDialogTitle">
+  <h2 id="rateDialogTitle" style="font-size:18px;font-weight:700;text-align:center">Đánh giá chất lượng bài học</h2>
+  <p class="muted" style="font-size:13px;text-align:center;margin-top:4px">Ý kiến của bạn giúp Trường VBS cải tiến chất lượng học liệu số.</p>
+  <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Chọn số sao đánh giá">
+    <button class="star-btn is-on" type="button" data-star="1" aria-label="1 sao">★</button>
+    <button class="star-btn is-on" type="button" data-star="2" aria-label="2 sao">★</button>
+    <button class="star-btn is-on" type="button" data-star="3" aria-label="3 sao">★</button>
+    <button class="star-btn is-on" type="button" data-star="4" aria-label="4 sao">★</button>
+    <button class="star-btn is-on" type="button" data-star="5" aria-label="5 sao">★</button>
+  </div>
+  <textarea id="rateComment" style="width:100%;min-height:70px;padding:10px;border:1px solid var(--border-strong);border-radius:8px;font:inherit;margin-bottom:14px" placeholder="Nhận xét thêm về nội dung, âm thanh hoặc ví dụ thực tế tại mỏ..."></textarea>
+  <div style="display:flex;justify-content:flex-end;gap:10px">
+    <button class="btn ghost sm" type="button" id="closeRateBtn">Hủy</button>
+    <button class="btn primary sm" type="button" id="submitRateBtn">Gửi đánh giá</button>
+  </div>
+</dialog>
+
+<script src="../../js/app.js"></script>
+<script>
+(() => {
+  const chapters = [
+    {
+      id: 'ch1',
+      title: 'Chương 1: Quy định chung ATLĐ mỏ hầm lò',
+      open: false,
+      lessons: [
+        {
+          id: 'l1', num: '01', shortNum: 'Bài 1',
+          title: 'Bài 1: Nội quy an toàn & Trách nhiệm người lao động TKV',
+          treeTitle: '1. Nội quy an toàn & trách nhiệm',
+          type: 'video', antiSkip: true, completed: true, locked: false,
+          durationSec: 860, currentSec: 860, maxWatchedSec: 860,
+          cover: '../../public/course-covers/safety.jpg',
+          instructor: 'ThS. Trần Minh Tuấn', views: '1.580 lượt', updated: '10/05/2026',
+          slideHeading: 'NỘI QUY AN TOÀN KHAI THÁC MỎ',
+          points: ['Quyền và nghĩa vụ về ATVSLĐ theo Luật Lao động', 'Quy định tự kiểm tra vị trí làm việc đầu ca', 'Chế độ giao nhận ca trực tiếp tại gương lò'],
+          chips: ['Nhóm 3 ATLĐ', 'Tự kiểm tra', 'Sổ giao ca', 'Bảo hộ PPE', 'Đèn lò cá nhân'],
+          summary: 'Tổng hợp hệ thống quy định bắt buộc về an toàn vệ sinh lao động áp dụng cho công nhân và cán bộ kỹ thuật làm việc trong hầm lò thuộc các đơn vị thành viên Tập đoàn TKV.'
+        },
+        {
+          id: 'l2', num: '02', shortNum: 'Bài 2',
+          title: 'Bài 2: Trang bị phương tiện bảo vệ cá nhân & Bình tự cứu',
+          treeTitle: '2. Bảo hộ cá nhân & bình tự cứu',
+          type: 'video', antiSkip: true, completed: true, locked: false,
+          durationSec: 980, currentSec: 980, maxWatchedSec: 980,
+          cover: '../../public/course-covers/environment.jpg',
+          instructor: 'ThS. Trần Minh Tuấn', views: '1.420 lượt', updated: '12/05/2026',
+          slideHeading: 'TRANG BỊ BẢO HỘ & BÌNH TỰ CỨU',
+          points: ['Kiểm tra đèn lò, mũ bảo hộ và ủng cách điện trước khi xuống lò', 'Thao tác mở và đeo bình tự cứu cách ly trong 30 giây', 'Bảo quản thiết bị đo khí cầm tay trong ca làm việc'],
+          chips: ['Bình tự cứu', '30 giây mở', 'Đèn lò chống nổ', 'Ủng bảo hộ', 'Khẩu trang lọc bụi'],
+          summary: 'Hướng dẫn thực hành kiểm tra trang bị bảo hộ cá nhân và quy trình sử dụng bình tự cứu cách ly khi xảy ra sự cố khói khí độc trong đường lò.'
+        },
+        {
+          id: 'l3', num: '03', shortNum: 'Bài 3',
+          title: 'Bài 3: Quy chuẩn QCVN 01:2011/BCT về an toàn hầm lò (PDF)',
+          treeTitle: '3. Quy chuẩn QCVN 01:2011/BCT',
+          type: 'pdf', antiSkip: false, completed: true, locked: false,
+          durationSec: 720, currentSec: 720, maxWatchedSec: 720,
+          cover: '../../public/course-covers/cybersecurity.jpg',
+          instructor: 'TS. Nguyễn Hoàng Nam', views: '1.310 lượt', updated: '12/05/2026',
+          summary: 'Tài liệu trích dẫn chính thức các điều khoản trọng tâm của Quy chuẩn kỹ thuật Quốc gia QCVN 01:2011/BCT bắt buộc nắm vững trước kỳ thi sát hạch.'
+        }
+      ]
+    },
+    {
+      id: 'ch2',
+      title: 'Chương 2: Kỹ thuật thông gió & Kiểm soát khí mỏ',
+      open: true,
+      lessons: [
+        {
+          id: 'l4', num: '04', shortNum: 'Bài 4',
+          title: 'Bài 4: Nhận diện khí độc, khí cháy nổ trong hầm lò',
+          treeTitle: '4. Nhận diện khí độc & khí cháy nổ',
+          type: 'video', antiSkip: true, completed: true, locked: false,
+          durationSec: 980, currentSec: 980, maxWatchedSec: 980,
+          cover: '../../public/course-covers/analytics.jpg',
+          instructor: 'ThS. Trần Minh Tuấn', views: '1.295 lượt', updated: '14/05/2026',
+          slideHeading: 'NHẬN DIỆN KHÍ MỎ HẦM LÒ',
+          points: ['Đặc tính vật lý và nguy cơ cháy nổ của khí Mê-tan (CH4)', 'Nhận biết triệu chứng ngạt khí CO, CO2, H2S', 'Vị trí tích tụ khí nguy hiểm tại nóc lò và khoảng trống phá hỏa'],
+          chips: ['CH4 dễ cháy', 'CO độc tính cao', 'CO2 tích đáy lò', 'O2 ≥ 20%', 'Cảnh báo sớm'],
+          summary: 'Phân tích đặc điểm các loại khí mỏ nguy hiểm thường gặp trong khai thác than hầm lò, ngưỡng giới hạn an toàn và phương pháp phát hiện sớm bằng thiết bị đo.'
+        },
+        {
+          id: 'l5', num: '05', shortNum: 'Bài 5',
+          title: 'Bài 5: Kỹ thuật thông gió và kiểm soát khí mỏ',
+          treeTitle: '5. Kỹ thuật thông gió hầm lò',
+          type: 'video', antiSkip: true, completed: false, locked: false,
+          durationSec: 1125, currentSec: 495, maxWatchedSec: 495,
+          cover: '../../public/course-covers/safety.jpg',
+          instructor: 'ThS. Trần Minh Tuấn', views: '1.240 lượt', updated: '15/05/2026',
+          slideHeading: 'KỸ THUẬT THÔNG GIÓ HẦM LÒ',
+          points: ['Nguyên lý phân phối luồng gió chính & gió cục bộ', 'Ngưỡng giới hạn khí CH4, CO và tốc độ gió tối thiểu', 'Quy trình đo khí & kiểm tra quạt gió trước ca sản xuất'],
+          chips: ['CH4 < 1,0%', 'Qmin ≥ 6 m³/ph', 'CO < 0,002%', 'Quạt cục bộ', 'Cảm biến khí'],
+          summary: 'Trong bài giảng này, học viên nắm vững nguyên lý phân phối gió trong mạng thông gió mỏ hầm lò, tiêu chuẩn nồng độ khí Mê-tan (CH4), khí CO theo quy chuẩn QCVN 01:2011/BCT và quy trình vận hành quạt gió cục bộ an toàn trước mỗi ca sản xuất.'
+        },
+        {
+          id: 'l6', num: '06', shortNum: 'Bài 6',
+          title: 'Bài 6: Mô phỏng xử lý cảnh báo khí CH4 vượt ngưỡng (SCORM)',
+          treeTitle: '6. Thực hành xử lý khí CH4 (SCORM)',
+          type: 'scorm', antiSkip: false, completed: false, locked: false,
+          durationSec: 1050, currentSec: 0, maxWatchedSec: 0,
+          cover: '../../public/course-covers/digital.jpg',
+          instructor: 'KS. Phạm Quốc Hùng', views: '1.105 lượt', updated: '16/05/2026',
+          summary: 'Bài học tương tác chuẩn SCORM 2004 mô phỏng quy trình 4 bước xử lý khẩn cấp khi hệ thống quan trắc khí mỏ tự động báo động vượt ngưỡng 1,0% CH4 tại lò chợ.'
+        }
+      ]
+    },
+    {
+      id: 'ch3',
+      title: 'Chương 3: Phòng chống cháy nổ & Cứu hộ mỏ',
+      open: false,
+      lessons: [
+        {
+          id: 'l7', num: '07', shortNum: 'Bài 7',
+          title: 'Bài 7: Phòng ngừa bục nước và cháy nội sinh vỉa than',
+          treeTitle: '7. Phòng ngừa bục nước & cháy mỏ',
+          type: 'video', antiSkip: true, completed: false, locked: true,
+          durationSec: 910, currentSec: 0, maxWatchedSec: 0,
+          cover: '../../public/course-covers/leadership.jpg',
+          instructor: 'TS. Nguyễn Hoàng Nam', views: '980 lượt', updated: '18/05/2026',
+          slideHeading: 'PHÒNG NGỪA BỤC NƯỚC & CHÁY MỎ',
+          points: ['Dấu hiệu nhận biết nguy cơ bục nước gương lò («đổ mồ hôi» vỉa than)', 'Quy tắc khoan thăm dò trước gương lò tối thiểu 5 mét', 'Biện pháp khoanh vùng dập cháy nội sinh trong hầm lò'],
+          chips: ['Khoan thăm dò', 'Đổ mồ hôi vỉa', 'Đập chắn nước', 'Khí CO tăng', 'Rút quân an toàn'],
+          summary: 'Trang bị kỹ năng nhận biết sớm các dấu hiệu địa chất thủy văn bất thường gây bục nước và quy trình thoát hiểm theo tuyến luồng gió sạch.'
+        },
+        {
+          id: 'l8', num: '08', shortNum: 'Bài 8',
+          title: 'Bài 8: Tổng kết & Hướng dẫn ôn tập thi sát hạch cuối khóa (PDF)',
+          treeTitle: '8. Tổng kết & hướng dẫn thi sát hạch',
+          type: 'pdf', antiSkip: false, completed: false, locked: true,
+          durationSec: 540, currentSec: 0, maxWatchedSec: 0,
+          cover: '../../public/course-covers/time-management.jpg',
+          instructor: 'ThS. Trần Minh Tuấn', views: '940 lượt', updated: '20/05/2026',
+          summary: 'Tài liệu hệ thống hóa trọng tâm 30 câu hỏi trắc nghiệm và 2 câu tự luận chuẩn bị cho kỳ thi sát hạch cấp chứng chỉ ATLĐ Nhóm 3.'
+        }
+      ]
+    }
+  ];
+
+  const allLessons = () => chapters.flatMap(ch => ch.lessons);
+  let activeLessonId = 'l5';
+  let isPlaying = false;
+  let isMuted = false;
+  let playbackSpeed = 1;
+  let playTimer = null;
+  let toastTimer = null;
+  let pdfZoom = 100;
+  let pdfPage = 1;
+  let carouselStart = 3; // Hiển thị Bài 4, Bài 5, Bài 6 như mockup
+
+  let notes = [
+    { id: 1, lessonId: 'l5', lessonLabel: 'Bài 5', sec: 260, text: 'Lưu lượng gió tối thiểu Qmin tính theo số người làm việc đồng thời lớn nhất trong ca ≥ 6 m³/phút/người.', date: '15/06/2026 09:20' },
+    { id: 2, lessonId: 'l5', lessonLabel: 'Bài 5', sec: 495, text: 'Ngưỡng CH4 ≥ 1,0% tại gương lò: bắt buộc dừng nổ mìn, cắt điện khu vực và báo Trạm Thông gió.', date: '15/06/2026 09:34' }
+  ];
+
+  let discussions = [
+    {
+      author: 'Nguyễn Văn An', unit: 'Công ty Than Hà Lầm — TKV', time: '2 giờ trước', likes: 5, liked: false,
+      question: 'Thầy cho em hỏi khi quạt cục bộ dừng đột ngột quá 10 phút thì quy trình khôi phục chạy lại quạt cần đo khí ở những điểm nào trước ạ?',
+      reply: 'Chào anh An, trước khi đóng điện chạy lại quạt cục bộ, bắt buộc phải đo nồng độ CH4 và CO ngay tại vị trí đặt quạt và công tắc khởi động. Chỉ khi hàm lượng CH4 dưới 0,5% mới được phép khởi động lại theo phương pháp xả gió từng phần.'
+    },
+    {
+      author: 'Phạm Minh Đức', unit: 'Công ty Than Dương Huy — TKV', time: 'Hôm qua', likes: 3, liked: false,
+      question: 'Khoảng cách đặt ống gió mềm cách gương lò độc đạo tối đa bao nhiêu mét đối với mỏ có khí CH4 loại II?',
+      reply: 'Theo QCVN 01:2011/BCT, đầu ra của ống gió mềm không được cách gương lò quá 5 mét đối với lò than hoặc lò nửa than nửa đá có khí Mê-tan để đảm bảo quét sạch túi khí.'
+    },
+    {
+      author: 'Lê Quốc Khánh', unit: 'Công ty Than Mạo Khê — TKV', time: '14/06/2026', likes: 4, liked: false,
+      question: 'Bài kiểm tra thực hành SCORM ở Bài 6 có tính vào trọng số xét điều kiện dự thi cuối khóa không ạ?',
+      reply: null
+    }
+  ];
+
+  const fmtTime = (sec) => {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  };
+
+  const showAntiSkipNotice = (msg) => {
+    const toast = document.getElementById('antiSkipToast');
+    document.getElementById('antiSkipMsg').textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 3400);
+  };
+
+  const syncSequentialLocks = () => {
+    const list = allLessons();
+    for (let i = 1; i < list.length; i += 1) {
+      if (list[i].id === 'l7' || list[i].id === 'l8') {
+        list[i].locked = !list[i - 1].completed;
+      }
+    }
+  };
+
+  const updateCourseProgressUI = () => {
+    const list = allLessons();
+    const baseDone = 9; // 9 bài thuộc các chuyên đề trước trong tổng 20 bài của khóa
+    const doneHere = list.filter(item => item.completed).length;
+    const totalDone = baseDone + doneHere; // Mặc định 9 + 4 = 13/20 (65%) đúng như mockup!
+    const pct = Math.round((totalDone / 20) * 100);
+    document.getElementById('courseProgressFill').style.width = `${pct}%`;
+    document.getElementById('courseProgressBar').setAttribute('aria-valuenow', String(pct));
+    document.getElementById('courseProgressPct').textContent = `${pct}%`;
+    document.getElementById('completedCountText').textContent = `${totalDone}/20 bài`;
+  };
+
+  const renderChapterTree = () => {
+    syncSequentialLocks();
+    const container = document.getElementById('chapterTree');
+    container.innerHTML = chapters.map(ch => {
+      const doneInChap = ch.lessons.filter(l => l.completed).length;
+      const lessonsHtml = ch.lessons.map(l => {
+        const isCurrent = l.id === activeLessonId;
+        let stateClass = 'idle';
+        let stateIcon = '';
+        if (l.locked) {
+          stateClass = 'locked';
+          stateIcon = '<svg class="ic sm" viewBox="0 0 24 24" style="width:12px;height:12px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+        } else if (isCurrent) {
+          stateClass = 'playing';
+          stateIcon = '<svg class="ic sm" viewBox="0 0 24 24" style="width:10px;height:10px"><path d="M8 6l10 6-10 6z" fill="currentColor" stroke="none"/></svg>';
+        } else if (l.completed) {
+          stateClass = 'done';
+          stateIcon = '<svg class="ic sm" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M5 12.5 10 17l9-10"/></svg>';
+        }
+        const badgeType = l.type === 'pdf' ? '<small>[PDF]</small>' : l.type === 'scorm' ? '<small>[SCORM]</small>' : '';
+        return `
+          <button class="tree-lesson${isCurrent ? ' is-active' : ''}${l.locked ? ' is-locked' : ''}" type="button" data-lesson-id="${l.id}" ${l.locked ? 'title="Hoàn thành bài học trước để mở khóa tuần tự"' : ''}>
+            <span class="lesson-state-ic ${stateClass}" aria-hidden="true">${stateIcon}</span>
+            <span class="tree-lesson-title">${l.treeTitle}${badgeType}</span>
+            <span class="tree-lesson-dur">${fmtTime(l.durationSec)}</span>
+          </button>`;
+      }).join('');
+
+      return `
+        <div class="chapter-group${ch.open ? ' is-open' : ''}" data-chapter-id="${ch.id}">
+          <button class="chapter-toggle" type="button" aria-expanded="${ch.open}">
+            <span>
+              ${ch.title}
+              <span class="chap-meta">Hoàn thành ${doneInChap}/${ch.lessons.length} bài học</span>
+            </span>
+            <svg class="ic sm chapter-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="chapter-lessons">
+            <div class="chapter-lessons-inner">${lessonsHtml}</div>
+          </div>
+        </div>`;
+    }).join('');
+
+    container.querySelectorAll('.chapter-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.closest('.chapter-group');
+        const chap = chapters.find(c => c.id === group.dataset.chapterId);
+        chap.open = !chap.open;
+        group.classList.toggle('is-open', chap.open);
+        btn.setAttribute('aria-expanded', String(chap.open));
+        updateExpandAllLabel();
+      });
+    });
+
+    container.querySelectorAll('.tree-lesson').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = allLessons().find(l => l.id === btn.dataset.lessonId);
+        if (!target) return;
+        if (target.locked) {
+          showAntiSkipNotice('Bài học này đang khóa tuần tự. Vui lòng hoàn thành bài học liền trước để mở khóa.');
+          return;
+        }
+        selectLesson(target.id);
+      });
+    });
+  };
+
+  const updateExpandAllLabel = () => {
+    const allOpen = chapters.every(c => c.open);
+    document.getElementById('expandAllChaptersBtn').textContent = allOpen ? 'Thu gọn tất cả' : 'Mở rộng tất cả';
+  };
+
+  const renderRelatedCarousel = () => {
+    const list = allLessons();
+    const maxStart = Math.max(0, list.length - 3);
+    carouselStart = Math.min(Math.max(0, carouselStart), maxStart);
+    const visible = list.slice(carouselStart, carouselStart + 3);
+    const track = document.getElementById('relatedTrack');
+    track.innerHTML = visible.map(item => `
+      <button class="rel-item${item.id === activeLessonId ? ' is-current' : ''}" type="button" data-rel-id="${item.id}">
+        <img src="${item.cover}" alt="${item.shortNum}">
+        <span class="rel-copy">
+          <small>${item.shortNum}${item.locked ? ' · Khóa tuần tự' : ''}</small>
+          <strong>${item.treeTitle.replace(/^\d+\.\s*/, '')}</strong>
+          <span class="rel-dur">
+            <svg class="ic sm" viewBox="0 0 24 24" style="width:13px;height:13px" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M10 8.5l5 3.5-5 3.5z" fill="#fff" stroke="none"/></svg>
+            ${fmtTime(item.durationSec)}
+          </span>
+        </span>
+      </button>
+    `).join('');
+
+    document.getElementById('relPrevBtn').disabled = carouselStart === 0;
+    document.getElementById('relNextBtn').disabled = carouselStart >= maxStart;
+
+    track.querySelectorAll('[data-rel-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = list.find(l => l.id === btn.dataset.relId);
+        if (!target) return;
+        if (target.locked) {
+          showAntiSkipNotice('Vui lòng hoàn thành bài học trước để mở bài giảng tiếp theo.');
+          return;
+        }
+        selectLesson(target.id);
+      });
+    });
+  };
+
+  const updateTimelineUI = () => {
+    const lesson = allLessons().find(l => l.id === activeLessonId);
+    if (!lesson) return;
+    const curPct = Math.min(100, (lesson.currentSec / lesson.durationSec) * 100);
+    const maxPct = Math.min(100, (lesson.maxWatchedSec / lesson.durationSec) * 100);
+    document.getElementById('timelineCurrent').style.width = `${curPct}%`;
+    document.getElementById('timelineThumb').style.left = `${curPct}%`;
+    document.getElementById('timelineWatched').style.width = `${maxPct}%`;
+    document.getElementById('timelineTrack').setAttribute('aria-valuenow', String(Math.round(curPct)));
+    document.getElementById('timeReadout').textContent = `${fmtTime(lesson.currentSec)} / ${fmtTime(lesson.durationSec)}`;
+    document.getElementById('noteCurrentStamp').textContent = fmtTime(lesson.currentSec);
+  };
+
+  const setPlaying = (nextState) => {
+    isPlaying = nextState;
+    const viewport = document.getElementById('videoViewport');
+    viewport.classList.toggle('is-paused', !isPlaying);
+    const playSvg = '<path d="M7 5l12 7-12 7z" fill="currentColor" stroke="none"/>';
+    const pauseSvg = '<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/>';
+    document.getElementById('barPlayIcon').innerHTML = isPlaying ? pauseSvg : playSvg;
+    document.getElementById('centerPlayIcon').innerHTML = isPlaying ? pauseSvg : playSvg;
+
+    clearInterval(playTimer);
+    if (isPlaying) {
+      playTimer = setInterval(() => {
+        const lesson = allLessons().find(l => l.id === activeLessonId);
+        if (!lesson || lesson.type !== 'video') {
+          setPlaying(false);
+          return;
+        }
+        lesson.currentSec = Math.min(lesson.durationSec, lesson.currentSec + playbackSpeed);
+        if (lesson.currentSec > lesson.maxWatchedSec) {
+          lesson.maxWatchedSec = lesson.currentSec;
+        }
+        updateTimelineUI();
+        if (lesson.currentSec >= lesson.durationSec) {
+          setPlaying(false);
+          if (!lesson.completed) {
+            lesson.completed = true;
+            syncLessonControls(lesson);
+            renderChapterTree();
+            renderRelatedCarousel();
+            updateCourseProgressUI();
+          }
+        }
+      }, 1000);
+    }
+  };
+
+  const syncLessonControls = (lesson) => {
+    const list = allLessons();
+    const idx = list.findIndex(l => l.id === lesson.id);
+    document.getElementById('prevLessonBtn').disabled = idx <= 0;
+    document.getElementById('nextLessonBtn').disabled = idx >= list.length - 1;
+
+    const markBtn = document.getElementById('markCompleteBtn');
+    const markLbl = document.getElementById('markCompleteLabel');
+    if (lesson.completed) {
+      markLbl.textContent = 'Đã hoàn thành bài học';
+      markBtn.style.borderColor = 'var(--success)';
+      markBtn.style.color = 'var(--success)';
+    } else {
+      markLbl.textContent = 'Đánh dấu hoàn thành';
+      markBtn.style.borderColor = '';
+      markBtn.style.color = '';
+    }
+  };
+
+  const selectLesson = (lessonId) => {
+    setPlaying(false);
+    activeLessonId = lessonId;
+    const lesson = allLessons().find(l => l.id === lessonId);
+    if (!lesson) return;
+
+    const parentChap = chapters.find(c => c.lessons.some(l => l.id === lessonId));
+    if (parentChap) parentChap.open = true;
+
+    const list = allLessons();
+    const idx = list.findIndex(l => l.id === lessonId);
+    if (idx < carouselStart) carouselStart = idx;
+    if (idx > carouselStart + 2) carouselStart = Math.max(0, idx - 1);
+
+    document.getElementById('crumbLessonTitle').textContent = lesson.title;
+    document.getElementById('lessonTitle').textContent = lesson.title;
+    document.getElementById('lessonSummary').textContent = lesson.summary;
+    document.getElementById('metaInstructor').textContent = lesson.instructor;
+    document.getElementById('metaViews').textContent = lesson.views;
+    document.getElementById('metaDuration').textContent = `${fmtTime(lesson.durationSec)} phút`;
+    document.getElementById('metaUpdated').textContent = lesson.updated;
+
+    const tag = document.getElementById('lessonTypeTag');
+    const videoView = document.getElementById('videoViewport');
+    const pdfView = document.getElementById('pdfViewport');
+    const scormView = document.getElementById('scormViewport');
+
+    tag.className = 'player-mode-tag';
+    videoView.hidden = lesson.type !== 'video';
+    pdfView.hidden = lesson.type !== 'pdf';
+    scormView.hidden = lesson.type !== 'scorm';
+
+    if (lesson.type === 'video') {
+      tag.textContent = lesson.antiSkip && !lesson.completed
+        ? 'Video bài giảng · Chống tua nhanh ATLĐ'
+        : 'Video bài giảng · Đã mở tua tự do';
+      document.getElementById('slideNumber').textContent = lesson.num;
+      document.getElementById('slideHeading').textContent = lesson.slideHeading;
+      document.getElementById('slidePoints').innerHTML = lesson.points.map(p => `<li>${p}</li>`).join('');
+      lesson.chips.forEach((chipText, i) => {
+        const chipNode = document.getElementById(`chip${i + 1}`);
+        if (chipNode) chipNode.textContent = chipText;
+      });
+      document.getElementById('guardPill').style.display = lesson.antiSkip && !lesson.completed ? 'inline-flex' : 'none';
+      if (lesson.antiSkip && !lesson.completed) {
+        playbackSpeed = 1;
+        document.getElementById('speedBtn').textContent = '1x';
+      }
+      updateTimelineUI();
+    } else if (lesson.type === 'pdf') {
+      tag.classList.add('is-pdf');
+      tag.textContent = 'Tài liệu PDF quy chuẩn';
+      pdfPage = 1;
+      renderPdfPage();
+      document.getElementById('noteCurrentStamp').textContent = `Trang ${pdfPage}`;
+    } else if (lesson.type === 'scorm') {
+      tag.classList.add('is-scorm');
+      tag.textContent = 'Học liệu tương tác SCORM 2004';
+      document.getElementById('scormStatusBadge').textContent = lesson.completed
+        ? 'Trạng thái SCORM: Đã hoàn thành'
+        : 'Trạng thái SCORM: Chưa hoàn thành';
+      document.getElementById('scormStatusBadge').className = lesson.completed ? 'badge b-green' : 'badge b-amber';
+      document.getElementById('noteCurrentStamp').textContent = 'SCORM';
+    }
+
+    syncLessonControls(lesson);
+    renderChapterTree();
+    renderRelatedCarousel();
+    renderNotes();
+  };
+
+  // Xử lý chống tua nhanh trên thanh tiến trình Video
+  document.getElementById('timelineTrack').addEventListener('click', (event) => {
+    const lesson = allLessons().find(l => l.id === activeLessonId);
+    if (!lesson || lesson.type !== 'video') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    const targetSec = Math.round(ratio * lesson.durationSec);
+
+    if (lesson.antiSkip && !lesson.completed && targetSec > lesson.maxWatchedSec + 3) {
+      showAntiSkipNotice(`Khóa huấn luyện ATLĐ bắt buộc: Chỉ được tua lại trong phạm vi đã xem (tối đa ${fmtTime(lesson.maxWatchedSec)}).`);
+      return;
+    }
+    lesson.currentSec = targetSec;
+    updateTimelineUI();
+  });
+
+  document.getElementById('playPauseBtn').addEventListener('click', () => setPlaying(!isPlaying));
+  document.getElementById('centerPlayBtn').addEventListener('click', () => setPlaying(!isPlaying));
+
+  document.getElementById('muteBtn').addEventListener('click', () => {
+    isMuted = !isMuted;
+    document.getElementById('muteIcon').innerHTML = isMuted
+      ? '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6m0-6 6 6"/>'
+      : '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>';
+  });
+
+  document.getElementById('speedBtn').addEventListener('click', () => {
+    const lesson = allLessons().find(l => l.id === activeLessonId);
+    if (lesson && lesson.antiSkip && !lesson.completed) {
+      showAntiSkipNotice('Khóa huấn luyện ATLĐ bắt buộc khóa tốc độ phát 1x cho tới khi hoàn thành lần học đầu tiên.');
+      return;
+    }
+    const speeds = [1, 1.25, 1.5, 2];
+    playbackSpeed = speeds[(speeds.indexOf(playbackSpeed) + 1) % speeds.length];
+    document.getElementById('speedBtn').textContent = `${String(playbackSpeed).replace('.', ',')}x`;
+  });
+
+  document.getElementById('qualityBtn').addEventListener('click', () => {
+    showAntiSkipNotice('Đang phát chất lượng 1080p HD tự động (Tối ưu băng thông mạng nội bộ TKV).');
+  });
+
+  document.getElementById('fullscreenBtn').addEventListener('click', () => {
+    const stage = document.getElementById('playerStage');
+    if (!document.fullscreenElement && stage.requestFullscreen) {
+      stage.requestFullscreen().catch(() => {});
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  });
+
+  // Trình đọc PDF nội bộ
+  const pdfPages = [
+    {
+      h: 'Điều 24. Quy định kiểm soát khí Mê-tan (CH4) và thông gió cục bộ',
+      p1: '1. Mọi gương lò độc đạo trong mỏ hầm lò có khí CH4 bắt buộc phải trang bị hệ thống quạt thông gió cục bộ hoạt động liên tục 24/24 giờ kèm thiết bị tự động cắt điện khi nồng độ CH4 vượt ngưỡng cho phép.',
+      c: 'Ngưỡng cảnh báo bắt buộc tại TKV: Khi hàm lượng khí CH4 tại gương lò đạt từ 1,0% trở lên, phải ngừng ngay công tác nổ mìn và cắt nguồn điện khu vực.',
+      p2: '2. Trước khi giao ca sản xuất 15 phút, cán bộ kỹ thuật an toàn và kíp trưởng phải thực hiện đo kiểm tra khí tại 3 vị trí: sát nóc lò, giữa tiết diện lò và cách gương lò không quá 0,3 mét.'
+    },
+    {
+      h: 'Điều 28. Tốc độ luồng gió và lưu lượng gió tối thiểu trong hầm lò',
+      p1: '1. Lưu lượng gió cung cấp cho mỗi khu vực khai thác được tính toán theo lượng khí CH4 thoát ra thực tế và số người làm việc đồng thời lớn nhất trong ca, đảm bảo không thấp hơn 6 m³/phút cho mỗi người.',
+      c: 'Hàm lượng Oxy (O2) trong không khí tại các đường lò có người làm việc không được thấp hơn 20% theo thể tích.',
+      p2: '2. Nghiêm cấm bố trí thông gió nối tiếp giữa hai lò chợ khai thác hoặc sử dụng phương pháp khuếch tán tự nhiên đối với đường lò dài trên 6 mét.'
+    },
+    {
+      h: 'Phụ lục Ôn tập sát hạch — Tóm tắt quy trình thoát hiểm sự cố hầm lò',
+      p1: '1. Khi phát hiện khói hoặc mùi khét bất thường, công nhân lập tức mở và đeo bình tự cứu cách ly, di chuyển ngược chiều luồng gió bẩn ra luồng gió sạch theo biển chỉ dẫn phản quang.',
+      c: 'Lưu ý kỳ thi sát hạch: Thí sinh cần đạt tối thiểu 70/100 điểm bài thi cuối khóa và hoàn thành 100% học liệu bắt buộc để được đề xuất cấp chứng chỉ ATLĐ Nhóm 3.',
+      p2: '2. Mọi thông số đo khí đầu ca và biên bản kiểm tra thiết bị phòng nổ phải được lưu trữ đối chiếu tối thiểu 24 tháng.'
+    }
+  ];
+
+  const renderPdfPage = () => {
+    const data = pdfPages[(pdfPage - 1) % pdfPages.length];
+    document.getElementById('pdfDocHeading').textContent = data.h;
+    document.getElementById('pdfDocBody1').textContent = data.p1;
+    document.getElementById('pdfDocCallout').innerHTML = `<strong>Quy định trọng tâm:</strong> ${data.c}`;
+    document.getElementById('pdfDocBody2').textContent = data.p2;
+    document.getElementById('pdfPageInfo').textContent = `Trang ${pdfPage} / ${pdfPages.length}`;
+    document.getElementById('noteCurrentStamp').textContent = `Trang ${pdfPage}`;
+  };
+
+  document.getElementById('pdfNextPageBtn').addEventListener('click', () => {
+    pdfPage = (pdfPage % pdfPages.length) + 1;
+    renderPdfPage();
+  });
+  document.getElementById('pdfZoomIn').addEventListener('click', () => {
+    pdfZoom = Math.min(125, pdfZoom + 10);
+    document.getElementById('pdfZoomLabel').textContent = `${pdfZoom}%`;
+    document.getElementById('pdfPaper').style.transform = `scale(${pdfZoom / 100})`;
+  });
+  document.getElementById('pdfZoomOut').addEventListener('click', () => {
+    pdfZoom = Math.max(85, pdfZoom - 10);
+    document.getElementById('pdfZoomLabel').textContent = `${pdfZoom}%`;
+    document.getElementById('pdfPaper').style.transform = `scale(${pdfZoom / 100})`;
+  });
+
+  // Tương tác gói SCORM 2004
+  document.querySelectorAll('#scormOptions .opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('#scormOptions .opt').forEach(o => o.classList.remove('sel'));
+      opt.classList.add('sel');
+    });
+  });
+
+  document.getElementById('scormCheckBtn').addEventListener('click', () => {
+    const checked = document.querySelector('input[name="scormAns"]:checked');
+    const fb = document.getElementById('scormFeedback');
+    fb.hidden = false;
+    if (!checked) {
+      fb.className = 'scorm-feedback err';
+      fb.textContent = 'Vui lòng chọn một phương án xử lý trước khi xác nhận.';
+      return;
+    }
+    if (checked.value === 'b') {
+      fb.className = 'scorm-feedback ok';
+      fb.textContent = 'Chính xác! Hệ thống đã ghi nhận hoàn thành gói học liệu SCORM và mở khóa Chương 3.';
+      const lesson = allLessons().find(l => l.id === activeLessonId);
+      if (lesson) {
+        lesson.completed = true;
+        document.getElementById('scormStatusBadge').textContent = 'Trạng thái SCORM: Đã hoàn thành';
+        document.getElementById('scormStatusBadge').className = 'badge b-green';
+        syncLessonControls(lesson);
+        renderChapterTree();
+        renderRelatedCarousel();
+        updateCourseProgressUI();
+      }
+    } else {
+      fb.className = 'scorm-feedback err';
+      fb.textContent = 'Chưa chính xác. Khi CH4 ≥ 1,0% bắt buộc phải ngừng việc, cắt điện khu vực ngay và đưa người ra luồng gió chính.';
+    }
+  });
+
+  // Điều hướng Bài trước / Bài tiếp theo & Đánh dấu hoàn thành
+  document.getElementById('prevLessonBtn').addEventListener('click', () => {
+    const list = allLessons();
+    const idx = list.findIndex(l => l.id === activeLessonId);
+    if (idx > 0) selectLesson(list[idx - 1].id);
+  });
+
+  document.getElementById('nextLessonBtn').addEventListener('click', () => {
+    const list = allLessons();
+    const idx = list.findIndex(l => l.id === activeLessonId);
+    if (idx < list.length - 1) {
+      const next = list[idx + 1];
+      syncSequentialLocks();
+      if (next.locked) {
+        showAntiSkipNotice('Vui lòng hoàn thành bài học hiện tại trước khi chuyển sang chương mới (Mở khóa tuần tự).');
+        return;
+      }
+      selectLesson(next.id);
+    }
+  });
+
+  document.getElementById('markCompleteBtn').addEventListener('click', () => {
+    const lesson = allLessons().find(l => l.id === activeLessonId);
+    if (!lesson) return;
+    lesson.completed = true;
+    lesson.maxWatchedSec = lesson.durationSec;
+    syncLessonControls(lesson);
+    renderChapterTree();
+    renderRelatedCarousel();
+    updateCourseProgressUI();
+    if (lesson.type === 'video') {
+      document.getElementById('guardPill').style.display = 'none';
+      document.getElementById('lessonTypeTag').textContent = 'Video bài giảng · Đã hoàn thành';
+      updateTimelineUI();
+    }
+  });
+
+  // Mở rộng / Thu gọn toàn bộ cây chương và chế độ khung rộng
+  document.getElementById('expandAllChaptersBtn').addEventListener('click', () => {
+    const shouldOpen = !chapters.every(c => c.open);
+    chapters.forEach(c => { c.open = shouldOpen; });
+    renderChapterTree();
+    updateExpandAllLabel();
+  });
+
+  document.getElementById('toggleWideBtn').addEventListener('click', () => {
+    document.getElementById('learnLayout').classList.toggle('is-wide');
+  });
+
+  // Carousel Bài học liên quan
+  document.getElementById('relPrevBtn').addEventListener('click', () => {
+    carouselStart = Math.max(0, carouselStart - 1);
+    renderRelatedCarousel();
+  });
+  document.getElementById('relNextBtn').addEventListener('click', () => {
+    carouselStart = Math.min(allLessons().length - 3, carouselStart + 1);
+    renderRelatedCarousel();
+  });
+
+  // Chuyển đổi 4 Tab dưới bài giảng
+  const switchTab = (tabName) => {
+    document.querySelectorAll('.lesson-tab').forEach(btn => {
+      const active = btn.dataset.tab === tabName;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    document.querySelectorAll('.lesson-panel').forEach(panel => {
+      panel.hidden = panel.dataset.panel !== tabName;
+    });
+  };
+
+  document.querySelectorAll('.lesson-tab').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  document.getElementById('viewAllDocsBtn').addEventListener('click', () => {
+    switchTab('materials');
+    document.getElementById('lessonTabsSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  // Tải tài liệu phản hồi
+  document.querySelectorAll('[data-download]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      switchTab('materials');
+      const fb = document.getElementById('downloadFeedback');
+      fb.hidden = false;
+      fb.textContent = `Đã chuẩn bị tệp học liệu "${btn.dataset.download}" qua cổng lưu trữ nội bộ VBS.`;
+    });
+  });
+
+  // Tab Thảo luận
+  const renderDiscussions = () => {
+    document.getElementById('qaCountBadge').textContent = String(discussions.length);
+    const box = document.getElementById('qaList');
+    box.innerHTML = discussions.map((d, i) => `
+      <article class="qa-item">
+        <div class="qa-head">
+          <span class="qa-author">${d.author} <span class="muted" style="font-weight:400">· ${d.unit}</span></span>
+          <span class="faint">${d.time}</span>
+        </div>
+        <p>${d.question}</p>
+        <div style="margin-top:8px">
+          <button class="text-link-btn" type="button" data-like-idx="${i}">${d.liked ? '★ Đã hữu ích' : '☆ Hữu ích'} (${d.likes})</button>
+        </div>
+        ${d.reply ? `<div class="qa-reply"><div style="margin-bottom:4px"><span class="badge b-blue">Giảng viên VBS phản hồi</span></div>${d.reply}</div>` : ''}
+      </article>
+    `).join('');
+
+    box.querySelectorAll('[data-like-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = discussions[Number(btn.dataset.likeIdx)];
+        item.liked = !item.liked;
+        item.likes += item.liked ? 1 : -1;
+        renderDiscussions();
+      });
+    });
+  };
+
+  document.getElementById('qaForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('qaInput');
+    const val = input.value.trim();
+    if (!val) return;
+    discussions.unshift({
+      author: 'Nguyễn Văn An', unit: 'Công ty Than Hà Lầm — TKV', time: 'Vừa xong',
+      likes: 0, liked: false, question: val, reply: null
+    });
+    input.value = '';
+    renderDiscussions();
+  });
+
+  // Tab Ghi chú cá nhân kèm mốc thời gian
+  const renderNotes = () => {
+    document.getElementById('noteCountBadge').textContent = String(notes.length);
+    const box = document.getElementById('noteList');
+    if (!notes.length) {
+      box.innerHTML = '<div class="empty-inline">Chưa có ghi chú cá nhân nào. Hãy nhập ghi chú ở khung phía trên để lưu lại theo mốc thời gian bài giảng.</div>';
+      return;
+    }
+    box.innerHTML = notes.map(n => `
+      <div class="note-card">
+        <button class="note-jump" type="button" data-jump-id="${n.id}" title="Nhảy tới mốc thời gian này">
+          ▶ ${typeof n.sec === 'number' ? fmtTime(n.sec) : n.sec}
+        </button>
+        <div class="note-content">
+          <p>${n.text}</p>
+          <small>${n.lessonLabel} · Đã lưu ${n.date}</small>
+        </div>
+        <button class="note-del" type="button" data-del-note="${n.id}" aria-label="Xóa ghi chú">Xóa</button>
+      </div>
+    `).join('');
+
+    box.querySelectorAll('[data-jump-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const note = notes.find(item => item.id === Number(btn.dataset.jumpId));
+        if (!note) return;
+        if (note.lessonId !== activeLessonId) selectLesson(note.lessonId);
+        const lesson = allLessons().find(l => l.id === note.lessonId);
+        if (lesson && lesson.type === 'video' && typeof note.sec === 'number') {
+          lesson.currentSec = Math.min(note.sec, lesson.maxWatchedSec);
+          updateTimelineUI();
+        }
+      });
+    });
+
+    box.querySelectorAll('[data-del-note]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        notes = notes.filter(item => item.id !== Number(btn.dataset.delNote));
+        renderNotes();
+      });
+    });
+  };
+
+  document.getElementById('noteForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('noteInput');
+    const text = input.value.trim();
+    if (!text) return;
+    const lesson = allLessons().find(l => l.id === activeLessonId);
+    const stamp = lesson.type === 'video' ? lesson.currentSec : (lesson.type === 'pdf' ? `Trang ${pdfPage}` : 'SCORM');
+    notes.unshift({
+      id: Date.now(),
+      lessonId: lesson.id,
+      lessonLabel: lesson.shortNum,
+      sec: stamp,
+      text,
+      date: '10/12/2026'
+    });
+    input.value = '';
+    renderNotes();
+  });
+
+  // Modal Đánh giá bài học
+  const rateDialog = document.getElementById('rateDialog');
+  let selectedStars = 5;
+  document.getElementById('openRateBtn').addEventListener('click', () => rateDialog.showModal());
+  document.getElementById('closeRateBtn').addEventListener('click', () => rateDialog.close());
+  rateDialog.addEventListener('click', (e) => { if (e.target === rateDialog) rateDialog.close(); });
+
+  document.querySelectorAll('#starPicker .star-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedStars = Number(btn.dataset.star);
+      document.querySelectorAll('#starPicker .star-btn').forEach(s => {
+        s.classList.toggle('is-on', Number(s.dataset.star) <= selectedStars);
+      });
+    });
+  });
+
+  document.getElementById('submitRateBtn').addEventListener('click', () => {
+    rateDialog.close();
+    const rateBtn = document.getElementById('openRateBtn');
+    rateBtn.classList.add('is-rated');
+    document.getElementById('rateBtnText').textContent = `Đã đánh giá (${selectedStars}/5 sao)`;
+  });
+
+  // Khởi tạo màn hình
+  renderDiscussions();
+  updateCourseProgressUI();
+  selectLesson('l5');
+})();
+</script>
+</body>
+</html>

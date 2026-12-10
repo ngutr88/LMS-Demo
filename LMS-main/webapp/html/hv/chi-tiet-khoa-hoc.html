@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết khóa học | E-Learning VBS</title>
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/chi-tiet-khoa-hoc.css">
+</head>
+<body data-role="hv" data-page="hv-courses">
+
+<div id="loginScreen">
+  <div class="lg-brand">
+    <div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:700">VBS</div><div style="font-weight:700;font-size:17px">E-Learning VBS<div style="font-weight:400;font-size:11.5px;opacity:.8">Hệ thống Quản lý Đào tạo — TKV</div></div></div>
+    <div><div style="font-size:30px;font-weight:700;line-height:1.25;max-width:420px">Nền tảng đào tạo trực tuyến của Trường Quản trị Kinh doanh Vinacomin</div><p style="opacity:.85;margin-top:14px;font-size:14px;max-width:400px">Học mọi lúc mọi nơi · Thi trực tuyến an toàn · Lộ trình theo chức danh.</p></div>
+    <div style="opacity:.6;font-size:12px">© VBS — TKV 2026 · An toàn thông tin cấp độ 2</div>
+  </div>
+  <div class="lg-form">
+    <div class="lg-card">
+      <h1 style="font-size:24px;font-weight:700">Đăng nhập</h1>
+      <p class="muted" style="font-size:13.5px;margin:6px 0 22px">Chào mừng trở lại. Vui lòng đăng nhập để tiếp tục.</p>
+      <button class="btn primary" style="width:100%;justify-content:center;padding:13px;margin-bottom:16px" onclick="hideLogin()"><svg class="ic sm"><use href="#i-shield"/></svg>Đăng nhập bằng tài khoản AD-Domain (SSO)</button>
+      <div style="display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12px;margin-bottom:16px"><span style="flex:1;height:1px;background:var(--border)"></span>hoặc tài khoản cục bộ<span style="flex:1;height:1px;background:var(--border)"></span></div>
+      <label class="fl">Tên đăng nhập / Email</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-users"/></svg><input value="an.nv@vbs.edu.vn"></div>
+      <label class="fl">Mật khẩu</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-lock"/></svg><input type="password" value="123456"><svg class="ic sm" style="cursor:pointer"><use href="#i-eye"/></svg></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin:2px 0 18px"><label style="display:flex;align-items:center;gap:6px;color:var(--muted)"><input type="checkbox" checked style="accent-color:var(--brand)">Ghi nhớ đăng nhập</label><a style="color:var(--brand);font-weight:600">Quên mật khẩu?</a></div>
+      <button class="btn primary" style="width:100%;justify-content:center;padding:13px" onclick="hideLogin()">Đăng nhập</button>
+      <div class="notice" style="margin-top:18px"><div class="ic-wrap"><svg class="ic sm"><use href="#i-shield"/></svg></div><div style="font-size:12px">Tài khoản cục bộ (ngoài AD) yêu cầu <b>xác thực 2 lớp (MFA)</b>. Máy trong mạng nội bộ ưu tiên đăng nhập AD-Domain.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5l4 2.5-4 2.5z" fill="currentColor"/><path d="M8 21h8"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h5"/></symbol>
+<symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13l-1.5 7L12 18l4.5 2L15 13"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 6.5a3 3 0 0 1 0 5.6"/><path d="M17 15c2 .4 3.5 2 3.5 4.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.5 21a2 2 0 0 1-3 0"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M22 12h-3M5 12H2M18.4 5.6l-2 2M7.6 16.4l-2 2M18.4 18.4l-2-2M7.6 7.6l-2-2"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5V3h4"/><path d="M14 12H3m0 0 4-4m-4 4 4 4"/><path d="M14 8V5h7v14h-7v-3"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.8z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol></defs></svg>
+
+<!-- ===== TOPBAR ===== -->
+<header class="topbar">
+  <button class="hamb" type="button" aria-label="Mở menu điều hướng" onclick="document.body.classList.toggle('nav-open')"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <div class="brand">
+    <img src="../../public/logo-school-round.png" alt="VBS" onerror="this.style.display='none'">
+    <div class="bt">E-Learning VBS<small>Hệ thống Quản lý Đào tạo — TKV</small></div>
+  </div>
+  <div class="searchbar"><svg class="ic sm"><use href="#i-search"/></svg><input placeholder="Tìm khóa học, học viên, tài liệu..."></div>
+  <div class="top-right">
+    <div class="role-switch" id="roleSwitch">
+      <button data-role="hv" data-href="../../index.html" class="active">Học viên</button>
+      <button data-role="gv" data-href="../gv/dashboard-giang-vien.html">Giảng viên / CBQL</button>
+      <button data-role="ad" data-href="../ad/quan-ly-nguoi-dung.html">Quản trị HT</button>
+      <button data-role="ld" data-href="../ld/dashboard-lanh-dao.html">Lãnh đạo</button>
+    </div>
+    <button class="iconbtn" id="bellBtn" type="button" aria-label="Trung tâm thông báo"><svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span></button>
+    <div class="avatar" id="topAvatar">NA</div>
+    <button class="iconbtn" type="button" onclick="showLogin()" title="Đăng nhập / Đăng xuất" aria-label="Đăng nhập / Đăng xuất"><svg class="ic"><use href="#i-logout"/></svg></button>
+  </div>
+</header>
+<div class="scrim" onclick="document.body.classList.remove('nav-open')"></div>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <nav class="side-role active" data-role="hv">
+    <div class="side-cap">Học tập</div>
+    <a class="nav-item" data-target="hv-dash" data-href="../../index.html"><svg class="ic"><use href="#i-home"/></svg>Trang chủ</a>
+    <a class="nav-item active" data-target="hv-courses" data-href="khoa-hoc-cua-toi.html"><svg class="ic"><use href="#i-book"/></svg>Khóa học của tôi<span class="badge2">4</span></a>
+    <a class="nav-item" data-target="hv-learn" data-href="hoc-bai-giang.html"><svg class="ic"><use href="#i-play"/></svg>Học bài giảng</a>
+    <a class="nav-item" data-target="hv-essay" data-href="bai-tu-luan.html"><svg class="ic"><use href="#i-doc"/></svg>Bài tự luận</a>
+    <a class="nav-item" data-target="hv-schedule" data-href="lich-hoc-thi.html"><svg class="ic"><use href="#i-cal"/></svg>Lịch học &amp; thi</a>
+    <a class="nav-item" data-target="hv-exam" data-href="lam-bai-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Làm bài thi</a>
+    <a class="nav-item" data-target="hv-result" data-href="ket-qua-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Kết quả bài thi</a>
+    <div class="side-cap">Tương tác</div>
+    <a class="nav-item" data-target="hv-discussion" data-href="thao-luan.html"><svg class="ic"><use href="#i-users"/></svg>Thảo luận &amp; hỏi đáp</a>
+    <a class="nav-item" data-target="hv-survey" data-href="khao-sat.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát</a>
+    <div class="side-cap">Thành tích</div>
+    <a class="nav-item" data-target="hv-cert" data-href="chung-chi-hoc-vien.html"><svg class="ic"><use href="#i-cert"/></svg>Chứng chỉ</a>
+    <a class="nav-item" data-target="hv-rank" data-href="xep-hang.html"><svg class="ic"><use href="#i-star"/></svg>Xếp hạng &amp; điểm</a>
+    <div class="side-cap">Tài khoản</div>
+    <a class="nav-item" data-target="hv-profile" data-href="thong-tin-ca-nhan.html"><svg class="ic"><use href="#i-settings"/></svg>Thông tin cá nhân</a>
+  </nav>
+  <nav class="side-role" data-role="gv">
+    <div class="side-cap">Nghiệp vụ đào tạo</div>
+    <a class="nav-item" data-target="gv-dash" data-href="../gv/dashboard-giang-vien.html"><svg class="ic"><use href="#i-home"/></svg>Tổng quan</a>
+    <a class="nav-item" data-target="gv-classes" data-href="../gv/quan-ly-lop-hoc.html"><svg class="ic"><use href="#i-book"/></svg>Quản lý lớp học</a>
+    <a class="nav-item" data-target="gv-content" data-href="../gv/quan-ly-hoc-lieu.html"><svg class="ic"><use href="#i-video"/></svg>Nội dung &amp; học liệu</a>
+    <a class="nav-item" data-target="gv-exam" data-href="../gv/ngan-hang-de-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Ngân hàng đề thi</a>
+    <a class="nav-item" data-target="gv-proctor" data-href="../gv/giam-sat-thi.html"><svg class="ic"><use href="#i-shield"/></svg>Giám sát thi</a>
+    <a class="nav-item" data-target="gv-examsession" data-href="../gv/ca-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Tổ chức ca thi</a>
+    <a class="nav-item" data-target="gv-grade" data-href="../gv/diem-danh-cham-diem.html"><svg class="ic"><use href="#i-check"/></svg>Điểm danh &amp; chấm điểm</a>
+    <a class="nav-item" data-target="gv-cert" data-href="../gv/quan-ly-chung-chi.html"><svg class="ic"><use href="#i-cert"/></svg>Quản lý chứng chỉ</a>
+    <div class="side-cap">Kế hoạch</div>
+    <a class="nav-item" data-target="gv-plan" data-href="../gv/ke-hoach-dao-tao.html"><svg class="ic"><use href="#i-cal"/></svg>Kế hoạch &amp; nhu cầu</a>
+    <a class="nav-item" data-target="gv-needsurvey" data-href="../gv/khao-sat-nhu-cau.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát nhu cầu</a>
+    <a class="nav-item" data-target="gv-completion" data-href="../gv/xet-hoan-thanh.html"><svg class="ic"><use href="#i-check"/></svg>Xét hoàn thành</a>
+    <a class="nav-item" data-target="gv-cost" data-href="../gv/chi-phi-dao-tao.html"><svg class="ic"><use href="#i-money"/></svg>Chi phí đào tạo</a>
+    <div class="side-cap">Chương trình</div>
+    <a class="nav-item" data-target="gv-instructor" data-href="../gv/quan-ly-giang-vien.html"><svg class="ic"><use href="#i-users"/></svg>Quản lý giảng viên</a>
+    <a class="nav-item" data-target="gv-competency" data-href="../gv/khung-nang-luc.html"><svg class="ic"><use href="#i-target"/></svg>Khung năng lực</a>
+    <a class="nav-item" data-target="gv-program" data-href="../gv/chu-de-chuong-trinh.html"><svg class="ic"><use href="#i-book"/></svg>Chủ đề &amp; chương trình</a>
+  </nav>
+  <nav class="side-role" data-role="ad">
+    <div class="side-cap">Quản trị hệ thống</div>
+    <a class="nav-item" data-target="ad-users" data-href="../ad/quan-ly-nguoi-dung.html"><svg class="ic"><use href="#i-users"/></svg>Người dùng<span class="badge2">5k</span></a>
+    <a class="nav-item" data-target="ad-rbac" data-href="../ad/phan-quyen.html"><svg class="ic"><use href="#i-shield"/></svg>Phân quyền (RBAC)</a>
+    <a class="nav-item" data-target="ad-catalog" data-href="../ad/danh-muc-he-thong.html"><svg class="ic"><use href="#i-list"/></svg>Danh mục hệ thống</a>
+    <div class="side-cap">Cấu hình</div>
+    <a class="nav-item" data-target="ad-config" data-href="../ad/thiet-lap-he-thong.html"><svg class="ic"><use href="#i-settings"/></svg>Thiết lập hệ thống</a>
+    <a class="nav-item" data-target="ad-log" data-href="../ad/nhat-ky-he-thong.html"><svg class="ic"><use href="#i-doc"/></svg>Nhật ký (log)</a>
+  </nav>
+  <nav class="side-role" data-role="ld">
+    <div class="side-cap">Báo cáo &amp; phân tích</div>
+    <a class="nav-item" data-target="ld-dash" data-href="../ld/dashboard-lanh-dao.html"><svg class="ic"><use href="#i-chart"/></svg>Dashboard tổng hợp</a>
+    <a class="nav-item" data-target="ld-kpi" data-href="../ld/bao-cao-kpi.html"><svg class="ic"><use href="#i-target"/></svg>KPI đào tạo</a>
+    <a class="nav-item" data-target="ld-unit" data-href="../ld/bao-cao-don-vi.html"><svg class="ic"><use href="#i-users"/></svg>Báo cáo theo đơn vị</a>
+  </nav>
+  <div class="side-foot">Prototype giao diện · v0.2<br>© VBS — TKV 2026</div>
+</aside>
+
+<main class="main">
+  <div class="course-detail">
+    <a class="course-back" href="khoa-hoc-cua-toi.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Quay lại danh sách khóa học</a>
+    <header class="detail-heading">
+      <div>
+        <h1>An toàn lao động trong doanh nghiệp</h1>
+        <div class="detail-sub">
+          <span class="badge b-green" id="courseStatusBadge">Đang mở đăng ký</span>
+          <span>Mã khóa học: ATLD001</span>
+          <i></i>
+          <span>Cập nhật: 25/05/2024</span>
+        </div>
+      </div>
+      <button class="btn primary detail-register" type="button" id="openRegisterBtn" data-open-dialog aria-haspopup="dialog" aria-controls="registerModal">
+        <i class="fa-solid fa-user-plus" aria-hidden="true"></i>Đăng ký khóa học
+      </button>
+    </header>
+
+    <div class="detail-layout">
+      <div class="detail-main">
+        <section class="detail-card detail-intro">
+          <figure class="course-video">
+            <img src="../../public/course-covers/safety.jpg" alt="Mũ bảo hộ trong công trường">
+            <figcaption><i class="fa-regular fa-circle-play" aria-hidden="true"></i> Xem giới thiệu khóa học</figcaption>
+          </figure>
+          <div>
+            <h2>Giới thiệu khóa học</h2>
+            <p>Khóa học trang bị kiến thức và kỹ năng về an toàn lao động, giúp người lao động nhận diện rủi ro, phòng ngừa tai nạn và xây dựng môi trường làm việc an toàn, hiệu quả.</p>
+            <dl class="detail-facts">
+              <div><dt><i class="fa-regular fa-user" aria-hidden="true"></i> Giảng viên:</dt><dd>Nguyễn Văn A</dd></div>
+              <div><dt><i class="fa-regular fa-clock" aria-hidden="true"></i> Thời lượng:</dt><dd>20 giờ</dd></div>
+              <div><dt><i class="fa-solid fa-laptop" aria-hidden="true"></i> Hình thức học:</dt><dd>Online</dd></div>
+              <div><dt><i class="fa-solid fa-certificate" aria-hidden="true"></i> Cấp chứng nhận:</dt><dd>Có</dd></div>
+              <div><dt><i class="fa-solid fa-users" aria-hidden="true"></i> Đối tượng:</dt><dd>Nhân viên, quản lý trong doanh nghiệp</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="detail-card course-summary">
+          <h2>Thông tin khóa học</h2>
+          <div>
+            <p><span><i class="fa-regular fa-user" aria-hidden="true"></i></span><small>Giảng viên</small>Nguyễn Văn A</p>
+            <p><span><i class="fa-regular fa-clock" aria-hidden="true"></i></span><small>Thời lượng</small>20 giờ</p>
+            <p><span><i class="fa-regular fa-calendar" aria-hidden="true"></i></span><small>Thời gian học</small>01/08/2024 - 05/08/2024</p>
+            <p><span><i class="fa-solid fa-laptop" aria-hidden="true"></i></span><small>Hình thức học</small>Online</p>
+          </div>
+        </section>
+
+        <section class="detail-card course-program">
+          <nav class="detail-tabs" role="tablist" aria-label="Thông tin chi tiết khóa học">
+            <button class="active" type="button" role="tab" aria-selected="true" data-tab="content">Nội dung khóa học</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="teacher">Giảng viên</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="other">Thông tin khác</button>
+          </nav>
+
+          <div class="tab-panel active" data-panel="content">
+            <h2>Nội dung khóa học</h2>
+            <div class="program-list" id="programList">
+              <details>
+                <summary><i class="fa-solid fa-folder" aria-hidden="true"></i><span>Chương 1: Tổng quan về an toàn lao động</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                <p>Khái niệm, vai trò của an toàn lao động và trách nhiệm của người lao động trong doanh nghiệp TKV.</p>
+              </details>
+              <details>
+                <summary><i class="fa-solid fa-folder" aria-hidden="true"></i><span>Chương 2: Nhận diện mối nguy và đánh giá rủi ro</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                <p>Nhận biết mối nguy tại nơi làm việc, đánh giá mức độ rủi ro và biện pháp kiểm soát phòng ngừa.</p>
+              </details>
+              <details>
+                <summary><i class="fa-solid fa-folder" aria-hidden="true"></i><span>Chương 3: Biện pháp phòng ngừa và kiểm soát rủi ro</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                <p>Trang bị bảo hộ cá nhân, quy trình làm việc an toàn và báo cáo nguy cơ mất an toàn.</p>
+              </details>
+              <details>
+                <summary><i class="fa-solid fa-folder" aria-hidden="true"></i><span>Chương 4: Xử lý sự cố và sơ cứu</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                <p>Các bước ứng phó sự cố khẩn cấp, liên hệ hỗ trợ và kỹ năng sơ cứu ban đầu.</p>
+              </details>
+              <details>
+                <summary><i class="fa-solid fa-folder" aria-hidden="true"></i><span>Chương 5: Pháp luật về an toàn lao động và trách nhiệm</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                <p>Quy định pháp luật hiện hành, quyền lợi và nghĩa vụ của người lao động và người sử dụng lao động.</p>
+              </details>
+            </div>
+            <div class="program-expand-wrap">
+              <button type="button" class="program-expand-all" id="toggleAllChapters">Xem chi tiết chương trình học <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="teacher">
+            <h2>Giảng viên</h2>
+            <div class="instructor tab-instructor">
+              <div class="avatar-init">NA</div>
+              <p>
+                <b>Nguyễn Văn A</b>
+                <span>Chuyên gia An toàn lao động</span>
+                <span>10 năm kinh nghiệm trong đào tạo và quản lý an toàn tại doanh nghiệp.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="other">
+            <h2>Thông tin khác</h2>
+            <div class="other-info">
+              <p><i class="fa-solid fa-certificate" aria-hidden="true"></i><span>Chứng nhận</span> Cấp sau khi hoàn thành khóa học và đạt yêu cầu đánh giá.</p>
+              <p><i class="fa-solid fa-laptop" aria-hidden="true"></i><span>Yêu cầu thiết bị</span> Máy tính hoặc điện thoại kết nối mạng nội bộ/Internet ổn định.</p>
+              <p><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Hỗ trợ</span> Liên hệ Phòng Đào tạo VBS khi cần hỗ trợ.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-card course-goals">
+          <h2>Mục tiêu khóa học</h2>
+          <ul>
+            <li>Hiểu rõ các quy định và nguyên tắc cơ bản về an toàn lao động.</li>
+            <li>Nhận diện và đánh giá các mối nguy trong môi trường làm việc.</li>
+            <li>Áp dụng các biện pháp phòng ngừa, kiểm soát rủi ro hiệu quả.</li>
+            <li>Xử lý tình huống sự cố và thực hiện sơ cứu ban đầu.</li>
+          </ul>
+        </section>
+      </div>
+
+      <aside class="detail-side">
+        <section class="detail-card">
+          <h2>Thời gian học</h2>
+          <dl class="schedule">
+            <div><dt><i class="fa-regular fa-calendar" aria-hidden="true"></i> Ngày bắt đầu</dt><dd>01/08/2024</dd></div>
+            <div><dt><i class="fa-regular fa-calendar" aria-hidden="true"></i> Ngày kết thúc</dt><dd>05/08/2024</dd></div>
+            <div><dt><i class="fa-regular fa-clock" aria-hidden="true"></i> Lịch học</dt><dd>Thứ 2 - Thứ 6 (08:00 - 11:00)</dd></div>
+          </dl>
+        </section>
+
+        <section class="detail-card">
+          <h2>Giảng viên</h2>
+          <div class="instructor">
+            <div class="avatar-init">NA</div>
+            <p>
+              <b>Nguyễn Văn A</b>
+              <span>Chuyên gia An toàn lao động</span>
+              <span>10 năm kinh nghiệm</span>
+            </p>
+          </div>
+        </section>
+
+        <section class="detail-card">
+          <h2>Điều kiện tham gia</h2>
+          <ul class="checks">
+            <li>Đã hoàn thành khóa “An toàn cơ bản”</li>
+            <li>Thuộc đơn vị: ABC, XYZ, DEF</li>
+            <li>Không có nợ khóa học bắt buộc</li>
+          </ul>
+        </section>
+
+        <section class="detail-card">
+          <h2>Tài liệu khóa học</h2>
+          <p class="document"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Giáo trình An toàn lao động.pdf<small>2.5 MB</small></span></p>
+          <div class="extra-documents" id="extraDocuments" hidden>
+            <p class="document"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>Quy trình kiểm tra an toàn lao động.docx<small>1.2 MB</small></span></p>
+            <p class="document"><i class="fa-solid fa-file-powerpoint" aria-hidden="true"></i><span>Bài giảng an toàn lao động.pptx<small>4.1 MB</small></span></p>
+          </div>
+          <button class="document-link" type="button" id="toggleDocuments">Xem tất cả tài liệu</button>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="detail-footer">© VBS — TKV 2026 · Hệ thống Quản lý Đào tạo</footer>
+  </div>
+</main>
+
+<!-- Popup xác nhận đăng ký khóa học (khớp KhoaHoc_ChiTietKhoaHoc_XacNhanDK.png) -->
+<div class="register-modal-backdrop" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogDesc" hidden>
+  <div class="register-dialog-card">
+    <button class="dialog-close" type="button" aria-label="Đóng hộp thoại" data-close-dialog>
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <div class="dialog-symbol" aria-hidden="true">
+      <i class="fa-solid fa-question"></i>
+    </div>
+    <h2 id="dialogTitle">Xác nhận đăng ký</h2>
+    <p class="dialog-desc" id="dialogDesc">
+      Bạn có chắc chắn muốn đăng ký khóa học<br>
+      <strong class="dialog-course-title">“An toàn lao động trong doanh nghiệp”</strong>?
+    </p>
+    <div class="dialog-actions">
+      <button class="btn ghost dialog-cancel" type="button" data-close-dialog>Hủy</button>
+      <button class="btn primary dialog-confirm" type="button" id="confirmRegistration">
+        <i class="fa-solid fa-check" aria-hidden="true"></i> Xác nhận đăng ký
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="enroll-toast" id="enrollToast" role="status" aria-live="polite"></div>
+
+<script src="../../js/app.js"></script>
+<script>
+  (() => {
+    const modal = document.getElementById('registerModal');
+    const openBtn = document.getElementById('openRegisterBtn');
+    const confirmBtn = document.getElementById('confirmRegistration');
+    const statusBadge = document.getElementById('courseStatusBadge');
+    const toast = document.getElementById('enrollToast');
+
+    const openModal = () => {
+      if (openBtn.disabled) return;
+      modal.hidden = false;
+      confirmBtn.focus();
+    };
+
+    const closeModal = () => {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      openBtn.focus();
+    };
+
+    openBtn.addEventListener('click', openModal);
+    document.querySelectorAll('[data-close-dialog]').forEach((btn) => btn.addEventListener('click', closeModal));
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !modal.hidden) closeModal();
+    });
+
+    confirmBtn.addEventListener('click', () => {
+      modal.hidden = true;
+      openBtn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Đã đăng ký';
+      openBtn.disabled = true;
+      openBtn.classList.add('is-registered');
+      if (statusBadge) {
+        statusBadge.textContent = 'Đã đăng ký';
+        statusBadge.className = 'badge b-blue';
+      }
+      if (toast) {
+        toast.innerHTML = '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Đã đăng ký khóa học “An toàn lao động trong doanh nghiệp” thành công.';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3200);
+      }
+    });
+
+    document.querySelectorAll('[data-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('[data-tab]').forEach((item) => {
+          const active = item === tab;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          panel.classList.toggle('active', panel.dataset.panel === tab.dataset.tab);
+        });
+      });
+    });
+
+    const toggleChaptersBtn = document.getElementById('toggleAllChapters');
+    const chapters = [...document.querySelectorAll('#programList details')];
+    if (toggleChaptersBtn && chapters.length) {
+      toggleChaptersBtn.addEventListener('click', () => {
+        const allOpen = chapters.every((d) => d.open);
+        chapters.forEach((d) => { d.open = !allOpen; });
+        toggleChaptersBtn.innerHTML = !allOpen
+          ? 'Thu gọn chương trình học <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>'
+          : 'Xem chi tiết chương trình học <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+      });
+    }
+
+    const toggleDocsBtn = document.getElementById('toggleDocuments');
+    const extraDocs = document.getElementById('extraDocuments');
+    if (toggleDocsBtn && extraDocs) {
+      toggleDocsBtn.addEventListener('click', () => {
+        extraDocs.hidden = !extraDocs.hidden;
+        toggleDocsBtn.textContent = extraDocs.hidden ? 'Xem tất cả tài liệu' : 'Thu gọn tài liệu';
+      });
+    }
+  })();
+</script>
+</body>
+</html>

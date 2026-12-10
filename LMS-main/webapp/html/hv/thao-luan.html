@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thảo luận &amp; hỏi đáp | E-Learning VBS</title>
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/thao-luan.css">
+</head>
+<body data-role="hv" data-page="hv-discussion">
+
+<div id="loginScreen">
+  <div class="lg-brand">
+    <div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:700">VBS</div><div style="font-weight:700;font-size:17px">E-Learning VBS<div style="font-weight:400;font-size:11.5px;opacity:.8">Hệ thống Quản lý Đào tạo — TKV</div></div></div>
+    <div><div style="font-size:30px;font-weight:700;line-height:1.25;max-width:420px">Nền tảng đào tạo trực tuyến của Trường Quản trị Kinh doanh Vinacomin</div><p style="opacity:.85;margin-top:14px;font-size:14px;max-width:400px">Học mọi lúc mọi nơi · Thi trực tuyến an toàn · Lộ trình theo chức danh.</p></div>
+    <div style="opacity:.6;font-size:12px">© VBS — TKV 2026 · An toàn thông tin cấp độ 2</div>
+  </div>
+  <div class="lg-form">
+    <div class="lg-card">
+      <h1 style="font-size:24px;font-weight:700">Đăng nhập</h1>
+      <p class="muted" style="font-size:13.5px;margin:6px 0 22px">Chào mừng trở lại. Vui lòng đăng nhập để tiếp tục.</p>
+      <button class="btn primary" style="width:100%;justify-content:center;padding:13px;margin-bottom:16px" onclick="hideLogin()"><svg class="ic sm"><use href="#i-shield"/></svg>Đăng nhập bằng tài khoản AD-Domain (SSO)</button>
+      <div style="display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12px;margin-bottom:16px"><span style="flex:1;height:1px;background:var(--border)"></span>hoặc tài khoản cục bộ<span style="flex:1;height:1px;background:var(--border)"></span></div>
+      <label class="fl">Tên đăng nhập / Email</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-users"/></svg><input value="an.nv@vbs.edu.vn"></div>
+      <label class="fl">Mật khẩu</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-lock"/></svg><input type="password" value="123456"><svg class="ic sm" style="cursor:pointer"><use href="#i-eye"/></svg></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin:2px 0 18px"><label style="display:flex;align-items:center;gap:6px;color:var(--muted)"><input type="checkbox" checked style="accent-color:var(--brand)">Ghi nhớ đăng nhập</label><a style="color:var(--brand);font-weight:600">Quên mật khẩu?</a></div>
+      <button class="btn primary" style="width:100%;justify-content:center;padding:13px" onclick="hideLogin()">Đăng nhập</button>
+      <div class="notice" style="margin-top:18px"><div class="ic-wrap"><svg class="ic sm"><use href="#i-shield"/></svg></div><div style="font-size:12px">Tài khoản cục bộ (ngoài AD) yêu cầu <b>xác thực 2 lớp (MFA)</b>. Máy trong mạng nội bộ ưu tiên đăng nhập AD-Domain.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5l4 2.5-4 2.5z" fill="currentColor"/><path d="M8 21h8"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h5"/></symbol>
+<symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13l-1.5 7L12 18l4.5 2L15 13"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 6.5a3 3 0 0 1 0 5.6"/><path d="M17 15c2 .4 3.5 2 3.5 4.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.5 21a2 2 0 0 1-3 0"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M22 12h-3M5 12H2M18.4 5.6l-2 2M7.6 16.4l-2 2M18.4 18.4l-2-2M7.6 7.6l-2-2"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5V3h4"/><path d="M14 12H3m0 0 4-4m-4 4 4 4"/><path d="M14 8V5h7v14h-7v-3"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.8z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol></defs></svg>
+
+<!-- ===== TOPBAR ===== -->
+<header class="topbar">
+  <button class="hamb" onclick="document.body.classList.toggle('nav-open')" aria-label="Mở menu điều hướng"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <div class="brand">
+    <img src="../../public/logo-school-round.png" alt="VBS" onerror="this.style.display='none'">
+    <div class="bt">E-Learning VBS<small>Hệ thống Quản lý Đào tạo — TKV</small></div>
+  </div>
+  <div class="searchbar"><svg class="ic sm"><use href="#i-search"/></svg><input id="topbarSearchInput" placeholder="Tìm khóa học, học viên, tài liệu..."></div>
+  <div class="top-right">
+    <div class="role-switch" id="roleSwitch">
+      <button data-role="hv" data-href="../../index.html" class="active">Học viên</button>
+      <button data-role="gv" data-href="../gv/dashboard-giang-vien.html">Giảng viên / CBQL</button>
+      <button data-role="ad" data-href="../ad/quan-ly-nguoi-dung.html">Quản trị HT</button>
+      <button data-role="ld" data-href="../ld/dashboard-lanh-dao.html">Lãnh đạo</button>
+    </div>
+    <button class="iconbtn" id="bellBtn" aria-label="Thông báo"><svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span></button>
+    <div class="avatar" id="topAvatar">NA</div>
+    <button class="iconbtn" onclick="showLogin()" title="Đăng nhập / Đăng xuất" aria-label="Đăng nhập hoặc đăng xuất"><svg class="ic"><use href="#i-logout"/></svg></button>
+  </div>
+</header>
+<div class="scrim" onclick="document.body.classList.remove('nav-open')"></div>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <nav class="side-role active" data-role="hv">
+    <div class="side-cap">Học tập</div>
+    <a class="nav-item" data-target="hv-dash" data-href="../../index.html"><svg class="ic"><use href="#i-home"/></svg>Trang chủ</a>
+    <a class="nav-item" data-target="hv-courses" data-href="khoa-hoc-cua-toi.html"><svg class="ic"><use href="#i-book"/></svg>Khóa học của tôi<span class="badge2">4</span></a>
+    <a class="nav-item" data-target="hv-learn" data-href="hoc-bai-giang.html"><svg class="ic"><use href="#i-play"/></svg>Học bài giảng</a>
+    <a class="nav-item" data-target="hv-essay" data-href="bai-tu-luan.html"><svg class="ic"><use href="#i-doc"/></svg>Bài tự luận</a>
+    <a class="nav-item" data-target="hv-schedule" data-href="lich-hoc-thi.html"><svg class="ic"><use href="#i-cal"/></svg>Lịch học &amp; thi</a>
+    <a class="nav-item" data-target="hv-exam" data-href="lam-bai-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Làm bài thi</a>
+    <a class="nav-item" data-target="hv-result" data-href="ket-qua-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Kết quả bài thi</a>
+    <div class="side-cap">Tương tác</div>
+    <a class="nav-item active" data-target="hv-discussion" data-href="thao-luan.html"><svg class="ic"><use href="#i-users"/></svg>Thảo luận &amp; hỏi đáp</a>
+    <a class="nav-item" data-target="hv-survey" data-href="khao-sat.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát</a>
+    <div class="side-cap">Thành tích</div>
+    <a class="nav-item" data-target="hv-cert" data-href="chung-chi-hoc-vien.html"><svg class="ic"><use href="#i-cert"/></svg>Chứng chỉ</a>
+    <a class="nav-item" data-target="hv-rank" data-href="xep-hang.html"><svg class="ic"><use href="#i-star"/></svg>Xếp hạng &amp; điểm</a>
+    <div class="side-cap">Tài khoản</div>
+    <a class="nav-item" data-target="hv-profile" data-href="thong-tin-ca-nhan.html"><svg class="ic"><use href="#i-settings"/></svg>Thông tin cá nhân</a>
+  </nav>
+  <nav class="side-role" data-role="gv">
+    <div class="side-cap">Nghiệp vụ đào tạo</div>
+    <a class="nav-item" data-target="gv-dash" data-href="../gv/dashboard-giang-vien.html"><svg class="ic"><use href="#i-home"/></svg>Tổng quan</a>
+    <a class="nav-item" data-target="gv-classes" data-href="../gv/quan-ly-lop-hoc.html"><svg class="ic"><use href="#i-book"/></svg>Quản lý lớp học</a>
+    <a class="nav-item" data-target="gv-content" data-href="../gv/quan-ly-hoc-lieu.html"><svg class="ic"><use href="#i-video"/></svg>Nội dung &amp; học liệu</a>
+    <a class="nav-item" data-target="gv-exam" data-href="../gv/ngan-hang-de-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Ngân hàng đề thi</a>
+    <a class="nav-item" data-target="gv-proctor" data-href="../gv/giam-sat-thi.html"><svg class="ic"><use href="#i-shield"/></svg>Giám sát thi</a>
+    <a class="nav-item" data-target="gv-examsession" data-href="../gv/ca-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Tổ chức ca thi</a>
+    <a class="nav-item" data-target="gv-grade" data-href="../gv/diem-danh-cham-diem.html"><svg class="ic"><use href="#i-check"/></svg>Điểm danh &amp; chấm điểm</a>
+    <a class="nav-item" data-target="gv-cert" data-href="../gv/quan-ly-chung-chi.html"><svg class="ic"><use href="#i-cert"/></svg>Quản lý chứng chỉ</a>
+    <div class="side-cap">Kế hoạch</div>
+    <a class="nav-item" data-target="gv-plan" data-href="../gv/ke-hoach-dao-tao.html"><svg class="ic"><use href="#i-cal"/></svg>Kế hoạch &amp; nhu cầu</a>
+    <a class="nav-item" data-target="gv-needsurvey" data-href="../gv/khao-sat-nhu-cau.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát nhu cầu</a>
+    <a class="nav-item" data-target="gv-completion" data-href="../gv/xet-hoan-thanh.html"><svg class="ic"><use href="#i-check"/></svg>Xét hoàn thành</a>
+    <a class="nav-item" data-target="gv-cost" data-href="../gv/chi-phi-dao-tao.html"><svg class="ic"><use href="#i-money"/></svg>Chi phí đào tạo</a>
+    <div class="side-cap">Chương trình</div>
+    <a class="nav-item" data-target="gv-instructor" data-href="../gv/quan-ly-giang-vien.html"><svg class="ic"><use href="#i-users"/></svg>Quản lý giảng viên</a>
+    <a class="nav-item" data-target="gv-competency" data-href="../gv/khung-nang-luc.html"><svg class="ic"><use href="#i-target"/></svg>Khung năng lực</a>
+    <a class="nav-item" data-target="gv-program" data-href="../gv/chu-de-chuong-trinh.html"><svg class="ic"><use href="#i-book"/></svg>Chủ đề &amp; chương trình</a>
+  </nav>
+  <nav class="side-role" data-role="ad">
+    <div class="side-cap">Quản trị hệ thống</div>
+    <a class="nav-item" data-target="ad-users" data-href="../ad/quan-ly-nguoi-dung.html"><svg class="ic"><use href="#i-users"/></svg>Người dùng<span class="badge2">5k</span></a>
+    <a class="nav-item" data-target="ad-rbac" data-href="../ad/phan-quyen.html"><svg class="ic"><use href="#i-shield"/></svg>Phân quyền (RBAC)</a>
+    <a class="nav-item" data-target="ad-catalog" data-href="../ad/danh-muc-he-thong.html"><svg class="ic"><use href="#i-list"/></svg>Danh mục hệ thống</a>
+    <div class="side-cap">Cấu hình</div>
+    <a class="nav-item" data-target="ad-config" data-href="../ad/thiet-lap-he-thong.html"><svg class="ic"><use href="#i-settings"/></svg>Thiết lập hệ thống</a>
+    <a class="nav-item" data-target="ad-log" data-href="../ad/nhat-ky-he-thong.html"><svg class="ic"><use href="#i-doc"/></svg>Nhật ký (log)</a>
+  </nav>
+  <nav class="side-role" data-role="ld">
+    <div class="side-cap">Báo cáo &amp; phân tích</div>
+    <a class="nav-item" data-target="ld-dash" data-href="../ld/dashboard-lanh-dao.html"><svg class="ic"><use href="#i-chart"/></svg>Dashboard tổng hợp</a>
+    <a class="nav-item" data-target="ld-kpi" data-href="../ld/bao-cao-kpi.html"><svg class="ic"><use href="#i-target"/></svg>KPI đào tạo</a>
+    <a class="nav-item" data-target="ld-unit" data-href="../ld/bao-cao-don-vi.html"><svg class="ic"><use href="#i-users"/></svg>Báo cáo theo đơn vị</a>
+  </nav>
+  <div class="side-foot">Prototype giao diện · v0.2<br>© VBS — TKV 2026</div>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main">
+  <div class="disc-page">
+    <nav class="disc-crumb" aria-label="Đường dẫn trang">
+      <a data-href="../../index.html">Trang chủ</a>
+      <span class="sep" aria-hidden="true">›</span>
+      <span class="cur">Thảo luận và hỏi đáp</span>
+    </nav>
+
+    <header class="disc-header">
+      <div>
+        <h1>Thảo luận và hỏi đáp</h1>
+        <p>Tham gia thảo luận, đặt câu hỏi và nhận phản hồi từ giảng viên và các học viên khác.</p>
+      </div>
+      <button type="button" class="disc-create-btn" id="openCreateModalBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Tạo thảo luận / Đặt câu hỏi
+      </button>
+    </header>
+
+    <!-- Thanh tìm kiếm & Bộ lọc theo khóa học / trạng thái -->
+    <section class="disc-filter-bar" aria-label="Bộ lọc thảo luận và hỏi đáp">
+      <div class="disc-search-group">
+        <div class="disc-search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="discSearchInput" placeholder="Tìm theo tiêu đề, nội dung, giảng viên hoặc đơn vị..." aria-label="Tìm kiếm thảo luận và câu hỏi">
+          <button type="button" class="disc-search-clear" id="discSearchClear" aria-label="Xóa từ khóa tìm kiếm">×</button>
+        </div>
+        <select class="disc-select" id="discCourseFilter" aria-label="Lọc theo khóa học">
+          <option value="all">Tất cả khóa học (3 lớp)</option>
+          <option value="AT-2026-12">AT-2026-12 · An toàn lao động mỏ hầm lò</option>
+          <option value="QT-2026-05">QT-2026-05 · Quản trị sản xuất cấp trung</option>
+          <option value="CDS-2026-03">CDS-2026-03 · Chuyển đổi số TKV</option>
+        </select>
+      </div>
+      <div class="disc-chips" id="discStatusChips" role="tablist" aria-label="Lọc theo loại và trạng thái">
+        <button type="button" class="filter-chip active" data-filter="all">Tất cả <span class="cnt" id="cntAll">0</span></button>
+        <button type="button" class="filter-chip" data-filter="discussion">Thảo luận <span class="cnt" id="cntDisc">0</span></button>
+        <button type="button" class="filter-chip" data-filter="qa">Hỏi đáp <span class="cnt" id="cntQa">0</span></button>
+        <button type="button" class="filter-chip" data-filter="answered">Đã trả lời <span class="cnt" id="cntAns">0</span></button>
+        <button type="button" class="filter-chip" data-filter="unanswered">Chưa trả lời <span class="cnt" id="cntUnans">0</span></button>
+      </div>
+    </section>
+
+    <!-- Nhãn báo đang lọc theo chủ đề nổi bật -->
+    <div class="active-topic-banner" id="activeTopicBanner" role="status">
+      <span>Đang lọc theo chủ đề: <strong id="activeTopicLabel"></strong></span>
+      <button type="button" id="clearTopicBtn">Bỏ lọc chủ đề</button>
+    </div>
+
+    <!-- Bố cục 2 cột theo chuẩn thiết kế ThaoLuanvaHoiDap.png -->
+    <div class="disc-grid">
+      <div class="disc-main-col">
+        <!-- Khối 1: Thảo luận -->
+        <section class="disc-card" id="discussionSection" aria-labelledby="secDiscTitle">
+          <header class="disc-card-head">
+            <div class="disc-card-title-wrap">
+              <span class="disc-sec-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H9l-4.5 3.5V16A2.5 2.5 0 0 1 4 13.5z"/><path d="M8 8.5h8M8 12h5"/></svg>
+              </span>
+              <div>
+                <h2 id="secDiscTitle">Thảo luận</h2>
+                <p>Trao đổi, chia sẻ ý kiến và kinh nghiệm thực tiễn cùng các học viên khác.</p>
+              </div>
+            </div>
+            <button type="button" class="disc-head-link" id="headViewAllDisc">Xem tất cả <span aria-hidden="true">›</span></button>
+          </header>
+          <div class="disc-list" id="discussionList"></div>
+          <footer class="disc-card-foot" id="discussionFoot">
+            <button type="button" class="disc-more-link" id="toggleAllDiscBtn">Xem tất cả thảo luận <span aria-hidden="true">›</span></button>
+          </footer>
+        </section>
+
+        <!-- Khối 2: Hỏi đáp -->
+        <section class="disc-card" id="qaSection" aria-labelledby="secQaTitle">
+          <header class="disc-card-head">
+            <div class="disc-card-title-wrap">
+              <span class="disc-sec-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.5"/><circle cx="12" cy="17" r=".8" fill="currentColor"/></svg>
+              </span>
+              <div>
+                <h2 id="secQaTitle">Hỏi đáp chuyên môn</h2>
+                <p>Đặt câu hỏi theo bài giảng và nhận câu trả lời từ giảng viên phụ trách.</p>
+              </div>
+            </div>
+            <button type="button" class="disc-head-link" id="headViewAllQa">Xem tất cả <span aria-hidden="true">›</span></button>
+          </header>
+          <div class="disc-list" id="qaList"></div>
+          <footer class="disc-card-foot" id="qaFoot">
+            <button type="button" class="disc-more-link" id="toggleAllQaBtn">Xem tất cả câu hỏi <span aria-hidden="true">›</span></button>
+          </footer>
+        </section>
+
+        <!-- Empty State -->
+        <div class="disc-empty" id="discEmptyState">
+          <div class="disc-empty-ic" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8.5 11h5"/></svg>
+          </div>
+          <h3>Không tìm thấy nội dung phù hợp</h3>
+          <p>Không có chủ đề thảo luận hoặc câu hỏi nào khớp với điều kiện tìm kiếm và bộ lọc hiện tại.</p>
+          <div class="disc-empty-actions">
+            <button type="button" class="btn ghost" id="resetFiltersBtn">Xóa bộ lọc</button>
+            <button type="button" class="btn primary" id="emptyCreateBtn">+ Đặt câu hỏi mới</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cột phải: Thông báo mới · Chủ đề nổi bật · Hướng dẫn nhanh -->
+      <aside class="disc-side-col" aria-label="Thông tin hỗ trợ thảo luận">
+        <!-- Thông báo mới -->
+        <section class="side-card" aria-labelledby="sideNotifTitle">
+          <div class="side-card-head">
+            <h2 id="sideNotifTitle">Thông báo mới</h2>
+            <a data-href="thong-bao.html">Xem tất cả</a>
+          </div>
+          <div class="notif-list" id="sideNotifList">
+            <button type="button" class="notif-row" data-jump="d-2">
+              <span class="notif-ic ic-blue" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.4a2.4 2.4 0 0 1 4.6.8c0 1.6-2.3 2-2.3 3.4"/><circle cx="12" cy="17" r=".8" fill="currentColor"/></svg>
+              </span>
+              <span class="notif-body">
+                <span class="notif-txt" style="display:block">Giảng viên đã trả lời thảo luận trong khóa <b>“An toàn lao động mỏ”</b>.</span>
+                <span class="notif-time" style="display:block">30 phút trước · 10/12/2026</span>
+              </span>
+              <span class="notif-dot unread" aria-label="Chưa đọc"></span>
+            </button>
+            <button type="button" class="notif-row" data-nav="khao-sat.html">
+              <span class="notif-ic ic-green" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V5"/><path d="M4 20h16"/><rect x="7.5" y="12" width="2.8" height="5"/><rect x="12.2" y="8.5" width="2.8" height="8.5"/><rect x="16.8" y="6" width="2.8" height="11"/></svg>
+              </span>
+              <span class="notif-body">
+                <span class="notif-txt" style="display:block">Khảo sát sau đào tạo lớp <b>AT-2026-12</b> đã được mở. Vui lòng tham gia.</span>
+                <span class="notif-time" style="display:block">1 giờ trước · 10/12/2026</span>
+              </span>
+              <span class="notif-dot unread" aria-label="Chưa đọc"></span>
+            </button>
+            <button type="button" class="notif-row" data-nav="hoc-bai-giang.html">
+              <span class="notif-ic ic-amber" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H12v16H5.5A2.5 2.5 0 0 0 3 22z"/><path d="M21 6.5A2.5 2.5 0 0 0 18.5 4H12v16h6.5A2.5 2.5 0 0 1 21 22z"/></svg>
+              </span>
+              <span class="notif-body">
+                <span class="notif-txt" style="display:block">Bài học <b>“Pháp luật về an toàn vệ sinh lao động”</b> sắp đến hạn hoàn thành.</span>
+                <span class="notif-time" style="display:block">2 giờ trước · 10/12/2026</span>
+              </span>
+              <span class="notif-dot unread" aria-label="Chưa đọc"></span>
+            </button>
+            <button type="button" class="notif-row" data-nav="lich-hoc-thi.html">
+              <span class="notif-ic ic-purple" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg>
+              </span>
+              <span class="notif-body">
+                <span class="notif-txt" style="display:block">Lịch học &amp; ca thi tuần tới đã được cập nhật. Xem chi tiết lịch học.</span>
+                <span class="notif-time" style="display:block">09/12/2026</span>
+              </span>
+              <span class="notif-dot" aria-label="Đã đọc"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Chủ đề nổi bật -->
+        <section class="side-card" aria-labelledby="sideTopicsTitle">
+          <div class="side-card-head">
+            <h2 id="sideTopicsTitle">Chủ đề nổi bật</h2>
+            <button type="button" id="sideResetTopicBtn" style="display:none">Xem tất cả</button>
+          </div>
+          <div class="topic-list" id="featuredTopicList"></div>
+        </section>
+
+        <!-- Hướng dẫn nhanh -->
+        <section class="side-card" aria-labelledby="sideGuideTitle">
+          <div class="side-card-head">
+            <h2 id="sideGuideTitle">Hướng dẫn nhanh</h2>
+          </div>
+          <div class="guide-list" id="quickGuideList">
+            <div class="guide-item">
+              <button type="button" class="guide-btn" aria-expanded="false">
+                <svg class="guide-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/></svg>
+                <span>Cách tạo thảo luận mới</span>
+                <span class="guide-chev" aria-hidden="true">›</span>
+              </button>
+              <div class="guide-panel">Nhấn nút <b>Tạo thảo luận / Đặt câu hỏi</b> ở góc phải phía trên, chọn đúng lớp học đang theo học và gắn chủ đề để đồng nghiệp cùng đơn vị dễ tra cứu.</div>
+            </div>
+            <div class="guide-item">
+              <button type="button" class="guide-btn" aria-expanded="false">
+                <svg class="guide-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/></svg>
+                <span>Cách đặt câu hỏi hiệu quả</span>
+                <span class="guide-chev" aria-hidden="true">›</span>
+              </button>
+              <div class="guide-panel">Ghi rõ số chương/bài giảng hoặc tình huống thực tế tại khai trường, phân xưởng kèm thông số cụ thể để giảng viên VBS giải đáp chính xác nhất.</div>
+            </div>
+            <div class="guide-item">
+              <button type="button" class="guide-btn" aria-expanded="false">
+                <svg class="guide-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/></svg>
+                <span>Quy tắc ứng xử khi tham gia</span>
+                <span class="guide-chev" aria-hidden="true">›</span>
+              </button>
+              <div class="guide-panel">Sử dụng ngôn ngữ chuẩn mực văn hóa doanh nghiệp TKV; tuyệt đối không đăng tải tài liệu mật nội bộ hoặc dữ liệu ngoài phạm vi đào tạo (ATTT cấp độ 2).</div>
+            </div>
+            <div class="guide-item">
+              <button type="button" class="guide-btn" aria-expanded="false">
+                <svg class="guide-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/></svg>
+                <span>Thời gian phản hồi câu hỏi</span>
+                <span class="guide-chev" aria-hidden="true">›</span>
+              </button>
+              <div class="guide-panel">Câu hỏi chuyên môn được giảng viên phụ trách lớp phản hồi trong vòng <b>24 giờ làm việc</b>; câu trả lời chính thức sẽ gắn nhãn <b>Giảng viên</b> nổi bật.</div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<!-- ===== MODAL TẠO THẢO LUẬN / ĐẶT CÂU HỎI ===== -->
+<div class="disc-modal-backdrop" id="createModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="createModalTitle" aria-hidden="true">
+  <div class="disc-modal">
+    <header class="disc-modal-head">
+      <h2 id="createModalTitle">Tạo thảo luận / Đặt câu hỏi mới</h2>
+      <button type="button" class="disc-modal-close" id="closeCreateModalBtn" aria-label="Đóng hộp thoại">×</button>
+    </header>
+    <form id="createPostForm" novalidate>
+      <div class="disc-modal-body">
+        <div class="form-field">
+          <label>Loại bài đăng<span class="req">*</span></label>
+          <div class="type-switch-grid" id="postTypeGrid">
+            <label class="type-card selected">
+              <input type="radio" name="postType" value="discussion" checked>
+              <div>
+                <strong>Thảo luận chung</strong>
+                <small>Chia sẻ kinh nghiệm, trao đổi cùng học viên</small>
+              </div>
+            </label>
+            <label class="type-card">
+              <input type="radio" name="postType" value="qa">
+              <div>
+                <strong>Hỏi đáp giảng viên</strong>
+                <small>Gửi câu hỏi chuyên môn chờ giảng viên giải đáp</small>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="postCourseSelect">Lớp / Khóa học<span class="req">*</span></label>
+            <select class="form-select" id="postCourseSelect">
+              <option value="AT-2026-12">AT-2026-12 · An toàn lao động mỏ hầm lò</option>
+              <option value="QT-2026-05">QT-2026-05 · Quản trị sản xuất cấp trung</option>
+              <option value="CDS-2026-03">CDS-2026-03 · Chuyển đổi số TKV</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="postTopicSelect">Chủ đề chuyên môn<span class="req">*</span></label>
+            <select class="form-select" id="postTopicSelect">
+              <option value="Thông gió &amp; Kiểm soát khí mỏ">Thông gió &amp; Kiểm soát khí mỏ</option>
+              <option value="Quản lý 5S &amp; Năng suất phân xưởng">Quản lý 5S &amp; Năng suất phân xưởng</option>
+              <option value="Quy chuẩn an toàn hầm lò 2026">Quy chuẩn an toàn hầm lò 2026</option>
+              <option value="Định mức chi phí &amp; Quản trị sản xuất">Định mức chi phí &amp; Quản trị sản xuất</option>
+              <option value="Chuyển đổi số &amp; Tự động hóa mỏ">Chuyển đổi số &amp; Tự động hóa mỏ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field" id="fieldTitle">
+          <label for="postTitleInput">Tiêu đề thảo luận / câu hỏi<span class="req">*</span></label>
+          <input type="text" class="form-input" id="postTitleInput" maxlength="160" placeholder="Ví dụ: Quy trình kiểm tra nồng độ khí CH4 trước khi nổ mìn gương lò...">
+          <div class="form-error">Vui lòng nhập tiêu đề tối thiểu 10 ký tự để nêu rõ vấn đề.</div>
+        </div>
+
+        <div class="form-field" id="fieldContent">
+          <label for="postContentInput">Nội dung chi tiết<span class="req">*</span></label>
+          <textarea class="form-textarea" id="postContentInput" maxlength="1200" placeholder="Mô tả cụ thể nội dung bài giảng liên quan, tình huống thực tế tại đơn vị hoặc câu hỏi cần giảng viên giải đáp..."></textarea>
+          <div class="form-error">Vui lòng nhập nội dung chi tiết tối thiểu 15 ký tự.</div>
+        </div>
+      </div>
+      <footer class="disc-modal-foot">
+        <button type="button" class="btn ghost" id="cancelCreateModalBtn">Hủy bỏ</button>
+        <button type="submit" class="btn primary">Đăng bài ngay</button>
+      </footer>
+    </form>
+  </div>
+</div>
+
+<!-- Toast phản hồi -->
+<div class="vbs-toast" id="vbsToast" role="status" aria-live="polite">
+  <span class="toast-ok" aria-hidden="true">✓</span>
+  <span id="vbsToastText">Đã cập nhật thành công.</span>
+</div>
+
+<script src="../../js/app.js"></script>
+<script>
+(() => {
+  const COURSES = {
+    'AT-2026-12': 'AT-2026-12 · An toàn lao động mỏ',
+    'QT-2026-05': 'QT-2026-05 · Quản trị cấp trung',
+    'CDS-2026-03': 'CDS-2026-03 · Chuyển đổi số TKV'
+  };
+
+  const FEATURED_TOPICS = [
+    { name: 'Quy chuẩn an toàn hầm lò 2026', hot: true },
+    { name: 'Thông gió & Kiểm soát khí mỏ', hot: true },
+    { name: 'Quản lý 5S & Năng suất phân xưởng', hot: false },
+    { name: 'Định mức chi phí & Quản trị sản xuất', hot: false },
+    { name: 'Chuyển đổi số & Tự động hóa mỏ', hot: false }
+  ];
+
+  const posts = [
+    {
+      id: 'd-1',
+      type: 'discussion',
+      title: 'Chia sẻ kinh nghiệm áp dụng 5S tại phân xưởng cơ điện mỏ',
+      author: 'Nguyễn Thị Hương',
+      unit: 'Công ty Than Hà Lầm',
+      initials: 'NH',
+      avatarTone: 'av-brand',
+      timeAgo: '2 giờ trước',
+      date: '10/12/2026',
+      course: 'QT-2026-05',
+      topic: 'Quản lý 5S & Năng suất phân xưởng',
+      excerpt: 'Mình xin chia sẻ một số kinh nghiệm thực tế khi triển khai 5S tại xưởng sửa chữa thiết bị cơ điện của đơn vị. Hy vọng sẽ hữu ích với anh chị em các đơn vị thành viên.',
+      likes: 24,
+      liked: false,
+      answered: true,
+      expanded: false,
+      replies: [
+        {
+          author: 'PGS.TS. Nguyễn Hoàng',
+          initials: 'NH',
+          isLecturer: true,
+          time: '10/12/2026 · 09:40',
+          text: 'Cảm ơn chị Hương đã chia sẻ thực tiễn rất sát tại Than Hà Lầm. Việc chuẩn hóa bảng treo dụng cụ phòng nổ và đánh dấu luồng di chuyển thiết bị theo chuẩn 5S giúp giảm tới 25% thời gian tìm kiếm vật tư trong ca sửa chữa.'
+        },
+        {
+          author: 'Lê Văn Tùng · Công ty Than Núi Béo',
+          initials: 'LT',
+          isLecturer: false,
+          time: '10/12/2026 · 10:15',
+          text: 'Đơn vị mình cũng đang áp dụng 5S cho trạm biến áp mặt bằng, rất mong được tham khảo biểu mẫu chấm điểm định kỳ hàng tuần của bên chị.'
+        }
+      ]
+    },
+    {
+      id: 'd-2',
+      type: 'discussion',
+      title: 'Giải pháp giảm thiểu rủi ro tai nạn lao động trong khai thác hầm lò',
+      author: 'Trần Văn Minh',
+      unit: 'Công ty Than Dương Huy',
+      initials: 'TM',
+      avatarTone: 'av-slate',
+      timeAgo: '5 giờ trước',
+      date: '10/12/2026',
+      course: 'AT-2026-12',
+      topic: 'Quy chuẩn an toàn hầm lò 2026',
+      excerpt: 'Theo mọi người, đâu là những yếu tố quan trọng nhất để kiểm soát khí mỏ và giảm thiểu rủi ro tai nạn lao động trong môi trường sản xuất lò chợ?',
+      likes: 16,
+      liked: false,
+      answered: true,
+      expanded: false,
+      replies: [
+        {
+          author: 'TS. Trần Minh',
+          initials: 'TM',
+          isLecturer: true,
+          time: '10/12/2026 · 11:05',
+          text: 'Trong khai thác hầm lò TKV, 3 chốt chặn cốt lõi là: (1) Tuân thủ nghiêm quy trình đo khí CH4/CO đầu ca và liên động trạm quạt; (2) Kiểm tra vì chống thủy lực đúng hộ chiếu chống giữ; (3) Huấn luyện tự cứu và sử dụng bình tự cứu cá nhân thành thạo 100%.'
+        },
+        {
+          author: 'Phạm Quốc Bảo · Công ty Than Vàng Danh',
+          initials: 'PB',
+          isLecturer: false,
+          time: '10/12/2026 · 11:30',
+          text: 'Tại đơn vị em, việc nhật lệnh an toàn đầu ca kết hợp kiểm tra nhanh 3 phút giúp anh em công nhân chủ động nhận diện nguy cơ tụt lở gương lò rất tốt.'
+        }
+      ]
+    },
+    {
+      id: 'd-3',
+      type: 'discussion',
+      title: 'Quy định mới về huấn luyện an toàn vệ sinh lao động định kỳ năm 2026',
+      author: 'Phạm Thị Lan',
+      unit: 'Công ty Than Mạo Khê',
+      initials: 'PL',
+      avatarTone: 'av-plum',
+      timeAgo: '1 ngày trước',
+      date: '09/12/2026',
+      course: 'AT-2026-12',
+      topic: 'Quy chuẩn an toàn hầm lò 2026',
+      excerpt: 'Mình vừa đọc tài liệu cập nhật về quy định huấn luyện an toàn lao động nhóm 1–6 và thời hạn hiệu lực chứng chỉ 24 tháng, có một số điểm đáng chú ý cần lưu ý.',
+      likes: 18,
+      liked: false,
+      answered: false,
+      expanded: false,
+      replies: [
+        {
+          author: 'Hoàng Văn Em · Công ty Than Hạ Long',
+          initials: 'HE',
+          isLecturer: false,
+          time: '09/12/2026 · 16:20',
+          text: 'Cảm ơn chị Lan đã tổng hợp, hệ thống E-Learning VBS hiện cũng tự động nhắc tái sát hạch trước 30 ngày khi chứng chỉ sắp hết hạn.'
+        }
+      ]
+    },
+    {
+      id: 'd-4',
+      type: 'discussion',
+      title: 'Ứng dụng bảng điều hành số giám sát thiết bị trạm quạt gió chính',
+      author: 'Đỗ Quang Huy',
+      unit: 'Công ty Than Vàng Danh',
+      initials: 'ĐH',
+      avatarTone: 'av-teal',
+      timeAgo: '2 ngày trước',
+      date: '08/12/2026',
+      course: 'CDS-2026-03',
+      topic: 'Chuyển đổi số & Tự động hóa mỏ',
+      excerpt: 'Chia sẻ thực tế kết nối dữ liệu PLC trạm quạt gió và trạm bơm thoát nước hầm lò lên trung tâm điều hành tập trung giúp giảm nhân lực trực ca.',
+      likes: 14,
+      liked: false,
+      answered: true,
+      expanded: false,
+      replies: [
+        {
+          author: 'ThS. Lê Quang Hải',
+          initials: 'LH',
+          isLecturer: true,
+          time: '08/12/2026 · 15:10',
+          text: 'Mô hình kết nối SCADA tập trung tại Than Vàng Danh là ví dụ điển hình trong Chuyên đề 3 của khóa Chuyển đổi số TKV. Anh Huy lưu ý bổ sung thêm phân vùng mạng OT/IT theo chuẩn ATTT cấp độ 2 nhé.'
+        }
+      ]
+    },
+    {
+      id: 'q-1',
+      type: 'qa',
+      title: 'Công thức tính lưu lượng gió tối thiểu và hệ số dự phòng trong lò chợ là gì ạ?',
+      author: 'Phạm Thị Lan',
+      unit: 'Công ty Than Mạo Khê',
+      initials: '?',
+      avatarTone: 'av-qmark',
+      timeAgo: '2 giờ trước',
+      date: '10/12/2026',
+      course: 'AT-2026-12',
+      topic: 'Thông gió & Kiểm soát khí mỏ',
+      excerpt: 'Cho em hỏi ở Chuyên đề 2 Bài 6, lưu lượng gió tối thiểu cấp cho gương lò chợ tính theo số người làm việc lớn nhất trong một ca và hệ số dự phòng k tra ở bảng nào ạ?',
+      likes: 5,
+      liked: false,
+      answered: false,
+      expanded: false,
+      replies: []
+    },
+    {
+      id: 'q-2',
+      type: 'qa',
+      title: 'Phân biệt giữa chi phí cố định và chi phí biến đổi trong định mức giá thành tấn than',
+      author: 'Nguyễn Tuấn Anh',
+      unit: 'Công ty Than Hà Lầm',
+      initials: 'NT',
+      avatarTone: 'av-teal',
+      timeAgo: '1 ngày trước',
+      date: '09/12/2026',
+      course: 'QT-2026-05',
+      topic: 'Định mức chi phí & Quản trị sản xuất',
+      excerpt: 'Thầy cho em hỏi khoản mục khấu hao thiết bị cơ giới hóa và điện năng thông gió mỏ được hạch toán vào nhóm chi phí cố định hay chi phí biến đổi tại công trường?',
+      likes: 11,
+      liked: false,
+      answered: true,
+      expanded: false,
+      replies: [
+        {
+          author: 'PGS.TS. Nguyễn Hoàng',
+          initials: 'NH',
+          isLecturer: true,
+          time: '09/12/2026 · 14:25',
+          text: 'Chào anh Tuấn Anh: Khấu hao giàn chống cơ giới hóa theo thời gian và điện năng duy trì thông gió/thoát nước cơ bản thuộc nhóm Chi phí cố định; còn vật tư gỗ/thép chống lò, thuốc nổ và điện năng khai thác tăng theo sản lượng tấn than thuộc nhóm Chi phí biến đổi (xem Bảng 4.2 Tài liệu bài giảng).'
+        }
+      ]
+    },
+    {
+      id: 'q-3',
+      type: 'qa',
+      title: 'Phương pháp khấu hao tài sản cố định theo đường thẳng áp dụng cho thiết bị mỏ thế nào?',
+      author: 'Lê Hoàng',
+      unit: 'Công ty Than Núi Béo',
+      initials: 'LH',
+      avatarTone: 'av-plum',
+      timeAgo: '2 ngày trước',
+      date: '08/12/2026',
+      course: 'QT-2026-05',
+      topic: 'Định mức chi phí & Quản trị sản xuất',
+      excerpt: 'Em muốn hỏi cách xác định thời gian trích khấu hao khung đối với máy khấu than và băng tải phòng nổ trong điều kiện hầm lò sâu.',
+      likes: 8,
+      liked: false,
+      answered: true,
+      expanded: false,
+      replies: [
+        {
+          author: 'PGS.TS. Nguyễn Hoàng',
+          initials: 'NH',
+          isLecturer: true,
+          time: '08/12/2026 · 17:00',
+          text: 'Mức trích khấu hao trung bình hàng năm = Nguyên giá TSCĐ / Thời gian trích khấu hao theo khung Thông tư 45 và quy chế quản lý tài sản của TKV. Với thiết bị hầm lò làm việc liên tục 3 ca, đơn vị được áp dụng hệ số điều chỉnh theo quy định hiện hành của Tập đoàn.'
+        }
+      ]
+    },
+    {
+      id: 'q-4',
+      type: 'qa',
+      title: 'Tại sao cần lập báo cáo dòng tiền theo kỳ kế hoạch khoán chi phí phân xưởng?',
+      author: 'Trần Văn Bình',
+      unit: 'Công ty Than Dương Huy',
+      initials: 'TV',
+      avatarTone: 'av-amber',
+      timeAgo: '3 ngày trước',
+      date: '07/12/2026',
+      course: 'QT-2026-05',
+      topic: 'Định mức chi phí & Quản trị sản xuất',
+      excerpt: 'Nhờ giảng viên giải thích rõ hơn mối liên hệ giữa báo cáo lợi nhuận kế toán và báo cáo dòng tiền thực tế trong quản trị ngân sách đào tạo & sản xuất.',
+      likes: 6,
+      liked: false,
+      answered: true,
+      expanded: false,
+      replies: [
+        {
+          author: 'PGS.TS. Nguyễn Hoàng',
+          initials: 'NH',
+          isLecturer: true,
+          time: '07/12/2026 · 16:40',
+          text: 'Báo cáo dòng tiền giúp Quản đốc và CBQL kiểm soát khả năng thanh toán vật tư, lương thưởng và tiến độ giải ngân thực tế từng quý, tránh tình trạng có chênh lệch tiết kiệm trên sổ sách nhưng thiếu hụt nguồn chi trả đúng hạn.'
+        }
+      ]
+    },
+    {
+      id: 'q-5',
+      type: 'qa',
+      title: 'Ngưỡng cắt điện tự động của đầu đo khí mê-tan (CH4) tại gương lò chợ là bao nhiêu?',
+      author: 'Hoàng Văn Em',
+      unit: 'Công ty Than Hạ Long',
+      initials: 'HE',
+      avatarTone: 'av-brand',
+      timeAgo: '4 ngày trước',
+      date: '06/12/2026',
+      course: 'CDS-2026-03',
+      topic: 'Thông gió & Kiểm soát khí mỏ',
+      excerpt: 'Khi cấu hình cảnh báo trên phần mềm giám sát khí tập trung, ngưỡng cảnh báo sớm và ngưỡng cắt điện liên động được đặt ở mức bao nhiêu % CH4 ạ?',
+      likes: 15,
+      liked: false,
+      answered: true,
+      expanded: false,
+      replies: [
+        {
+          author: 'TS. Trần Minh',
+          initials: 'TM',
+          isLecturer: true,
+          time: '06/12/2026 · 10:20',
+          text: 'Theo QCVN 01:2011/BCT về an toàn trong khai thác than hầm lò, tại luồng gió thải gương lò chợ: ngưỡng cảnh báo và ngừng nổ mìn/cắt điện thiết bị phải đặt nghiêm ngặt khi nồng độ CH4 đạt ≥ 1,0%.'
+        }
+      ]
+    }
+  ];
+
+  let state = {
+    query: '',
+    course: 'all',
+    statusFilter: 'all',
+    topic: '',
+    showAllDisc: false,
+    showAllQa: false
+  };
+
+  const escapeHtml = (str) => String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  const normVi = (str) => String(str || '').toLocaleLowerCase('vi').trim();
+
+  let toastTimer = null;
+  const showToast = (msg) => {
+    const toast = document.getElementById('vbsToast');
+    document.getElementById('vbsToastText').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3600);
+  };
+
+  const matchesPost = (post, ignoreStatus = false) => {
+    if (state.course !== 'all' && post.course !== state.course) return false;
+    if (state.topic && post.topic !== state.topic) return false;
+    if (state.query) {
+      const q = normVi(state.query);
+      const haystack = normVi([
+        post.title,
+        post.excerpt,
+        post.author,
+        post.unit,
+        post.topic,
+        COURSES[post.course] || '',
+        ...post.replies.map((r) => `${r.author} ${r.text}`)
+      ].join(' '));
+      if (!haystack.includes(q)) return false;
+    }
+    if (!ignoreStatus) {
+      if (state.statusFilter === 'discussion' && post.type !== 'discussion') return false;
+      if (state.statusFilter === 'qa' && post.type !== 'qa') return false;
+      if (state.statusFilter === 'answered' && !post.answered) return false;
+      if (state.statusFilter === 'unanswered' && post.answered) return false;
+    }
+    return true;
+  };
+
+  const renderPostItem = (post) => {
+    const replyCount = post.replies.length;
+    const isQa = post.type === 'qa';
+    const statusBadge = isQa
+      ? `<span class="qa-status ${post.answered ? 'answered' : 'pending'}">${post.answered ? 'Đã trả lời' : 'Chưa trả lời'}</span>`
+      : '';
+
+    const repliesHtml = post.replies.length
+      ? post.replies.map((rep) => `
+          <div class="reply-item ${rep.isLecturer ? 'lecturer' : ''}">
+            <div class="reply-head">
+              <span class="reply-av">${escapeHtml(rep.initials)}</span>
+              <span class="reply-author">${escapeHtml(rep.author)}</span>
+              ${rep.isLecturer ? '<span class="lecturer-badge">Giảng viên</span><span class="verified-tag">Phản hồi chuyên môn</span>' : ''}
+              <span class="reply-time">${escapeHtml(rep.time)}</span>
+            </div>
+            <div class="reply-text">${escapeHtml(rep.text)}</div>
+          </div>
+        `).join('')
+      : `<div style="font-size:13px;color:var(--muted);padding:6px 2px">Chưa có phản hồi nào. Hãy là người đầu tiên chia sẻ ý kiến hoặc giải đáp!</div>`;
+
+    return `
+      <article class="disc-item ${post.isNew ? 'is-new' : ''}" data-id="${post.id}">
+        <div class="disc-row-top">
+          <div class="disc-av ${post.avatarTone}" aria-hidden="true">${escapeHtml(post.initials)}</div>
+          <div class="disc-content">
+            <button type="button" class="disc-title-btn" data-action="toggle-thread" aria-expanded="${post.expanded}">${escapeHtml(post.title)}</button>
+            <div class="disc-meta">
+              <span class="author">${escapeHtml(post.author)}</span>
+              <span class="dot-sep">·</span>
+              <span>${escapeHtml(post.timeAgo)} (${escapeHtml(post.date)})</span>
+              <span class="dot-sep">·</span>
+              <span class="disc-course-tag">${escapeHtml(COURSES[post.course] || post.course)}</span>
+            </div>
+            ${!isQa ? `<p class="disc-excerpt">${escapeHtml(post.excerpt)}</p>` : ''}
+          </div>
+          <div class="disc-actions">
+            ${statusBadge}
+            <button type="button" class="act-btn ${post.liked ? 'liked' : ''}" data-action="like" aria-pressed="${post.liked}" aria-label="Thích bài viết (${post.likes})">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+              <span>${post.likes}</span>
+            </button>
+            <button type="button" class="act-btn ${post.expanded ? 'active-thread' : ''}" data-action="toggle-thread" aria-expanded="${post.expanded}" aria-label="Xem và gửi phản hồi (${replyCount})">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+              <span>${replyCount}</span>
+            </button>
+            <button type="button" class="act-btn icon-only" data-action="toggle-thread" aria-label="Mở chi tiết thảo luận">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="disc-thread ${post.expanded ? 'open' : ''}">
+          ${isQa ? `<div class="disc-full-question"><b>Nội dung câu hỏi:</b> ${escapeHtml(post.excerpt)}</div>` : ''}
+          <div class="reply-list">${repliesHtml}</div>
+          <form class="reply-form" data-action="reply-form">
+            <input type="text" name="replyText" placeholder="Nhập phản hồi hoặc ý kiến trao đổi của bạn..." aria-label="Nhập nội dung phản hồi">
+            <button type="submit" class="reply-submit-btn">Gửi phản hồi</button>
+          </form>
+        </div>
+      </article>
+    `;
+  };
+
+  const renderTopics = () => {
+    const container = document.getElementById('featuredTopicList');
+    const resetBtn = document.getElementById('sideResetTopicBtn');
+    const banner = document.getElementById('activeTopicBanner');
+    resetBtn.style.display = state.topic ? 'inline-block' : 'none';
+    if (state.topic) {
+      banner.classList.add('show');
+      document.getElementById('activeTopicLabel').textContent = state.topic;
+    } else {
+      banner.classList.remove('show');
+    }
+
+    container.innerHTML = FEATURED_TOPICS.map((t) => {
+      const count = posts.filter((p) => p.topic === t.name).length;
+      const isActive = state.topic === t.name;
+      return `
+        <button type="button" class="topic-pill-btn ${isActive ? 'active' : ''}" data-topic="${escapeHtml(t.name)}">
+          <span class="topic-name">
+            <span># ${escapeHtml(t.name)}</span>
+            ${t.hot ? '<span class="topic-hot">Nổi bật</span>' : ''}
+          </span>
+          <span class="topic-count">${count}</span>
+        </button>
+      `;
+    }).join('');
+  };
+
+  const updateCounts = () => {
+    const baseMatched = posts.filter((p) => matchesPost(p, true));
+    document.getElementById('cntAll').textContent = baseMatched.length;
+    document.getElementById('cntDisc').textContent = baseMatched.filter((p) => p.type === 'discussion').length;
+    document.getElementById('cntQa').textContent = baseMatched.filter((p) => p.type === 'qa').length;
+    document.getElementById('cntAns').textContent = baseMatched.filter((p) => p.answered).length;
+    document.getElementById('cntUnans').textContent = baseMatched.filter((p) => !p.answered).length;
+  };
+
+  const renderAll = () => {
+    updateCounts();
+    renderTopics();
+
+    const matched = posts.filter((p) => matchesPost(p, false));
+    const discPosts = matched.filter((p) => p.type === 'discussion');
+    const qaPosts = matched.filter((p) => p.type === 'qa');
+
+    const discSection = document.getElementById('discussionSection');
+    const qaSection = document.getElementById('qaSection');
+    const emptyState = document.getElementById('discEmptyState');
+
+    const isFiltering = Boolean(state.query || state.course !== 'all' || state.topic || state.statusFilter !== 'all');
+
+    if (discPosts.length === 0 && qaPosts.length === 0) {
+      discSection.style.display = 'none';
+      qaSection.style.display = 'none';
+      emptyState.classList.add('show');
+      return;
+    }
+
+    emptyState.classList.remove('show');
+
+    // Render Thảo luận
+    if (discPosts.length > 0 && state.statusFilter !== 'qa') {
+      discSection.style.display = 'block';
+      const limitDisc = (state.showAllDisc || isFiltering) ? discPosts.length : 3;
+      const visibleDisc = discPosts.slice(0, limitDisc);
+      document.getElementById('discussionList').innerHTML = visibleDisc.map(renderPostItem).join('');
+      const discFoot = document.getElementById('discussionFoot');
+      const discBtn = document.getElementById('toggleAllDiscBtn');
+      if (discPosts.length > 3 && !isFiltering) {
+        discFoot.style.display = 'flex';
+        discBtn.innerHTML = state.showAllDisc
+          ? 'Thu gọn thảo luận <span aria-hidden="true">‹</span>'
+          : `Xem tất cả thảo luận (${discPosts.length}) <span aria-hidden="true">›</span>`;
+      } else {
+        discFoot.style.display = 'flex';
+        discBtn.innerHTML = state.showAllDisc
+          ? 'Thu gọn thảo luận <span aria-hidden="true">‹</span>'
+          : 'Xem tất cả thảo luận <span aria-hidden="true">›</span>';
+      }
+    } else {
+      discSection.style.display = 'none';
+    }
+
+    // Render Hỏi đáp
+    if (qaPosts.length > 0 && state.statusFilter !== 'discussion') {
+      qaSection.style.display = 'block';
+      const limitQa = (state.showAllQa || isFiltering) ? qaPosts.length : 4;
+      const visibleQa = qaPosts.slice(0, limitQa);
+      document.getElementById('qaList').innerHTML = visibleQa.map(renderPostItem).join('');
+      const qaFoot = document.getElementById('qaFoot');
+      const qaBtn = document.getElementById('toggleAllQaBtn');
+      if (qaPosts.length > 4 && !isFiltering) {
+        qaFoot.style.display = 'flex';
+        qaBtn.innerHTML = state.showAllQa
+          ? 'Thu gọn câu hỏi <span aria-hidden="true">‹</span>'
+          : `Xem tất cả câu hỏi (${qaPosts.length}) <span aria-hidden="true">›</span>`;
+      } else {
+        qaFoot.style.display = 'flex';
+        qaBtn.innerHTML = state.showAllQa
+          ? 'Thu gọn câu hỏi <span aria-hidden="true">‹</span>'
+          : 'Xem tất cả câu hỏi <span aria-hidden="true">›</span>';
+      }
+    } else {
+      qaSection.style.display = 'none';
+    }
+  };
+
+  // Event Delegation cho Thích, Mở phản hồi và Gửi bình luận trả lời
+  const handleListInteraction = (event) => {
+    const itemEl = event.target.closest('.disc-item');
+    if (!itemEl) return;
+    const post = posts.find((p) => p.id === itemEl.dataset.id);
+    if (!post) return;
+
+    const btn = event.target.closest('[data-action]');
+    if (!btn) return;
+
+    if (btn.dataset.action === 'like') {
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      post.isNew = false;
+      renderAll();
+    } else if (btn.dataset.action === 'toggle-thread') {
+      post.expanded = !post.expanded;
+      post.isNew = false;
+      renderAll();
+      if (post.expanded) {
+        const input = document.querySelector(`.disc-item[data-id="${post.id}"] .reply-form input`);
+        input?.focus();
+      }
+    }
+  };
+
+  const handleReplySubmit = (event) => {
+    const form = event.target.closest('.reply-form');
+    if (!form) return;
+    event.preventDefault();
+    const itemEl = form.closest('.disc-item');
+    const post = posts.find((p) => p.id === itemEl?.dataset.id);
+    if (!post) return;
+
+    const input = form.querySelector('input[name="replyText"]');
+    const content = (input?.value || '').trim();
+    if (!content) {
+      input?.focus();
+      showToast('Vui lòng nhập nội dung phản hồi trước khi gửi.');
+      return;
+    }
+
+    post.replies.push({
+      author: 'Nguyễn Văn An · Học viên (Bạn)',
+      initials: 'NA',
+      isLecturer: false,
+      time: '10/12/2026 · Vừa xong',
+      text: content
+    });
+    post.expanded = true;
+    post.isNew = false;
+    renderAll();
+    showToast('Đã gửi bình luận phản hồi của bạn.');
+  };
+
+  ['discussionList', 'qaList'].forEach((id) => {
+    const el = document.getElementById(id);
+    el.addEventListener('click', handleListInteraction);
+    el.addEventListener('submit', handleReplySubmit);
+  });
+
+  // Tìm kiếm tiếng Việt (.toLocaleLowerCase('vi'))
+  const searchInput = document.getElementById('discSearchInput');
+  const topbarSearch = document.getElementById('topbarSearchInput');
+  const clearSearchBtn = document.getElementById('discSearchClear');
+
+  const syncSearch = (val) => {
+    state.query = val;
+    if (searchInput.value !== val) searchInput.value = val;
+    clearSearchBtn.classList.toggle('show', Boolean(val.trim()));
+    renderAll();
+  };
+
+  searchInput.addEventListener('input', (e) => syncSearch(e.target.value));
+  topbarSearch?.addEventListener('input', (e) => syncSearch(e.target.value));
+  clearSearchBtn.addEventListener('click', () => {
+    syncSearch('');
+    searchInput.focus();
+  });
+
+  // Lọc theo khóa học
+  document.getElementById('discCourseFilter').addEventListener('change', (e) => {
+    state.course = e.target.value;
+    renderAll();
+  });
+
+  // Lọc theo trạng thái / loại
+  document.getElementById('discStatusChips').addEventListener('click', (e) => {
+    const chip = e.target.closest('.filter-chip');
+    if (!chip) return;
+    state.statusFilter = chip.dataset.filter;
+    document.querySelectorAll('#discStatusChips .filter-chip').forEach((c) => c.classList.toggle('active', c === chip));
+    renderAll();
+  });
+
+  // Lọc theo Chủ đề nổi bật
+  document.getElementById('featuredTopicList').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-topic]');
+    if (!btn) return;
+    const chosen = btn.dataset.topic;
+    state.topic = state.topic === chosen ? '' : chosen;
+    renderAll();
+  });
+
+  const clearTopic = () => {
+    state.topic = '';
+    renderAll();
+  };
+  document.getElementById('clearTopicBtn').addEventListener('click', clearTopic);
+  document.getElementById('sideResetTopicBtn').addEventListener('click', clearTopic);
+
+  // Nút Xem tất cả thảo luận / câu hỏi
+  const toggleAllDisc = () => { state.showAllDisc = !state.showAllDisc; renderAll(); };
+  const toggleAllQa = () => { state.showAllQa = !state.showAllQa; renderAll(); };
+  document.getElementById('toggleAllDiscBtn').addEventListener('click', toggleAllDisc);
+  document.getElementById('headViewAllDisc').addEventListener('click', toggleAllDisc);
+  document.getElementById('toggleAllQaBtn').addEventListener('click', toggleAllQa);
+  document.getElementById('headViewAllQa').addEventListener('click', toggleAllQa);
+
+  // Xóa toàn bộ bộ lọc
+  document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+    state = { query: '', course: 'all', statusFilter: 'all', topic: '', showAllDisc: false, showAllQa: false };
+    searchInput.value = '';
+    if (topbarSearch) topbarSearch.value = '';
+    clearSearchBtn.classList.remove('show');
+    document.getElementById('discCourseFilter').value = 'all';
+    document.querySelectorAll('#discStatusChips .filter-chip').forEach((c) => c.classList.toggle('active', c.dataset.filter === 'all'));
+    renderAll();
+  });
+
+  // Tương tác Thông báo mới & Hướng dẫn nhanh cột phải
+  document.getElementById('sideNotifList').addEventListener('click', (e) => {
+    const row = e.target.closest('.notif-row');
+    if (!row) return;
+    row.querySelector('.notif-dot')?.classList.remove('unread');
+    if (row.dataset.nav) {
+      window.location.href = row.dataset.nav;
+      return;
+    }
+    if (row.dataset.jump) {
+      const target = posts.find((p) => p.id === row.dataset.jump);
+      if (target) {
+        target.expanded = true;
+        renderAll();
+        document.querySelector(`.disc-item[data-id="${target.id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  });
+
+  document.getElementById('quickGuideList').addEventListener('click', (e) => {
+    const btn = e.target.closest('.guide-btn');
+    if (!btn) return;
+    const item = btn.closest('.guide-item');
+    const isOpen = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  // Modal Tạo thảo luận / Đặt câu hỏi mới
+  const modalBackdrop = document.getElementById('createModalBackdrop');
+  const postForm = document.getElementById('createPostForm');
+  const titleInput = document.getElementById('postTitleInput');
+  const contentInput = document.getElementById('postContentInput');
+
+  const openModal = (defaultType = 'discussion') => {
+    modalBackdrop.classList.add('open');
+    modalBackdrop.setAttribute('aria-hidden', 'false');
+    document.querySelectorAll('#postTypeGrid input[name="postType"]').forEach((radio) => {
+      radio.checked = radio.value === defaultType;
+      radio.closest('.type-card').classList.toggle('selected', radio.checked);
+    });
+    document.getElementById('fieldTitle').classList.remove('invalid');
+    document.getElementById('fieldContent').classList.remove('invalid');
+    setTimeout(() => titleInput.focus(), 50);
+  };
+
+  const closeModal = () => {
+    modalBackdrop.classList.remove('open');
+    modalBackdrop.setAttribute('aria-hidden', 'true');
+  };
+
+  document.getElementById('openCreateModalBtn').addEventListener('click', () => openModal('discussion'));
+  document.getElementById('emptyCreateBtn').addEventListener('click', () => openModal('qa'));
+  document.getElementById('closeCreateModalBtn').addEventListener('click', closeModal);
+  document.getElementById('cancelCreateModalBtn').addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal();
+  });
+
+  document.getElementById('postTypeGrid').addEventListener('change', () => {
+    document.querySelectorAll('#postTypeGrid .type-card').forEach((card) => {
+      card.classList.toggle('selected', card.querySelector('input').checked);
+    });
+  });
+
+  titleInput.addEventListener('input', () => {
+    if (titleInput.value.trim().length >= 10) document.getElementById('fieldTitle').classList.remove('invalid');
+  });
+  contentInput.addEventListener('input', () => {
+    if (contentInput.value.trim().length >= 15) document.getElementById('fieldContent').classList.remove('invalid');
+  });
+
+  postForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const titleVal = titleInput.value.trim();
+    const contentVal = contentInput.value.trim();
+    let valid = true;
+
+    if (titleVal.length < 10) {
+      document.getElementById('fieldTitle').classList.add('invalid');
+      titleInput.focus();
+      valid = false;
+    }
+    if (contentVal.length < 15) {
+      document.getElementById('fieldContent').classList.add('invalid');
+      if (valid) contentInput.focus();
+      valid = false;
+    }
+    if (!valid) return;
+
+    const selectedType = postForm.querySelector('input[name="postType"]:checked')?.value || 'discussion';
+    const selectedCourse = document.getElementById('postCourseSelect').value;
+    const selectedTopic = document.getElementById('postTopicSelect').value;
+
+    const newPost = {
+      id: `new-${Date.now()}`,
+      type: selectedType,
+      title: titleVal,
+      author: 'Nguyễn Văn An',
+      unit: 'Học viên VBS — TKV',
+      initials: selectedType === 'qa' ? '?' : 'NA',
+      avatarTone: selectedType === 'qa' ? 'av-qmark' : 'av-brand',
+      timeAgo: 'Vừa xong',
+      date: '10/12/2026',
+      course: selectedCourse,
+      topic: selectedTopic,
+      excerpt: contentVal,
+      likes: 0,
+      liked: false,
+      answered: false,
+      expanded: selectedType === 'qa',
+      isNew: true,
+      replies: []
+    };
+
+    posts.unshift(newPost);
+
+    // Đảm bảo bộ lọc hiện tại hiển thị bài mới đăng
+    state.query = '';
+    state.course = 'all';
+    state.topic = '';
+    if (state.statusFilter !== 'all' && state.statusFilter !== selectedType) {
+      state.statusFilter = 'all';
+      document.querySelectorAll('#discStatusChips .filter-chip').forEach((c) => c.classList.toggle('active', c.dataset.filter === 'all'));
+    }
+    searchInput.value = '';
+    clearSearchBtn.classList.remove('show');
+    document.getElementById('discCourseFilter').value = 'all';
+
+    postForm.reset();
+    closeModal();
+    renderAll();
+
+    const targetCard = document.querySelector(`.disc-item[data-id="${newPost.id}"]`);
+    targetCard?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast(selectedType === 'qa'
+      ? 'Đã gửi câu hỏi mới tới Giảng viên phụ trách lớp.'
+      : 'Đã đăng chủ đề thảo luận mới vào danh sách.');
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

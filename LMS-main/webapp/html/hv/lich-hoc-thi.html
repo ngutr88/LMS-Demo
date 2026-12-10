@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch học &amp; thi | E-Learning VBS</title>
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/lich-hoc-thi.css">
+</head>
+<body data-role="hv" data-page="hv-schedule">
+
+<div id="loginScreen">
+  <div class="lg-brand">
+    <div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:700">VBS</div><div style="font-weight:700;font-size:17px">E-Learning VBS<div style="font-weight:400;font-size:11.5px;opacity:.8">Hệ thống Quản lý Đào tạo — TKV</div></div></div>
+    <div><div style="font-size:30px;font-weight:700;line-height:1.25;max-width:420px">Nền tảng đào tạo trực tuyến của Trường Quản trị Kinh doanh Vinacomin</div><p style="opacity:.85;margin-top:14px;font-size:14px;max-width:400px">Học mọi lúc mọi nơi · Thi trực tuyến an toàn · Lộ trình theo chức danh.</p></div>
+    <div style="opacity:.6;font-size:12px">© VBS — TKV 2026 · An toàn thông tin cấp độ 2</div>
+  </div>
+  <div class="lg-form">
+    <div class="lg-card">
+      <h1 style="font-size:24px;font-weight:700">Đăng nhập</h1>
+      <p class="muted" style="font-size:13.5px;margin:6px 0 22px">Chào mừng trở lại. Vui lòng đăng nhập để tiếp tục.</p>
+      <button class="btn primary" style="width:100%;justify-content:center;padding:13px;margin-bottom:16px" onclick="hideLogin()"><svg class="ic sm"><use href="#i-shield"/></svg>Đăng nhập bằng tài khoản AD-Domain (SSO)</button>
+      <div style="display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12px;margin-bottom:16px"><span style="flex:1;height:1px;background:var(--border)"></span>hoặc tài khoản cục bộ<span style="flex:1;height:1px;background:var(--border)"></span></div>
+      <label class="fl">Tên đăng nhập / Email</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-users"/></svg><input value="an.nv@vbs.edu.vn"></div>
+      <label class="fl">Mật khẩu</label>
+      <div class="lg-in"><svg class="ic sm"><use href="#i-lock"/></svg><input type="password" value="123456"><svg class="ic sm" style="cursor:pointer"><use href="#i-eye"/></svg></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin:2px 0 18px"><label style="display:flex;align-items:center;gap:6px;color:var(--muted)"><input type="checkbox" checked style="accent-color:var(--brand)">Ghi nhớ đăng nhập</label><a style="color:var(--brand);font-weight:600">Quên mật khẩu?</a></div>
+      <button class="btn primary" style="width:100%;justify-content:center;padding:13px" onclick="hideLogin()">Đăng nhập</button>
+      <div class="notice" style="margin-top:18px"><div class="ic-wrap"><svg class="ic sm"><use href="#i-shield"/></svg></div><div style="font-size:12px">Tài khoản cục bộ (ngoài AD) yêu cầu <b>xác thực 2 lớp (MFA)</b>. Máy trong mạng nội bộ ưu tiên đăng nhập AD-Domain.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5l4 2.5-4 2.5z" fill="currentColor"/><path d="M8 21h8"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h5"/></symbol>
+<symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13l-1.5 7L12 18l4.5 2L15 13"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 6.5a3 3 0 0 1 0 5.6"/><path d="M17 15c2 .4 3.5 2 3.5 4.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.5 21a2 2 0 0 1-3 0"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M22 12h-3M5 12H2M18.4 5.6l-2 2M7.6 16.4l-2 2M18.4 18.4l-2-2M7.6 7.6l-2-2"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5V3h4"/><path d="M14 12H3m0 0 4-4m-4 4 4 4"/><path d="M14 8V5h7v14h-7v-3"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.8z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+
+<!-- ===== TOPBAR ===== -->
+<header class="topbar">
+  <button class="hamb" type="button" aria-label="Mở menu điều hướng" onclick="document.body.classList.toggle('nav-open')"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <div class="brand">
+    <img src="../../public/logo-school-round.png" alt="VBS">
+    <div class="bt">E-Learning VBS<small>Hệ thống Quản lý Đào tạo — TKV</small></div>
+  </div>
+  <div class="searchbar"><svg class="ic sm"><use href="#i-search"/></svg><input placeholder="Tìm khóa học, học viên, tài liệu..."></div>
+  <div class="top-right">
+    <div class="role-switch" id="roleSwitch">
+      <button data-role="hv" data-href="../../index.html" class="active">Học viên</button>
+      <button data-role="gv" data-href="../gv/dashboard-giang-vien.html">Giảng viên / CBQL</button>
+      <button data-role="ad" data-href="../ad/quan-ly-nguoi-dung.html">Quản trị HT</button>
+      <button data-role="ld" data-href="../ld/dashboard-lanh-dao.html">Lãnh đạo</button>
+    </div>
+    <button class="iconbtn" id="bellBtn" type="button" aria-label="Thông báo"><svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span></button>
+    <div class="avatar" id="topAvatar">NA</div>
+    <button class="iconbtn" type="button" onclick="showLogin()" title="Đăng nhập / Đăng xuất" aria-label="Đăng nhập hoặc đăng xuất"><svg class="ic"><use href="#i-logout"/></svg></button>
+  </div>
+</header>
+<div class="scrim" onclick="document.body.classList.remove('nav-open')"></div>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <nav class="side-role active" data-role="hv">
+    <div class="side-cap">Học tập</div>
+    <a class="nav-item" data-target="hv-dash" data-href="../../index.html"><svg class="ic"><use href="#i-home"/></svg>Trang chủ</a>
+    <a class="nav-item" data-target="hv-courses" data-href="khoa-hoc-cua-toi.html"><svg class="ic"><use href="#i-book"/></svg>Khóa học của tôi<span class="badge2">4</span></a>
+    <a class="nav-item" data-target="hv-learn" data-href="hoc-bai-giang.html"><svg class="ic"><use href="#i-play"/></svg>Học bài giảng</a>
+    <a class="nav-item" data-target="hv-essay" data-href="bai-tu-luan.html"><svg class="ic"><use href="#i-doc"/></svg>Bài tự luận</a>
+    <a class="nav-item active" data-target="hv-schedule" data-href="lich-hoc-thi.html"><svg class="ic"><use href="#i-cal"/></svg>Lịch học &amp; thi</a>
+    <a class="nav-item" data-target="hv-exam" data-href="lam-bai-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Làm bài thi</a>
+    <a class="nav-item" data-target="hv-result" data-href="ket-qua-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Kết quả bài thi</a>
+    <div class="side-cap">Tương tác</div>
+    <a class="nav-item" data-target="hv-discussion" data-href="thao-luan.html"><svg class="ic"><use href="#i-users"/></svg>Thảo luận &amp; hỏi đáp</a>
+    <a class="nav-item" data-target="hv-survey" data-href="khao-sat.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát</a>
+    <div class="side-cap">Thành tích</div>
+    <a class="nav-item" data-target="hv-cert" data-href="chung-chi-hoc-vien.html"><svg class="ic"><use href="#i-cert"/></svg>Chứng chỉ</a>
+    <a class="nav-item" data-target="hv-rank" data-href="xep-hang.html"><svg class="ic"><use href="#i-star"/></svg>Xếp hạng &amp; điểm</a>
+    <div class="side-cap">Tài khoản</div>
+    <a class="nav-item" data-target="hv-profile" data-href="thong-tin-ca-nhan.html"><svg class="ic"><use href="#i-settings"/></svg>Thông tin cá nhân</a>
+  </nav>
+  <nav class="side-role" data-role="gv">
+    <div class="side-cap">Nghiệp vụ đào tạo</div>
+    <a class="nav-item" data-target="gv-dash" data-href="../gv/dashboard-giang-vien.html"><svg class="ic"><use href="#i-home"/></svg>Tổng quan</a>
+    <a class="nav-item" data-target="gv-classes" data-href="../gv/quan-ly-lop-hoc.html"><svg class="ic"><use href="#i-book"/></svg>Quản lý lớp học</a>
+    <a class="nav-item" data-target="gv-content" data-href="../gv/quan-ly-hoc-lieu.html"><svg class="ic"><use href="#i-video"/></svg>Nội dung &amp; học liệu</a>
+    <a class="nav-item" data-target="gv-exam" data-href="../gv/ngan-hang-de-thi.html"><svg class="ic"><use href="#i-quiz"/></svg>Ngân hàng đề thi</a>
+    <a class="nav-item" data-target="gv-proctor" data-href="../gv/giam-sat-thi.html"><svg class="ic"><use href="#i-shield"/></svg>Giám sát thi</a>
+    <a class="nav-item" data-target="gv-examsession" data-href="../gv/ca-thi.html"><svg class="ic"><use href="#i-flag"/></svg>Tổ chức ca thi</a>
+    <a class="nav-item" data-target="gv-grade" data-href="../gv/diem-danh-cham-diem.html"><svg class="ic"><use href="#i-check"/></svg>Điểm danh &amp; chấm điểm</a>
+    <a class="nav-item" data-target="gv-cert" data-href="../gv/quan-ly-chung-chi.html"><svg class="ic"><use href="#i-cert"/></svg>Quản lý chứng chỉ</a>
+    <div class="side-cap">Kế hoạch</div>
+    <a class="nav-item" data-target="gv-plan" data-href="../gv/ke-hoach-dao-tao.html"><svg class="ic"><use href="#i-cal"/></svg>Kế hoạch &amp; nhu cầu</a>
+    <a class="nav-item" data-target="gv-needsurvey" data-href="../gv/khao-sat-nhu-cau.html"><svg class="ic"><use href="#i-doc"/></svg>Khảo sát nhu cầu</a>
+    <a class="nav-item" data-target="gv-completion" data-href="../gv/xet-hoan-thanh.html"><svg class="ic"><use href="#i-check"/></svg>Xét hoàn thành</a>
+    <a class="nav-item" data-target="gv-cost" data-href="../gv/chi-phi-dao-tao.html"><svg class="ic"><use href="#i-money"/></svg>Chi phí đào tạo</a>
+    <div class="side-cap">Chương trình</div>
+    <a class="nav-item" data-target="gv-instructor" data-href="../gv/quan-ly-giang-vien.html"><svg class="ic"><use href="#i-users"/></svg>Quản lý giảng viên</a>
+    <a class="nav-item" data-target="gv-competency" data-href="../gv/khung-nang-luc.html"><svg class="ic"><use href="#i-target"/></svg>Khung năng lực</a>
+    <a class="nav-item" data-target="gv-program" data-href="../gv/chu-de-chuong-trinh.html"><svg class="ic"><use href="#i-book"/></svg>Chủ đề &amp; chương trình</a>
+  </nav>
+  <nav class="side-role" data-role="ad">
+    <div class="side-cap">Quản trị hệ thống</div>
+    <a class="nav-item" data-target="ad-users" data-href="../ad/quan-ly-nguoi-dung.html"><svg class="ic"><use href="#i-users"/></svg>Người dùng<span class="badge2">5k</span></a>
+    <a class="nav-item" data-target="ad-rbac" data-href="../ad/phan-quyen.html"><svg class="ic"><use href="#i-shield"/></svg>Phân quyền (RBAC)</a>
+    <a class="nav-item" data-target="ad-catalog" data-href="../ad/danh-muc-he-thong.html"><svg class="ic"><use href="#i-list"/></svg>Danh mục hệ thống</a>
+    <div class="side-cap">Cấu hình</div>
+    <a class="nav-item" data-target="ad-config" data-href="../ad/thiet-lap-he-thong.html"><svg class="ic"><use href="#i-settings"/></svg>Thiết lập hệ thống</a>
+    <a class="nav-item" data-target="ad-log" data-href="../ad/nhat-ky-he-thong.html"><svg class="ic"><use href="#i-doc"/></svg>Nhật ký (log)</a>
+  </nav>
+  <nav class="side-role" data-role="ld">
+    <div class="side-cap">Báo cáo &amp; phân tích</div>
+    <a class="nav-item" data-target="ld-dash" data-href="../ld/dashboard-lanh-dao.html"><svg class="ic"><use href="#i-chart"/></svg>Dashboard tổng hợp</a>
+    <a class="nav-item" data-target="ld-kpi" data-href="../ld/bao-cao-kpi.html"><svg class="ic"><use href="#i-target"/></svg>KPI đào tạo</a>
+    <a class="nav-item" data-target="ld-unit" data-href="../ld/bao-cao-don-vi.html"><svg class="ic"><use href="#i-users"/></svg>Báo cáo theo đơn vị</a>
+  </nav>
+  <div class="side-foot">Prototype giao diện · v0.2<br>© VBS — TKV 2026</div>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main">
+  <div class="sched-page">
+    <div class="crumb">Học tập › Lịch học &amp; thi</div>
+
+    <!-- Header theo đúng Mockup LichHocvaThi.png -->
+    <header class="sched-header">
+      <div class="sched-title-wrap">
+        <h1>Lịch học &amp; thi</h1>
+        <div class="month-nav">
+          <span class="month-label" id="monthLabel">Tháng 7/2026</span>
+          <button class="month-step-btn" id="prevMonthBtn" type="button" aria-label="Tháng trước">‹</button>
+          <button class="month-step-btn" id="nextMonthBtn" type="button" aria-label="Tháng sau">›</button>
+          <button class="today-btn" id="resetTodayBtn" type="button">Tháng 7/2026</button>
+        </div>
+      </div>
+
+      <div class="mode-pills" role="tablist" aria-label="Chế độ xem lịch">
+        <button class="mode-pill is-active" type="button" role="tab" aria-selected="true" data-view="month">Tháng</button>
+        <button class="mode-pill" type="button" role="tab" aria-selected="false" data-view="week">Tuần</button>
+        <button class="mode-pill" type="button" role="tab" aria-selected="false" data-view="list">Danh sách</button>
+      </div>
+    </header>
+
+    <!-- Bộ lọc Loại sự kiện & Tìm kiếm -->
+    <div class="sched-toolbar">
+      <div class="type-filters" role="group" aria-label="Lọc theo loại sự kiện">
+        <button class="filter-chip is-active" type="button" data-type="all">Tất cả sự kiện</button>
+        <button class="filter-chip" type="button" data-type="class"><span class="dot-type class"></span>Lịch học</button>
+        <button class="filter-chip" type="button" data-type="exam"><span class="dot-type exam"></span>Ca thi</button>
+        <button class="filter-chip" type="button" data-type="deadline"><span class="dot-type deadline"></span>Hạn nộp bài</button>
+      </div>
+
+      <label class="sched-search">
+        <svg class="ic sm"><use href="#i-search"/></svg>
+        <input id="schedSearchInput" type="search" placeholder="Tìm ca thi, lớp học, phòng học...">
+      </label>
+    </div>
+
+    <!-- 1. Chế độ Lịch Tháng (Mặc định) -->
+    <section class="calendar-card" id="monthViewCard" aria-label="Lịch tháng">
+      <div class="cal-weekdays">
+        <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div>
+      </div>
+      <div class="cal-grid" id="scheduleGrid"></div>
+    </section>
+
+    <!-- 2. Chế độ Lịch Tuần -->
+    <section class="week-card" id="weekViewCard" aria-label="Lịch tuần" hidden>
+      <div class="week-head-bar">
+        <h2 id="weekRangeTitle">Tuần 06/07/2026 – 12/07/2026</h2>
+        <div style="display:flex;gap:8px">
+          <button class="btn ghost sm" id="prevWeekBtn" type="button">‹ Tuần trước</button>
+          <button class="btn ghost sm" id="nextWeekBtn" type="button">Tuần sau ›</button>
+        </div>
+      </div>
+      <div class="week-table-wrap">
+        <div class="week-grid" id="weekGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. Chế độ Danh sách đầy đủ -->
+    <section class="list-card" id="listViewCard" aria-label="Danh sách lịch học và thi" hidden>
+      <div id="fullAgendaContainer"></div>
+    </section>
+
+    <!-- Khối Sự kiện sắp tới / Chi tiết ngày đang chọn (khớp Mockup LichHocvaThi.png) -->
+    <section class="upcoming-card" id="upcomingSection" aria-labelledby="upcomingHeading">
+      <div class="upcoming-head">
+        <h2 id="upcomingHeading">Sự kiện sắp tới</h2>
+        <button class="view-all-outline" id="showAllEventsBtn" type="button">Xem tất cả</button>
+      </div>
+      <div class="event-rows" id="upcomingRows"></div>
+    </section>
+
+    <!-- Chú giải màu dưới cùng theo Mockup -->
+    <div class="sched-legend" aria-label="Chú giải phân loại sự kiện">
+      <span class="legend-item"><span class="dot-type exam"></span>Thi / Kiểm tra</span>
+      <span class="legend-sep"></span>
+      <span class="legend-item"><span class="dot-type class"></span>Buổi học / Lớp học</span>
+      <span class="legend-sep"></span>
+      <span class="legend-item"><span class="dot-type deadline"></span>Hạn nộp bài / Khảo sát</span>
+    </div>
+  </div>
+</main>
+
+<!-- Modal Chi tiết Sự kiện / Phòng học / Ca thi -->
+<dialog class="ev-dialog" id="eventDialog" aria-labelledby="evDialogTitle">
+  <div class="ev-dialog-head">
+    <div>
+      <span class="badge b-blue" id="evDialogBadge" style="margin-bottom:8px">Ca thi trực tuyến</span>
+      <h3 id="evDialogTitle">Thi cuối khóa – An toàn lao động</h3>
+    </div>
+    <button class="iconbtn" type="button" id="closeEvDialogBtn" aria-label="Đóng chi tiết">✕</button>
+  </div>
+  <dl class="ev-detail-list" id="evDialogFacts"></dl>
+  <p class="ev-dialog-note" id="evDialogNote"></p>
+  <div class="ev-dialog-actions">
+    <button class="btn ghost sm" type="button" id="cancelEvDialogBtn">Đóng</button>
+    <a class="btn primary sm" id="evActionLink" href="lam-bai-thi.html">Vào phòng thi</a>
+  </div>
+</dialog>
+
+<script src="../../js/app.js"></script>
+<script>
+(() => {
+  const events = [
+    {
+      id: 'ev-jun-26',
+      date: '2026-06-26', day: 26, month: 6, year: 2026, dow: 'T6',
+      type: 'class', slot: 'morning',
+      title: 'Khai giảng khóa An toàn vệ sinh lao động Nhóm 3',
+      time: '08:00 – 11:00',
+      location: 'Hội trường A1 - Trường VBS (Kết hợp Trực tuyến)',
+      code: 'Lớp ATLD-K3-2026',
+      instructor: 'ThS. Trần Minh Tuấn',
+      statusText: 'Đã hoàn thành', statusTone: 'green',
+      note: 'Học viên thực hiện điểm danh mã QR tại cửa hội trường hoặc xác thực SSO trên hệ thống trước 07:50.',
+      actionLabel: 'Xem lại bài giảng', actionHref: 'hoc-bai-giang.html'
+    },
+    {
+      id: 'ev-jul-08',
+      date: '2026-07-08', day: 8, month: 7, year: 2026, dow: 'T3',
+      type: 'exam', slot: 'afternoon',
+      title: 'Thi thử trắc nghiệm – Quy chuẩn kỹ thuật an toàn hầm lò',
+      time: '14:00 – 14:45',
+      location: 'Trực tuyến trên Cổng khảo thí VBS',
+      code: 'Mã đề 01 · 30 câu',
+      instructor: 'Hội đồng Khảo thí VBS',
+      statusText: 'Hôm nay', statusTone: 'amber',
+      note: 'Ca thi thử giúp học viên kiểm tra thiết bị, đường truyền mạng nội bộ TKV và làm quen giao diện chống chuyển tab trước kỳ thi chính thức.',
+      actionLabel: 'Vào phòng làm bài thi', actionHref: 'lam-bai-thi.html'
+    },
+    {
+      id: 'ev-jul-09',
+      date: '2026-07-09', day: 9, month: 7, year: 2026, dow: 'T4',
+      type: 'exam', slot: 'morning',
+      title: 'Thi cuối khóa – An toàn lao động',
+      time: '09:00 – 10:00',
+      location: 'Trực tuyến',
+      code: 'Mã đề 04',
+      instructor: 'Giám thị: ThS. Vũ Quang Hải',
+      statusText: 'Sắp diễn ra', statusTone: 'amber',
+      primaryHighlight: true,
+      note: 'Thí sinh đăng nhập trước 15 phút. Hệ thống tự động lưu đáp án tức thời và cảnh báo vi phạm nếu rời cửa sổ trình duyệt quá 2 lần.',
+      actionLabel: 'Vào phòng thi', actionHref: 'lam-bai-thi.html'
+    },
+    {
+      id: 'ev-jul-11',
+      date: '2026-07-11', day: 11, month: 7, year: 2026, dow: 'T6',
+      type: 'class', slot: 'afternoon',
+      title: 'Buổi học trực tiếp – Quản trị kinh doanh cơ bản',
+      time: '14:00 – 16:30',
+      location: 'Phòng 301 - Cơ sở Hạ Long',
+      code: 'Lớp QTKD-K2-2026',
+      instructor: 'TS. Lê Thị Hoa',
+      statusText: 'Đã đăng ký', statusTone: 'blue',
+      note: 'Buổi thảo luận tình huống quản trị chi phí khai thác khoáng sản. Học viên mang theo tài liệu Chương 4 và quét mã QR điểm danh đầu buổi.',
+      actionLabel: 'Mở học liệu buổi học', actionHref: 'hoc-bai-giang.html'
+    },
+    {
+      id: 'ev-jul-12',
+      date: '2026-07-12', day: 12, month: 7, year: 2026, dow: 'T7',
+      type: 'deadline', slot: 'evening',
+      title: 'Hạn nộp bài tự luận & Khảo sát sau đào tạo ATLĐ',
+      time: 'Mở cả ngày (Hạn 23:59)',
+      location: 'Trực tuyến',
+      code: 'Lớp ATLD-K3-2026',
+      instructor: 'Phòng Đào tạo VBS',
+      statusText: 'Chờ mở', statusTone: 'gray',
+      note: 'Hoàn thành nộp bài tự luận xử lý sự cố thông gió (tệp PDF/DOCX tối đa 20MB) và biểu mẫu khảo sát chất lượng khóa học.',
+      actionLabel: 'Đi tới nộp bài tự luận', actionHref: 'bai-tu-luan.html'
+    },
+    {
+      id: 'ev-jul-17',
+      date: '2026-07-17', day: 17, month: 7, year: 2026, dow: 'T5',
+      type: 'class', slot: 'morning',
+      title: 'Chuyên đề Kỹ thuật thông gió & Kiểm soát khí mỏ nâng cao',
+      time: '08:30 – 11:30',
+      location: 'Phòng thực hành B204 - Trường VBS',
+      code: 'Lớp KTTG-K1-2026',
+      instructor: 'ThS. Trần Minh Tuấn',
+      statusText: 'Đã đăng ký', statusTone: 'blue',
+      note: 'Thực hành đo vận tốc gió và hiệu chuẩn thiết bị đo khí đa chỉ tiêu (CH4, CO, O2) theo tiêu chuẩn Tập đoàn TKV.',
+      actionLabel: 'Vào phòng học trực tuyến', actionHref: 'hoc-bai-giang.html'
+    },
+    {
+      id: 'ev-jul-18',
+      date: '2026-07-18', day: 18, month: 7, year: 2026, dow: 'T6',
+      type: 'deadline', slot: 'evening',
+      title: 'Hạn nộp bài tập phân tích chi phí sản xuất đơn vị mỏ',
+      time: 'Hạn cuối 17:00',
+      location: 'Trực tuyến · Cổng Bài tự luận',
+      code: 'Lớp QTKD-K2-2026',
+      instructor: 'TS. Lê Thị Hoa',
+      statusText: 'Hạn nộp bài', statusTone: 'green',
+      note: 'Hệ thống hỗ trợ tự động lưu nháp. Học viên cần bấm Nộp bài chính thức trước 17:00 ngày 18/07/2026.',
+      actionLabel: 'Mở trang nộp bài', actionHref: 'bai-tu-luan.html'
+    },
+    {
+      id: 'ev-jul-25',
+      date: '2026-07-25', day: 25, month: 7, year: 2026, dow: 'T6',
+      type: 'exam', slot: 'morning',
+      title: 'Ca thi sát hạch định kỳ Phòng chống cháy nổ hầm lò',
+      time: '08:30 – 09:30',
+      location: 'Trực tuyến có giám sát · Phòng thi số 02',
+      code: 'Mã đề 02',
+      instructor: 'Hội đồng Sát hạch VBS',
+      statusText: 'Sắp diễn ra', statusTone: 'amber',
+      note: 'Bài thi sát hạch bắt buộc để gia hạn chứng chỉ PCCC mỏ (hiệu lực 24 tháng). Đạt từ 70/100 điểm trở lên.',
+      actionLabel: 'Xem phòng thi', actionHref: 'lam-bai-thi.html'
+    },
+    {
+      id: 'ev-aug-04',
+      date: '2026-08-04', day: 4, month: 8, year: 2026, dow: 'T3',
+      type: 'class', slot: 'morning',
+      title: 'Chuyên đề Chuyển đổi số trong điều hành khai thác than',
+      time: '08:00 – 11:00',
+      location: 'Trực tuyến qua VBS Live',
+      code: 'Lớp CDS-K4-2026',
+      instructor: 'PGS.TS. Đặng Văn Hùng',
+      statusText: 'Đã đăng ký', statusTone: 'blue',
+      note: 'Dành cho cán bộ quản lý cấp phòng/công trường thuộc 42 đơn vị thành viên TKV.',
+      actionLabel: 'Vào bài giảng', actionHref: 'hoc-bai-giang.html'
+    }
+  ];
+
+  let currentYear = 2026;
+  let currentMonth = 7; // Tháng 7/2026 đúng như Mockup LichHocvaThi.png
+  let currentView = 'month';
+  let activeTypeFilter = 'all';
+  let searchQuery = '';
+  let selectedDateStr = null; // null = hiển thị "Sự kiện sắp tới", có ngày = lọc chi tiết ngày đó
+  let showAllUpcoming = false;
+  let weekOffset = 0; // 0 = tuần 06/07/2026 - 12/07/2026
+
+  const fmtDateVN = (iso) => {
+    const [y, m, d] = iso.split('-');
+    return `${d}/${m}/${y}`;
+  };
+
+  const matchesFilter = (ev) => {
+    const okType = activeTypeFilter === 'all' || ev.type === activeTypeFilter;
+    if (!okType) return false;
+    if (!searchQuery) return true;
+    const hay = `${ev.title} ${ev.location} ${ev.code} ${ev.instructor}`.toLocaleLowerCase('vi');
+    return hay.includes(searchQuery);
+  };
+
+  const getMonthCells = (year, month) => {
+    const firstDay = new Date(year, month - 1, 1);
+    const startDow = (firstDay.getDay() + 6) % 7; // T2 = 0 .. CN = 6
+    const daysInMonth = new Date(year, month, 0).getDate();
+    const daysInPrev = new Date(year, month - 1, 0).getDate();
+    const cells = [];
+
+    for (let i = startDow - 1; i >= 0; i -= 1) {
+      const d = daysInPrev - i;
+      const pm = month === 1 ? 12 : month - 1;
+      const py = month === 1 ? year - 1 : year;
+      cells.push({ day: d, month: pm, year: py, outside: true });
+    }
+    for (let d = 1; d <= daysInMonth; d += 1) {
+      cells.push({ day: d, month, year, outside: false });
+    }
+    const totalCells = cells.length <= 35 ? 35 : 42;
+    let nextDay = 1;
+    while (cells.length < totalCells) {
+      const nm = month === 12 ? 1 : month + 1;
+      const ny = month === 12 ? year + 1 : year;
+      cells.push({ day: nextDay, month: nm, year: ny, outside: true });
+      nextDay += 1;
+    }
+    return cells;
+  };
+
+  const toIso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+
+  const renderMonthGrid = () => {
+    document.getElementById('monthLabel').textContent = `Tháng ${currentMonth}/${currentYear}`;
+    const cells = getMonthCells(currentYear, currentMonth);
+    const grid = document.getElementById('scheduleGrid');
+
+    grid.innerHTML = cells.map(cell => {
+      const iso = toIso(cell.year, cell.month, cell.day);
+      const dayEvents = events.filter(ev => ev.date === iso && matchesFilter(ev));
+      const isToday = iso === '2026-07-08';
+      const isSelected = selectedDateStr === iso;
+
+      const dotsHtml = dayEvents.map(ev => `<span class="dot-type ${ev.type}"></span>`).join('');
+      const indicatorHtml = dayEvents.length
+        ? `<div class="cal-ev-indicator"><span class="cal-ev-dots">${dotsHtml}</span><span class="ev-count-label">${dayEvents.length} sự kiện</span></div>`
+        : '';
+
+      return `
+        <button class="cal-cell${cell.outside ? ' is-outside' : ''}${isToday ? ' is-today' : ''}${isSelected ? ' is-selected' : ''}"
+          type="button" data-iso="${iso}" ${cell.outside ? 'tabindex="-1"' : ''}
+          aria-label="Ngày ${cell.day}/${cell.month}/${cell.year}${dayEvents.length ? `, có ${dayEvents.length} sự kiện` : ''}">
+          <span class="cal-day-num">${cell.day}</span>
+          ${indicatorHtml}
+        </button>`;
+    }).join('');
+
+    grid.querySelectorAll('.cal-cell:not(.is-outside)').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const clickedIso = btn.dataset.iso;
+        selectedDateStr = selectedDateStr === clickedIso ? null : clickedIso;
+        renderMonthGrid();
+        renderUpcomingCard();
+      });
+    });
+  };
+
+  const renderWeekView = () => {
+    const baseMonday = new Date(2026, 6, 6 + weekOffset * 7);
+    const days = [];
+    const dowNames = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+    for (let i = 0; i < 7; i += 1) {
+      const dt = new Date(baseMonday);
+      dt.setDate(baseMonday.getDate() + i);
+      const iso = toIso(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+      days.push({
+        iso,
+        dow: dowNames[i],
+        dayNum: String(dt.getDate()).padStart(2, '0'),
+        label: `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`
+      });
+    }
+
+    document.getElementById('weekRangeTitle').textContent = `Tuần ${fmtDateVN(days[0].iso)} – ${fmtDateVN(days[6].iso)}`;
+
+    const slots = [
+      { key: 'morning', title: 'Ca sáng', sub: '07:30 – 11:30' },
+      { key: 'afternoon', title: 'Ca chiều', sub: '13:30 – 17:00' },
+      { key: 'evening', title: 'Hạn cuối ngày', sub: 'Trực tuyến / 23:59' }
+    ];
+
+    let html = '<div class="wk-head-cell">Khung giờ</div>';
+    html += days.map(d => `
+      <div class="wk-head-cell${d.iso === '2026-07-08' ? ' is-highlight' : ''}">
+        ${d.dow}<strong>${d.label}</strong>
+      </div>
+    `).join('');
+
+    slots.forEach(slot => {
+      html += `<div class="wk-slot-label">${slot.title}<small>${slot.sub}</small></div>`;
+      days.forEach(d => {
+        const cellEvents = events.filter(ev => ev.date === d.iso && ev.slot === slot.key && matchesFilter(ev));
+        const evHtml = cellEvents.map(ev => `
+          <button class="wk-event ${ev.type}" type="button" data-open-ev="${ev.id}">
+            <strong>${ev.title}</strong>
+            <span>${ev.time} · ${ev.location}</span>
+          </button>
+        `).join('');
+        html += `<div class="wk-cell">${evHtml}</div>`;
+      });
+    });
+
+    const weekGrid = document.getElementById('weekGrid');
+    weekGrid.innerHTML = html;
+    bindEventOpeners(weekGrid);
+  };
+
+  const buildEventRowHtml = (ev) => {
+    const locIcon = ev.location.includes('Trực tuyến')
+      ? '<svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'
+      : '<svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+
+    return `
+      <article class="event-row${ev.primaryHighlight ? ' is-primary-day' : ''}" tabindex="0" role="button" data-open-ev="${ev.id}" aria-label="Xem chi tiết ${ev.title}">
+        <div class="ev-date-box">
+          <small>${ev.dow}</small>
+          <strong>${String(ev.day).padStart(2, '0')}</strong>
+        </div>
+        <div class="ev-bar ${ev.type}"></div>
+        <div class="ev-main">
+          <h3>${ev.title}</h3>
+          <div class="ev-meta">
+            <span><svg class="ic sm"><use href="#i-clock"/></svg>${ev.time}</span>
+            <span>${locIcon}${ev.location}</span>
+            ${ev.code ? `<span><svg class="ic sm"><use href="#i-doc"/></svg>${ev.code}</span>` : ''}
+          </div>
+        </div>
+        <div class="ev-right">
+          <span class="ev-status-pill ${ev.statusTone}">${ev.statusText}</span>
+          <span class="ev-chevron" aria-hidden="true">›</span>
+        </div>
+      </article>`;
+  };
+
+  const renderFullListView = () => {
+    const container = document.getElementById('fullAgendaContainer');
+    const filtered = events
+      .filter(ev => ev.month === currentMonth && ev.year === currentYear && matchesFilter(ev))
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    if (!filtered.length) {
+      container.innerHTML = `
+        <div class="sched-empty">
+          <h3>Không có lịch học hoặc ca thi phù hợp</h3>
+          <p>Không tìm thấy sự kiện nào trong Tháng ${currentMonth}/${currentYear} khớp với bộ lọc hiện tại.</p>
+          <button class="btn ghost sm" type="button" data-reset-filters>Đặt lại bộ lọc</button>
+        </div>`;
+      bindResetButtons(container);
+      return;
+    }
+
+    const grouped = {};
+    filtered.forEach(ev => {
+      if (!grouped[ev.date]) grouped[ev.date] = [];
+      grouped[ev.date].push(ev);
+    });
+
+    container.innerHTML = Object.keys(grouped).map(iso => `
+      <div class="agenda-day-group">
+        <div class="agenda-day-title">Ngày ${fmtDateVN(iso)}</div>
+        <div class="event-rows">${grouped[iso].map(buildEventRowHtml).join('')}</div>
+      </div>
+    `).join('');
+
+    bindEventOpeners(container);
+  };
+
+  const renderUpcomingCard = () => {
+    const heading = document.getElementById('upcomingHeading');
+    const btnAll = document.getElementById('showAllEventsBtn');
+    const rowsBox = document.getElementById('upcomingRows');
+
+    let list = [];
+    if (selectedDateStr) {
+      heading.textContent = `Chi tiết lịch ngày ${fmtDateVN(selectedDateStr)}`;
+      btnAll.textContent = 'Bỏ chọn ngày';
+      list = events.filter(ev => ev.date === selectedDateStr && matchesFilter(ev));
+    } else {
+      heading.textContent = 'Sự kiện sắp tới';
+      const monthEvents = events
+        .filter(ev => ev.month === currentMonth && ev.year === currentYear && matchesFilter(ev))
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      if (!showAllUpcoming && currentMonth === 7 && activeTypeFilter === 'all' && !searchQuery) {
+        // Mặc định hiển thị đúng 3 sự kiện tiêu biểu 09, 11, 12 khớp 1-1 với Mockup LichHocvaThi.png
+        list = monthEvents.filter(ev => ['ev-jul-09', 'ev-jul-11', 'ev-jul-12'].includes(ev.id));
+        btnAll.textContent = `Xem tất cả (${monthEvents.length})`;
+      } else {
+        list = showAllUpcoming ? monthEvents : monthEvents.slice(0, 4);
+        btnAll.textContent = showAllUpcoming ? 'Thu gọn' : 'Xem tất cả';
+      }
+    }
+
+    if (!list.length) {
+      rowsBox.innerHTML = `
+        <div class="sched-empty">
+          <h3>${selectedDateStr ? `Chưa có sự kiện nào trong ngày ${fmtDateVN(selectedDateStr)}` : 'Không tìm thấy sự kiện phù hợp'}</h3>
+          <p>${selectedDateStr ? 'Bạn có thể chọn một ngày có đánh dấu chấm màu trên lịch hoặc xem toàn bộ sự kiện trong tháng.' : 'Hãy thử đổi từ khóa tìm kiếm hoặc chọn lại phân loại sự kiện.'}</p>
+          <button class="btn ghost sm" type="button" data-reset-filters>Xem tất cả sự kiện trong tháng</button>
+        </div>`;
+      bindResetButtons(rowsBox);
+      return;
+    }
+
+    rowsBox.innerHTML = list.map(buildEventRowHtml).join('');
+    bindEventOpeners(rowsBox);
+  };
+
+  const openEventModal = (evId) => {
+    const ev = events.find(item => item.id === evId);
+    if (!ev) return;
+    const dialog = document.getElementById('eventDialog');
+    const badge = document.getElementById('evDialogBadge');
+    const typeMap = {
+      exam: { label: 'Ca thi & Sát hạch', cls: 'badge b-amber' },
+      class: { label: 'Lịch học & Chuyên đề', cls: 'badge b-blue' },
+      deadline: { label: 'Hạn nộp bài & Khảo sát', cls: 'badge b-green' }
+    };
+    badge.className = typeMap[ev.type].cls;
+    badge.textContent = typeMap[ev.type].label;
+
+    document.getElementById('evDialogTitle').textContent = ev.title;
+    document.getElementById('evDialogFacts').innerHTML = `
+      <div><dt>Ngày diễn ra</dt><dd>${ev.dow}, ${fmtDateVN(ev.date)}</dd></div>
+      <div><dt>Khung thời gian</dt><dd>${ev.time}</dd></div>
+      <div><dt>Địa điểm / Phòng học</dt><dd>${ev.location}</dd></div>
+      <div><dt>Mã lớp / Mã đề</dt><dd>${ev.code}</dd></div>
+      <div><dt>Phụ trách</dt><dd>${ev.instructor}</dd></div>
+      <div><dt>Trạng thái</dt><dd>${ev.statusText}</dd></div>
+    `;
+    document.getElementById('evDialogNote').textContent = ev.note;
+    const actionLink = document.getElementById('evActionLink');
+    actionLink.textContent = ev.actionLabel;
+    actionLink.href = ev.actionHref;
+
+    dialog.showModal();
+  };
+
+  const bindEventOpeners = (root) => {
+    root.querySelectorAll('[data-open-ev]').forEach(el => {
+      el.addEventListener('click', () => openEventModal(el.dataset.openEv));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEventModal(el.dataset.openEv);
+        }
+      });
+    });
+  };
+
+  const bindResetButtons = (root) => {
+    root.querySelectorAll('[data-reset-filters]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedDateStr = null;
+        activeTypeFilter = 'all';
+        searchQuery = '';
+        showAllUpcoming = true;
+        document.getElementById('schedSearchInput').value = '';
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.toggle('is-active', c.dataset.type === 'all'));
+        renderAll();
+      });
+    });
+  };
+
+  const renderAll = () => {
+    document.getElementById('monthViewCard').hidden = currentView !== 'month';
+    document.getElementById('weekViewCard').hidden = currentView !== 'week';
+    document.getElementById('listViewCard').hidden = currentView !== 'list';
+    document.getElementById('upcomingSection').hidden = currentView === 'list';
+
+    if (currentView === 'month') renderMonthGrid();
+    if (currentView === 'week') renderWeekView();
+    if (currentView === 'list') renderFullListView();
+    if (currentView !== 'list') renderUpcomingCard();
+  };
+
+  // Chuyển chế độ Tháng / Tuần / Danh sách
+  document.querySelectorAll('.mode-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentView = btn.dataset.view;
+      document.querySelectorAll('.mode-pill').forEach(p => {
+        const on = p === btn;
+        p.classList.toggle('is-active', on);
+        p.setAttribute('aria-selected', String(on));
+      });
+      renderAll();
+    });
+  });
+
+  // Lọc theo loại sự kiện
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      activeTypeFilter = chip.dataset.type;
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.toggle('is-active', c === chip));
+      renderAll();
+    });
+  });
+
+  // Tìm kiếm tiếng Việt
+  document.getElementById('schedSearchInput').addEventListener('input', (e) => {
+    searchQuery = e.target.value.trim().toLocaleLowerCase('vi');
+    renderAll();
+  });
+
+  // Chuyển tháng
+  document.getElementById('prevMonthBtn').addEventListener('click', () => {
+    selectedDateStr = null;
+    currentMonth -= 1;
+    if (currentMonth < 1) { currentMonth = 12; currentYear -= 1; }
+    renderAll();
+  });
+
+  document.getElementById('nextMonthBtn').addEventListener('click', () => {
+    selectedDateStr = null;
+    currentMonth += 1;
+    if (currentMonth > 12) { currentMonth = 1; currentYear += 1; }
+    renderAll();
+  });
+
+  document.getElementById('resetTodayBtn').addEventListener('click', () => {
+    currentYear = 2026;
+    currentMonth = 7;
+    selectedDateStr = null;
+    weekOffset = 0;
+    renderAll();
+  });
+
+  // Chuyển tuần
+  document.getElementById('prevWeekBtn').addEventListener('click', () => {
+    weekOffset -= 1;
+    renderWeekView();
+  });
+  document.getElementById('nextWeekBtn').addEventListener('click', () => {
+    weekOffset += 1;
+    renderWeekView();
+  });
+
+  // Xem tất cả / Bỏ chọn ngày
+  document.getElementById('showAllEventsBtn').addEventListener('click', () => {
+    if (selectedDateStr) {
+      selectedDateStr = null;
+      renderMonthGrid();
+    } else {
+      showAllUpcoming = !showAllUpcoming;
+    }
+    renderUpcomingCard();
+  });
+
+  // Đóng Modal
+  const dialog = document.getElementById('eventDialog');
+  document.getElementById('closeEvDialogBtn').addEventListener('click', () => dialog.close());
+  document.getElementById('cancelEvDialogBtn').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

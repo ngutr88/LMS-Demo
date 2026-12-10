@@ -1,0 +1,817 @@
+/* Quản lý vai trò & Phân quyền RBAC (FR-ADM-04) — Kế thừa Design Tokens từ main.css */
+
+.ad-rbac-page {
+  max-width: 1480px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+/* Breadcrumb */
+.rbac-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.rbac-breadcrumb a {
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.rbac-breadcrumb a:hover {
+  color: var(--brand);
+}
+
+.rbac-breadcrumb .sep {
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.rbac-breadcrumb .current {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Header */
+.rbac-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.rbac-header-title h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.rbac-header-title p {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-top: 4px;
+}
+
+.rbac-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rbac-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.rbac-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.rbac-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--surface-2);
+}
+
+.rbac-btn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.rbac-btn.primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(28, 73, 140, 0.22);
+}
+
+.rbac-btn.primary:hover {
+  background: var(--brand-700);
+  border-color: var(--brand-700);
+  color: #fff;
+}
+
+/* 2-Column Layout matching VaiTro.png */
+.rbac-layout {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.rbac-roles-card,
+.rbac-matrix-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Left Panel: Danh sách vai trò */
+.rbac-roles-head {
+  padding: 20px 18px 14px;
+}
+
+.rbac-roles-head h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.rbac-role-search {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 0 11px;
+  gap: 8px;
+  background: var(--surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rbac-role-search:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(28, 73, 140, 0.12);
+}
+
+.rbac-role-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: 400 13px var(--font);
+  color: var(--text);
+}
+
+.rbac-role-search input::placeholder {
+  color: var(--faint);
+}
+
+.rbac-role-search svg {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+  flex: none;
+}
+
+.rbac-role-list {
+  flex: 1;
+  padding: 4px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rbac-role-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  text-align: left;
+  color: var(--text);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.rbac-role-item:hover {
+  background: var(--surface-2);
+}
+
+.rbac-role-item.active {
+  background: var(--brand-050);
+}
+
+.rbac-role-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background: #F2F5FA;
+  flex: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.rbac-role-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.rbac-role-item.active .rbac-role-icon {
+  background: #D7E4F7;
+  color: var(--brand);
+}
+
+.rbac-role-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.rbac-role-meta strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.rbac-role-item.active .rbac-role-meta strong {
+  color: var(--brand);
+}
+
+.rbac-role-code {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(28, 73, 140, 0.08);
+  color: var(--muted);
+}
+
+.rbac-role-item.active .rbac-role-code {
+  background: var(--brand);
+  color: #fff;
+}
+
+.rbac-role-meta small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.rbac-role-empty {
+  padding: 24px 12px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.rbac-roles-foot {
+  padding: 14px 18px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Right Panel: Quyền hạn của vai trò */
+.rbac-matrix-top {
+  padding: 20px 24px 0;
+}
+
+.rbac-matrix-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.rbac-matrix-head h2 {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rbac-matrix-head h2 span {
+  color: var(--brand);
+}
+
+.rbac-matrix-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rbac-group-filter {
+  height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 0 12px;
+  font: 500 12.5px var(--font);
+  color: var(--text);
+  background: var(--surface);
+  outline: none;
+}
+
+.rbac-group-filter:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(28, 73, 140, 0.12);
+}
+
+/* Tabs matching VaiTro.png */
+.rbac-tabs {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.rbac-tab {
+  flex: none;
+  padding: 10px 2px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.rbac-tab:hover {
+  color: var(--brand);
+}
+
+.rbac-tab.active {
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+}
+
+/* Scope Legend Bar */
+.rbac-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 12px 24px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.rbac-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Scope Badges (A / T / O / S / —) */
+.scope-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.scope-A {
+  background: var(--success-050);
+  color: var(--success);
+}
+
+.scope-T {
+  background: var(--brand-050);
+  color: var(--brand);
+}
+
+.scope-O {
+  background: var(--warning-050);
+  color: #B4791A;
+}
+
+.scope-S {
+  background: #EEF0FF;
+  color: #4353B5;
+}
+
+.scope-NONE {
+  background: #EEF1F6;
+  color: var(--faint);
+}
+
+/* Matrix Table */
+.rbac-table-wrap {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+}
+
+.rbac-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 13px;
+  min-width: 640px;
+}
+
+.rbac-table thead th {
+  background: #F6F8FC;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+
+.rbac-table thead th.col-module {
+  text-align: left;
+  min-width: 250px;
+}
+
+.rbac-table thead th:last-child {
+  border-right: 0;
+}
+
+.rbac-table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  vertical-align: middle;
+  text-align: center;
+}
+
+.rbac-table tbody td:first-child {
+  text-align: left;
+}
+
+.rbac-table tbody td:last-child {
+  border-right: 0;
+}
+
+.rbac-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.rbac-table tbody tr:hover {
+  background: #F9FBFF;
+}
+
+.rbac-module-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.rbac-module-ic {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: #F2F5FA;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.rbac-module-ic svg {
+  width: 16px;
+  height: 16px;
+}
+
+.rbac-module-text strong {
+  display: block;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.rbac-module-text small {
+  display: block;
+  font-size: 11px;
+  color: var(--faint);
+}
+
+/* Custom blue square checkbox matching VaiTro.png */
+.rbac-check {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--brand);
+  cursor: pointer;
+  border-radius: 5px;
+  vertical-align: middle;
+}
+
+.rbac-check:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Scope Select inside Table */
+.rbac-scope-select {
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  padding: 0 8px;
+  font: 700 12px var(--font);
+  cursor: pointer;
+  outline: none;
+  min-width: 146px;
+}
+
+.rbac-scope-select.scope-A {
+  background: var(--success-050);
+  color: var(--success);
+  border-color: #BDE5CC;
+}
+
+.rbac-scope-select.scope-T {
+  background: var(--brand-050);
+  color: var(--brand);
+  border-color: #C5D7F2;
+}
+
+.rbac-scope-select.scope-O {
+  background: var(--warning-050);
+  color: #B4791A;
+  border-color: #EFD7A3;
+}
+
+.rbac-scope-select.scope-S {
+  background: #EEF0FF;
+  color: #4353B5;
+  border-color: #CBD1FA;
+}
+
+.rbac-scope-select.scope-NONE {
+  background: #F2F4F8;
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+/* Full 5-Role Matrix button cells on Tab 2 */
+.scope-cycle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.scope-cycle-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(28, 73, 140, 0.16);
+  border-color: currentColor;
+}
+
+.scope-cycle-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Editing highlight state */
+.rbac-matrix-card.is-editing .rbac-table {
+  border-color: #B9CEEE;
+  box-shadow: 0 0 0 3px rgba(28, 73, 140, 0.07);
+}
+
+/* Card Footer matching VaiTro.png */
+.rbac-matrix-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 24px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.rbac-updated-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.rbac-dirty-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--warning-050);
+  color: #B4791A;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.rbac-dirty-pill[hidden] {
+  display: none;
+}
+
+.rbac-foot-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Modal Add Role */
+.rbac-dialog {
+  border: 0;
+  border-radius: 14px;
+  padding: 0;
+  width: min(500px, calc(100% - 28px));
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  margin: auto;
+}
+
+.rbac-dialog::backdrop {
+  background: rgba(15, 28, 51, 0.42);
+  backdrop-filter: blur(2px);
+}
+
+.rbac-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.rbac-dialog-head h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.rbac-dialog-body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rbac-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rbac-field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.rbac-field input,
+.rbac-field select,
+.rbac-field textarea {
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font: 400 13.5px var(--font);
+  color: var(--text);
+  background: var(--surface);
+  outline: none;
+}
+
+.rbac-field input:focus,
+.rbac-field select:focus,
+.rbac-field textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(28, 73, 140, 0.12);
+}
+
+.rbac-dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+/* Toast */
+.rbac-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 250;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--brand-700);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.rbac-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .rbac-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rbac-role-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .rbac-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .rbac-header-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .rbac-header-actions .rbac-btn {
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+  .rbac-role-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rbac-matrix-controls,
+  .rbac-group-filter {
+    width: 100%;
+    max-width: 100%;
+  }
+  .rbac-matrix-top {
+    padding: 16px 14px 0;
+  }
+  .rbac-legend,
+  .rbac-table-wrap,
+  .rbac-matrix-foot {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .rbac-matrix-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .rbac-foot-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rbac-btn,
+  .rbac-toast,
+  .scope-cycle-btn {
+    transition: none;
+  }
+}

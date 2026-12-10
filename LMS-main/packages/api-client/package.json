@@ -1,0 +1,27 @@
+{
+  "name": "@lms/api-client",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Typed HTTP Client with JWT Bearer, X-Active-Role, Automatic Refresh & Sprint 1 Endpoints for E-Learning VBS (TKV)",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@lms/shared-types": "*"
+  }
+}

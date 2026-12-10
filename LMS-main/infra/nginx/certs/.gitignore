@@ -1,0 +1,8 @@
+# Ignore generated TLS private keys and certificates in git
+*.pem
+*.key
+*.crt
+*.pfx
+*.srl
+*.cnf
+!.gitignore

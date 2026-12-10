@@ -15,6 +15,13 @@ out/
 .next/
 .turbo/
 .expo/
+*.tsbuildinfo
+
+# Local TLS Certificates & Private Keys
+infra/nginx/certs/*.pem
+infra/nginx/certs/*.key
+infra/nginx/certs/*.crt
+infra/nginx/certs/*.pfx
 
 # Test & Coverage
 coverage/

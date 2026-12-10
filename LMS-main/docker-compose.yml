@@ -1,0 +1,300 @@
+# =============================================================================
+# HỆ THỐNG QUẢN LÝ ĐÀO TẠO TRỰC TUYẾN — E-LEARNING VBS (TẬP ĐOÀN TKV)
+# File: docker-compose.yml
+# Kiến trúc phân tách 3 phân vùng mạng nội bộ chuẩn ATTT Cấp độ 2 (TCVN 11930:2017):
+#   1. dmz_net  (VLAN 10 — DMZ Zone): Chỉ chứa Nginx Reverse Proxy tiếp nhận HTTPS 443
+#   2. app_net  (VLAN 20 — App Zone): Cầu nối nội bộ giữa Nginx <-> Web (3000) & API (4000)
+#   3. data_net (VLAN 30 — Data Zone, internal: true): Cô lập hoàn toàn PostgreSQL 16,
+#               Redis 7 (AOF) và MinIO; không mở cổng ra host/Internet, cấm kết nối từ DMZ.
+# =============================================================================
+
+name: vbs-lms-tkv
+
+services:
+  # ---------------------------------------------------------------------------
+  # 1. CƠ SỞ DỮ LIỆU CHÍNH — POSTGRESQL 16 (DATA ZONE — CÔ LẬP HOÀN TOÀN)
+  # ---------------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: vbs-lms-postgres
+    restart: unless-stopped
+    networks:
+      - data_net
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-lms_vbs}
+      POSTGRES_USER: ${POSTGRES_USER:-lms_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lms_admin_dev_password}
+      TZ: UTC
+      PGTZ: UTC
+    command:
+      - "postgres"
+      - "-c"
+      - "max_connections=200"
+      - "-c"
+      - "shared_buffers=256MB"
+      - "-c"
+      - "wal_level=replica"
+      - "-c"
+      - "log_connections=on"
+      - "-c"
+      - "log_disconnections=on"
+      - "-c"
+      - "log_statement=ddl"
+      - "-c"
+      - "timezone=UTC"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./infra/postgres/01-extensions-and-schema.sql:/docker-entrypoint-initdb.d/01-extensions-and-schema.sql:ro
+      - ./infra/postgres/02-attt-level2-hardening.sql:/docker-entrypoint-initdb.d/02-attt-level2-hardening.sql:ro
+      - ./infra/postgres/03-seed-vbs-tkv.sql:/docker-entrypoint-initdb.d/03-seed-vbs-tkv.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  # ---------------------------------------------------------------------------
+  # 2. IN-MEMORY CACHE, BULLMQ QUEUE & EXAM ANSWER BUFFER — REDIS 7 AOF
+  # ---------------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: vbs-lms-redis
+    restart: unless-stopped
+    networks:
+      - data_net
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_vbs_secret_change_in_prod}
+    command: >
+      sh -c 'exec redis-server
+      --appendonly yes
+      --appendfsync everysec
+      --maxmemory 512mb
+      --maxmemory-policy noeviction
+      --requirepass "$$REDIS_PASSWORD"'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_PASSWORD redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 5s
+
+  # ---------------------------------------------------------------------------
+  # 3. OBJECT STORAGE NỘI BỘ (S3-COMPATIBLE) — MINIO (DATA ZONE)
+  # ---------------------------------------------------------------------------
+  minio:
+    image: minio/minio
+    container_name: vbs-lms-minio
+    restart: unless-stopped
+    networks:
+      - data_net
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-minio_vbs_admin}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-minio_vbs_secret_change_in_prod}
+      MINIO_REGION_NAME: ${S3_REGION:-vn-tkv-1}
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9000/minio/health/live || mc ready local"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  # ---------------------------------------------------------------------------
+  # 4. KHỞI TẠO 4 BUCKET RIÊNG TƯ TRÊN MINIO (CHẶN 100% PUBLIC ANONYMOUS)
+  # ---------------------------------------------------------------------------
+  minio-init:
+    image: minio/mc
+    container_name: vbs-lms-minio-init
+    restart: "no"
+    networks:
+      - data_net
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-minio_vbs_admin}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-minio_vbs_secret_change_in_prod}
+    entrypoint: >
+      /bin/sh -c '
+      set -e;
+      mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD";
+      for bucket in lms-materials lms-scorm lms-submissions lms-certificates; do
+        mc mb --ignore-existing "local/$$bucket";
+        mc anonymous set none "local/$$bucket";
+      done;
+      echo "[VBS-MinIO] Đã khởi tạo 4 bucket riêng tư chuẩn ATTT Cấp độ 2.";
+      '
+
+  # ---------------------------------------------------------------------------
+  # 5. CORE BACKEND API & WORKERS — NESTJS (APP ZONE <-> DATA ZONE)
+  #    Kết nối PostgreSQL bằng tài khoản ít đặc quyền lms_app_user (cấm sửa/xóa audit_logs)
+  # ---------------------------------------------------------------------------
+  api:
+    build:
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+    image: vbs-lms/api:1.0.0
+    container_name: vbs-lms-api
+    restart: unless-stopped
+    networks:
+      - app_net
+      - data_net
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      API_HOST: 0.0.0.0
+      API_PORT: 4000
+      API_PREFIX: /api/v1
+      PUBLIC_WEB_URL: ${PUBLIC_WEB_URL:-https://uat-lms.vbs.edu.vn}
+      SCORM_SANDBOX_URL: ${SCORM_SANDBOX_URL:-https://uat-scorm.vbs.edu.vn}
+      SWAGGER_ENABLED: ${SWAGGER_ENABLED:-false}
+
+      # Kết nối Data Zone qua mạng nội bộ cô lập data_net (dùng role lms_app_user)
+      DATABASE_URL: postgresql://${LMS_APP_DB_USER:-lms_app_user}:${LMS_APP_DB_PASSWORD:-lms_app_dev_password}@postgres:5432/${POSTGRES_DB:-lms_vbs}
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_vbs_secret_change_in_prod}@redis:6379/0
+
+      # MinIO Private Buckets
+      S3_ENDPOINT: http://minio:9000
+      S3_REGION: ${S3_REGION:-vn-tkv-1}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-minio_vbs_admin}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-minio_vbs_secret_change_in_prod}
+      S3_BUCKET_MATERIALS: ${S3_BUCKET_MATERIALS:-lms-materials}
+      S3_BUCKET_SCORM: ${S3_BUCKET_SCORM:-lms-scorm}
+      S3_BUCKET_SUBMISSIONS: ${S3_BUCKET_SUBMISSIONS:-lms-submissions}
+      S3_BUCKET_CERTIFICATES: ${S3_BUCKET_CERTIFICATES:-lms-certificates}
+
+      # Chính sách Xác thực AD-SSO, MFA & Khóa tài khoản ATTT Cấp độ 2
+      AUTH_AD_DRIVER: ${AUTH_AD_DRIVER:-mock-ldap}
+      AD_LDAP_URL: ${AD_LDAP_URL:-ldaps://mock-ad.internal:636}
+      LOCAL_MFA_REQUIRED: ${LOCAL_MFA_REQUIRED:-true}
+      AUTH_LOCKOUT_THRESHOLD: ${AUTH_LOCKOUT_THRESHOLD:-5}
+      AUTH_LOCKOUT_DURATION_MINUTES: ${AUTH_LOCKOUT_DURATION_MINUTES:-15}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-vbs_tkv_attt_level2_jwt_access_secret_change_in_prod}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-vbs_tkv_attt_level2_jwt_refresh_secret_change_in_prod}
+      JWT_ACCESS_TTL: ${JWT_ACCESS_TTL:-15m}
+      JWT_REFRESH_TTL: ${JWT_REFRESH_TTL:-7d}
+
+      # Đồng bộ HR-TKV & Chính sách Khảo thí / Chứng chỉ (P0.4 Signoff)
+      HR_SYNC_DRIVER: ${HR_SYNC_DRIVER:-excel-import}
+      HR_SYNC_CRON: ${HR_SYNC_CRON:-0 2 * * *}
+      HR_READONLY_FIELDS: ${HR_READONLY_FIELDS:-employee_code,full_name,org_id,position_id,title_id}
+      EXAM_ANSWER_FLUSH_MS: ${EXAM_ANSWER_FLUSH_MS:-3000}
+      MAX_ESSAY_UPLOAD_MB: ${MAX_ESSAY_UPLOAD_MB:-20}
+      PRESIGNED_URL_TTL_SEC: ${PRESIGNED_URL_TTL_SEC:-600}
+      MANDATORY_VIDEO_MIN_PCT: ${MANDATORY_VIDEO_MIN_PCT:-95}
+      MANDATORY_MAX_RATE: ${MANDATORY_MAX_RATE:-1.0}
+      DEFAULT_PROCTOR_MODE: ${DEFAULT_PROCTOR_MODE:-BROWSER_GUARD}
+      DEFAULT_MAX_VIOLATIONS: ${DEFAULT_MAX_VIOLATIONS:-3}
+      CERT_CODE_PREFIX: ${CERT_CODE_PREFIX:-VBS}
+      CERT_SIGN_DRIVER: ${CERT_SIGN_DRIVER:-qr-seal}
+      AUDIT_LOG_RETENTION_MONTHS: ${AUDIT_LOG_RETENTION_MONTHS:-24}
+      NTP_SERVER: ${NTP_SERVER:-ntp.tkv.local}
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:4000/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+
+  # ---------------------------------------------------------------------------
+  # 6. GIAO DIỆN NGƯỜI DÙNG — NEXT.JS WEB APP (APP ZONE — ZERO EXTERNAL CDN)
+  # ---------------------------------------------------------------------------
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: /api/v1
+        INTERNAL_API_ORIGIN: http://api:4000
+    image: vbs-lms/web:1.0.0
+    container_name: vbs-lms-web
+    restart: unless-stopped
+    networks:
+      - app_net
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      NEXT_PUBLIC_API_URL: /api/v1
+      INTERNAL_API_ORIGIN: http://api:4000
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+
+  # ---------------------------------------------------------------------------
+  # 7. CỔNG REVERSE PROXY & BẢO VỆ BIÊN — NGINX TLS 1.2/1.3 (DMZ ZONE)
+  #    Điểm vào duy nhất từ bên ngoài (cổng 443 HTTPS / WSS; cổng 80 tự động 301 -> 443)
+  # ---------------------------------------------------------------------------
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: vbs-lms-nginx-dmz
+    restart: unless-stopped
+    networks:
+      - dmz_net
+      - app_net
+    ports:
+      - "${NGINX_HTTP_PORT:-80}:80"
+      - "${NGINX_HTTPS_PORT:-443}:443"
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    volumes:
+      - ./infra/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./infra/nginx/certs:/etc/nginx/certs:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+# =============================================================================
+# PHÂN VÙNG MẠNG LOGIC (NETWORK SEGMENTATION — TCVN 11930:2017 ATTT CẤP ĐỘ 2)
+# =============================================================================
+networks:
+  # Vùng 1 — DMZ Zone (VLAN 10): Giao tiếp biên HTTPS/WSS
+  dmz_net:
+    driver: bridge
+    name: vbs_lms_dmz_net
+
+  # Vùng 2 — Application Zone (VLAN 20): Chỉ định tuyến nội bộ Nginx -> Web/API
+  app_net:
+    driver: bridge
+    name: vbs_lms_app_net
+
+  # Vùng 3 — Data Zone (VLAN 30): Cô lập tuyệt đối (internal: true), cấm đi ra Internet
+  # và cấm kết nối trực tiếp từ DMZ / Web Frontend
+  data_net:
+    driver: bridge
+    internal: true
+    name: vbs_lms_data_net
+
+# =============================================================================
+# LƯU TRỮ BỀN VỮNG (PERSISTENT VOLUMES — PHỤC VỤ BACKUP 3-2-1 RPO <= 1H)
+# =============================================================================
+volumes:
+  pg_data:
+    name: vbs_lms_pg_data
+  redis_data:
+    name: vbs_lms_redis_data
+  minio_data:
+    name: vbs_lms_minio_data

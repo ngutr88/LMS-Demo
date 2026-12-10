@@ -1,0 +1,27 @@
+{
+  "name": "lms-vbs-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hệ thống Quản lý Đào tạo Trực tuyến E-Learning VBS — Tập đoàn Công nghiệp Than - Khoáng sản Việt Nam (TKV)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "packageManager": "npm@11.11.0",
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2"
+  }
+}

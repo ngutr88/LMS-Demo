@@ -1,0 +1,24 @@
+{
+  "name": "@lms/design-tokens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VBS-TKV Brand Design Tokens, CSS Root Variables & Vietnamese Locale Formatters",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  }
+}

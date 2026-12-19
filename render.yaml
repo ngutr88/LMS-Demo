@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: lms-vbs-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: codex/lms-render-demo-20261219
+    rootDir: LMS-main
+    dockerfilePath: ./infra/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: DEMO_ACCESS_CODE
+        sync: false

@@ -3,6 +3,7 @@
   "collection": "@nestjs/schematics",
   "sourceRoot": "src",
   "compilerOptions": {
+    "assets": ["modules/phase3/pdf-text.worker.mjs"],
     "deleteOutDir": true,
     "tsConfigPath": "tsconfig.build.json"
   }

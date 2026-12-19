@@ -6,10 +6,16 @@ import { normalizeMaterializedPath, RoleCode, ROLES } from '@lms/shared-types';
 import { IS_PUBLIC_KEY } from '../constants';
 import { AuthenticatedUserContext } from '../decorators';
 import { AppException } from '../exceptions/app.exception';
-import { generateTraceId } from '../crypto.util';
+import { buildJwtVerifyOptions, generateTraceId } from '../crypto.util';
 import { extractClientIp, extractUserAgent, httpMethodToAuditAction } from '../request-context.util';
 import { LmsStoreService } from '../../storage/lms-store.service';
 import { AuditLogService } from '../../modules/audit/audit-log.service';
+import { ExamJwtCache } from './exam-jwt-cache';
+import {
+  ExamAccessLookup, examAccessSnapshot, examScopes, type ExamAccessSnapshot, type ExamScopes,
+} from './exam-access';
+import { startExamTiming } from '../../modules/exams/exam-timing';
+import { ownsExam } from '../../modules/exams/exam-shard';
 
 export interface JwtAccessPayload {
   sub: string;
@@ -23,6 +29,10 @@ export interface JwtAccessPayload {
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
+  private readonly examJwt = new ExamJwtCache();
+  private readonly examAccess = process.env.EXAM_CLUSTER_ID && process.env.EXAM_WORKER_INDEX !== undefined
+    ? new ExamAccessLookup() : undefined;
+
   constructor(
     private readonly reflector: Reflector,
     private readonly jwtService: JwtService,
@@ -33,7 +43,12 @@ export class JwtAuthGuard implements CanActivate {
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const req = context
       .switchToHttp()
-      .getRequest<Request & { traceId?: string; auth?: AuthenticatedUserContext }>();
+      .getRequest<Request & {
+        traceId?: string;
+        auth?: AuthenticatedUserContext;
+        [examAccessSnapshot]?: ExamAccessSnapshot;
+        [examScopes]?: ExamScopes;
+      }>();
 
     if (!req.traceId) {
       req.traceId = generateTraceId();
@@ -57,13 +72,13 @@ export class JwtAuthGuard implements CanActivate {
       throw new AppException('AUTH_UNAUTHORIZED');
     }
 
-    let payload: JwtAccessPayload;
+    let payload: Pick<JwtAccessPayload, 'sub' | 'purpose' | 'activeRole'>;
     try {
-      payload = await this.jwtService.verifyAsync<JwtAccessPayload>(token, {
-        secret:
-          process.env.JWT_ACCESS_SECRET ||
-          'vbs_tkv_attt_level2_jwt_access_secret_change_in_prod',
-      });
+      // Cả API đơn tiến trình và worker đều kiểm tra lại tài khoản và RBAC
+      // ở mỗi yêu cầu. Chỉ dùng lại chữ ký JWT trên các tuyến phòng thi.
+      payload = this.examAccess || /\/exams\/(?:learner\/sessions|sessions\/[^/]+\/start|attempts\/[^/]+\/(?:submit|answers|result))\/?$/i.test(req.path)
+        ? this.examJwt.verify(this.jwtService, token)
+        : this.jwtService.verify<JwtAccessPayload>(token, buildJwtVerifyOptions());
     } catch (err: unknown) {
       const errName = err && typeof err === 'object' && 'name' in err ? String((err as { name: unknown }).name) : '';
       if (errName === 'TokenExpiredError') {
@@ -76,7 +91,24 @@ export class JwtAuthGuard implements CanActivate {
       throw new AppException('AUTH_MFA_REQUIRED');
     }
 
-    const user = this.store.findUserRecordById(payload.sub);
+    let access: ExamAccessSnapshot | undefined;
+    if (this.examAccess) {
+      // Only record a fixed route suffix, never the learner, attempt or URL.
+      const step = /\/(sessions|start|answers|submit|result)\/?$/i.exec(req.path)?.[1].toLowerCase();
+      const attached = req[examAccessSnapshot];
+      const end = step ? startExamTiming(step + (attached === undefined ? '.access' : '.attached')) : undefined;
+      try {
+        // HTTP requests have no attachment. An explicit null means the
+        // coordinator found no account and must never trigger another lookup.
+        access = attached === undefined ? await this.examAccess.lookup(payload.sub) : attached;
+        if (!access?.user?.id || access.user.id !== payload.sub) {
+          throw new AppException('AUTH_UNAUTHORIZED');
+        }
+      } finally {
+        end?.();
+      }
+    }
+    const user = this.examAccess ? access?.user : this.store.findUserRecordById(payload.sub);
     if (!user) {
       throw new AppException('AUTH_UNAUTHORIZED');
     }
@@ -95,7 +127,7 @@ export class JwtAuthGuard implements CanActivate {
       }
       // Tự động mở khóa khi hết hạn khóa tạm thời 15 phút
       user.lockedUntil = null;
-      user.failedLoginCount = 0;
+      if ('failedLoginCount' in user) user.failedLoginCount = 0;
       if (user.status === 'LOCKED') {
         user.status = 'ACTIVE';
       }
@@ -114,7 +146,10 @@ export class JwtAuthGuard implements CanActivate {
         ? (headerRoleRaw.trim().toUpperCase() as RoleCode)
         : undefined;
 
-    const userOrg = this.store.getOrganizationById(user.orgId);
+    const getOrg = (id: string) => access
+      ? access.organizations.find(org => org?.id === id)
+      : this.store.getOrganizationById(id);
+    const userOrg = getOrg(user.orgId);
     const userOrgName = userOrg?.name ?? 'Đơn vị không xác định';
     const userOrgPath = normalizeMaterializedPath(userOrg?.materializedPath ?? '/TKV/');
 
@@ -153,11 +188,25 @@ export class JwtAuthGuard implements CanActivate {
         ? payload.activeRole
         : assignedRoles[0]);
 
+    // Cổng chỉ định tuyến theo gợi ý. Worker đối chiếu danh tính đã xác minh
+    // trước khi đọc lượt thi. Giám thị được định tuyến theo chủ bài, không theo người gọi.
+    if (this.examAccess && activeRole === 'HV' && !ownsExam(payload.sub)) {
+      throw new AppException('DATA_SCOPE_FORBIDDEN');
+    }
+
     const activeAssignment = user.roleAssignments.find((ra) => ra.role === activeRole);
     const scopedOrgId = activeAssignment?.scopedOrgId || user.orgId;
-    const scopedOrg = this.store.getOrganizationById(scopedOrgId) ?? userOrg;
+    const scopedOrg = scopedOrgId === user.orgId ? userOrg : getOrg(scopedOrgId);
+    if (access) {
+      if (!userOrg?.materializedPath || !scopedOrg?.materializedPath) {
+        throw new AppException('DATA_SCOPE_FORBIDDEN');
+      }
+      req[examScopes] = access.permissions[activeRole] ?? {};
+    }
     const scopedOrgName = scopedOrg?.name ?? userOrgName;
-    const scopedOrgPath = normalizeMaterializedPath(scopedOrg?.materializedPath ?? userOrgPath);
+    const scopedOrgPath = scopedOrg && scopedOrg !== userOrg
+      ? normalizeMaterializedPath(scopedOrg.materializedPath ?? userOrgPath)
+      : userOrgPath;
 
     req.auth = {
       userId: user.id,

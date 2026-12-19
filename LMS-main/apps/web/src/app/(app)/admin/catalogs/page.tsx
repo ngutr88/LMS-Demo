@@ -35,7 +35,6 @@ import {
   AdminKpiCard,
   AdminPageHeader,
   AdminTableSkeleton,
-  AdminToastViewport,
   countOrganizationTreeNodes,
   useAdminToast,
 } from '@/components/admin/AdminUi';
@@ -76,7 +75,7 @@ const TAB_CONFIG: Array<{
 
 export default function AdminCatalogsPage() {
   const queryClient = useQueryClient();
-  const { toasts, pushToast, dismissToast } = useAdminToast();
+  const { pushToast } = useAdminToast();
 
   const [activeTab, setActiveTab] = useState<CatalogType>('organizations');
   const [itemSearch, setItemSearch] = useState('');
@@ -505,8 +504,6 @@ export default function AdminCatalogsPage() {
           await upsertMutation.mutateAsync({ type, payload });
         }}
       />
-
-      <AdminToastViewport toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

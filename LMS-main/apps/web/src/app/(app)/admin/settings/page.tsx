@@ -27,7 +27,6 @@ import {
   AdminBreadcrumb,
   AdminErrorBanner,
   AdminPageHeader,
-  AdminToastViewport,
   extractErrorMessage,
   useAdminToast,
 } from '@/components/admin/AdminUi';
@@ -109,7 +108,7 @@ function deepCloneSettings(src: SystemSettingsDto): SystemSettingsDto {
 
 export default function AdminSettingsPage() {
   const queryClient = useQueryClient();
-  const { toasts, pushToast, dismissToast } = useAdminToast();
+  const { pushToast } = useAdminToast();
 
   const [draft, setDraft] = useState<SystemSettingsDto>(() =>
     deepCloneSettings(DEFAULT_SETTINGS_FALLBACK)
@@ -991,8 +990,6 @@ export default function AdminSettingsPage() {
           </div>
         </div>
       ) : null}
-
-      <AdminToastViewport toasts={toasts} onDismiss={dismissToast} />
     </form>
   );
 }

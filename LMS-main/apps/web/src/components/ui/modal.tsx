@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useId } from 'react';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
@@ -23,6 +23,8 @@ export function Modal({
   footer,
   maxWidthClassName = 'max-w-lg',
 }: ModalProps) {
+  const titleId = useId();
+
   useEffect(() => {
     if (!open) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -40,7 +42,7 @@ export function Modal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-labelledby="vbs-modal-title"
+      aria-labelledby={titleId}
       className="fixed inset-0 z-[100] flex items-center justify-center p-4"
     >
       <div
@@ -55,8 +57,8 @@ export function Modal({
         )}
       >
         <div className="flex items-start justify-between gap-4 border-b border-vbs-border px-5 py-4">
-          <div>
-            <h2 id="vbs-modal-title" className="text-[17px] font-bold text-vbs-text">
+          <div className="min-w-0">
+            <h2 id={titleId} className="text-[17px] font-bold leading-snug text-vbs-text">
               {title}
             </h2>
             {description ? (
@@ -67,7 +69,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Đóng hộp thoại"
-            className="rounded-lg p-1.5 text-vbs-faint transition-colors hover:bg-vbs-bg hover:text-vbs-text"
+            className="rounded-lg p-1.5 text-vbs-faint transition-colors hover:bg-vbs-bg hover:text-vbs-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
           >
             <X className="h-4 w-4" />
           </button>
@@ -76,7 +78,7 @@ export function Modal({
         <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
 
         {footer ? (
-          <div className="flex items-center justify-end gap-2.5 border-t border-vbs-border bg-vbs-surface2 px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-vbs-border bg-vbs-surface2 px-5 py-3.5">
             {footer}
           </div>
         ) : null}

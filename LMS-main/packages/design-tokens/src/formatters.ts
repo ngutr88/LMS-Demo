@@ -51,6 +51,14 @@ export function formatDateVN(
   return `${parts.day}/${parts.month}/${parts.year}`;
 }
 
+/** Khóa ngày YYYY-MM-DD cho lưới lịch theo múi giờ Việt Nam. */
+export function calendarDateKeyVN(input: Date | string): string {
+  const date = toValidDate(input);
+  if (!date) return '';
+  const parts = getVnDateTimeParts(date);
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
 /**
  * Định dạng ngày giờ đầy đủ chuẩn Việt Nam: DD/MM/YYYY HH:mm:ss (múi giờ Asia/Ho_Chi_Minh UTC+7)
  */

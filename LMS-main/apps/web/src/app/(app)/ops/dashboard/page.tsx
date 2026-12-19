@@ -2,7 +2,9 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { useQuery } from '@tanstack/react-query';
 import {
+  AlertTriangle,
   Award,
   Banknote,
   BookOpen,
@@ -10,17 +12,36 @@ import {
   CalendarDays,
   CheckSquare,
   ClipboardCheck,
-  Flag,
+  Clock,
+  FilePenLine,
   Plus,
+  RefreshCw,
   ShieldCheck,
-  Target,
+  UserCheck,
   Users,
 } from 'lucide-react';
-import { ROLE_LABELS_VN } from '@lms/shared-types';
-import { formatNumberVN } from '@lms/design-tokens';
+import { apiClient } from '@lms/api-client';
+import {
+  ENROLLMENT_SOURCE_LABELS_VN,
+  ROLE_LABELS_VN,
+} from '@lms/shared-types';
+import {
+  formatDateTimeVN,
+  formatDateVN,
+  formatNumberVN,
+  formatPercentVN,
+} from '@lms/design-tokens';
 import { Badge, DataScopeBadge } from '@/components/ui/badge';
+import { EmptyState, Skeleton } from '@/components/ui/feedback';
 import { PermissionGate } from '@/components/shell/permission-gate';
+import {
+  ClassStatusBadge,
+  DeliveryModeBadge,
+  extractOpsError,
+} from '@/components/ops/OpsUi';
+import { AssignmentStatusBadge } from '@/components/assignments';
 import { useAuthStore } from '@/stores/auth-store';
+import { cn } from '@/lib/cn';
 
 export default function TrainingOpsDashboardPage() {
   const user = useAuthStore((s) => s.user);
@@ -35,6 +56,21 @@ export default function TrainingOpsDashboardPage() {
   const orgPath = user?.organization?.materializedPath ?? user?.orgPath ?? '/TKV/VBS/';
   const isPureInstructor = activeRole === 'GV';
 
+  const dashboardQuery = useQuery({
+    queryKey: ['ops-dashboard', activeRole],
+    queryFn: () => apiClient.getOpsDashboard(),
+  });
+
+  const dashboard = dashboardQuery.data?.data ?? null;
+  const kpis = dashboard?.kpis;
+  const recentClasses = dashboard?.recentClasses ?? [];
+  const pendingGrading = dashboard?.pendingGradingSubmissions ?? [];
+  const pendingEnrollments = dashboard?.pendingEnrollments ?? [];
+
+  const errorInfo = dashboardQuery.isError
+    ? extractOpsError(dashboardQuery.error, 'Không thể tải dữ liệu Tổng quan Nghiệp vụ Đào tạo.')
+    : null;
+
   return (
     <div className="space-y-5">
       {/* Header */}
@@ -45,21 +81,31 @@ export default function TrainingOpsDashboardPage() {
           </div>
           <h1 className="mt-1 text-[23px] font-bold tracking-tight text-vbs-text">
             {isPureInstructor
-              ? 'Không gian Giảng dạy & Khảo thí (Giảng viên)'
-              : 'Tổng quan Quản lý Đào tạo & Kế hoạch (CBQL)'}
+              ? 'Không gian Giảng dạy & Chấm bài (Giảng viên)'
+              : 'Tổng quan Quản lý Đào tạo & Vận hành (CBQL)'}
           </h1>
           <p className="mt-0.5 text-[13.5px] text-vbs-muted">
-            {orgName} (<code className="text-brand">{orgPath}</code>) · Quý III/2026
+            {orgName} (<code className="text-brand">{orgPath}</code>)
+            {dashboard?.generatedAt
+              ? ` · Cập nhật lúc ${formatDateTimeVN(dashboard.generatedAt)}`
+              : ''}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <PermissionGate permission="PLAN_BUDGET">
-            <Link href="/ops/annual-plans" className="vbs-btn vbs-btn-secondary">
-              <CalendarDays className="h-4 w-4" />
-              Kế hoạch năm (CBQL)
-            </Link>
-          </PermissionGate>
+          <button
+            type="button"
+            onClick={() => void dashboardQuery.refetch()}
+            disabled={dashboardQuery.isFetching}
+            className="vbs-btn vbs-btn-secondary"
+          >
+            <RefreshCw className={cn('h-4 w-4', dashboardQuery.isFetching && 'animate-spin')} />
+            Làm mới
+          </button>
+          <Link href="/ops/assignments" className="vbs-btn vbs-btn-secondary">
+            <FilePenLine className="h-4 w-4" />
+            Chấm bài tự luận
+          </Link>
           <Link href="/ops/classes" className="vbs-btn vbs-btn-primary">
             <Plus className="h-4 w-4" />
             Quản lý lớp học
@@ -77,7 +123,7 @@ export default function TrainingOpsDashboardPage() {
             </span>
             <Badge variant="brand">Vai trò: {ROLE_LABELS_VN[activeRole]}</Badge>
             <span className="inline-flex items-center gap-1 text-vbs-muted">
-              Lớp học / Học liệu: <DataScopeBadge scope={classScope} showLabel />
+              Lớp học / Chấm bài: <DataScopeBadge scope={classScope} showLabel />
             </span>
             <span className="inline-flex items-center gap-1 text-vbs-muted">
               Kế hoạch / Chứng chỉ: <DataScopeBadge scope={planScope} />
@@ -88,63 +134,334 @@ export default function TrainingOpsDashboardPage() {
             Cây đơn vị hiệu lực: <code className="font-bold text-brand">{orgPath}</code>
           </div>
         </div>
-        {isPureInstructor ? (
-          <p className="mt-2 text-[12px] text-vbs-muted">
-            Đang ở chế độ <strong>Giảng viên thuần túy (GV)</strong>: Các phân hệ quản trị chỉ dành
-            cho <code>CBQL</code> (<em>Kế hoạch năm, Chi phí đào tạo, Xét hoàn thành, Quản lý chứng
-            chỉ, Khung năng lực</em>) đã được ẩn tự động bởi <code>&lt;PermissionGate&gt;</code> trên
-            cả Sidebar và trang Tổng quan.
-          </p>
-        ) : null}
       </div>
 
-      {/* 4 Thẻ KPI Nghiệp vụ */}
+      {/* Lỗi tải dữ liệu */}
+      {errorInfo ? (
+        <div className="vbs-card flex flex-wrap items-center justify-between gap-3 border-danger/30 bg-danger-50/70 p-4 text-[13px] text-danger">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0" />
+            <span>{errorInfo.message}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => void dashboardQuery.refetch()}
+            className="vbs-btn vbs-btn-secondary text-[12px]"
+          >
+            Thử lại
+          </button>
+        </div>
+      ) : null}
+
+      {/* 4 Thẻ KPI Nghiệp vụ (Dữ liệu sống từ apiClient.getOpsDashboard) */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="vbs-card relative p-5">
-          <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-[11px] bg-brand-50 text-brand">
-            <BookOpen className="h-5 w-5" />
+        {dashboardQuery.isLoading ? (
+          [1, 2, 3, 4].map((i) => (
+            <div key={i} className="vbs-card space-y-2.5 p-5">
+              <Skeleton className="h-4 w-32" />
+              <Skeleton className="h-8 w-20" />
+              <Skeleton className="h-3.5 w-28" />
+            </div>
+          ))
+        ) : (
+          <>
+            <div className="vbs-card relative p-5">
+              <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-[11px] bg-brand-50 text-brand">
+                <BookOpen className="h-5 w-5" />
+              </div>
+              <div className="text-[12.5px] font-medium text-vbs-muted">Lớp đang phụ trách</div>
+              <div className="vbs-tabular mt-2 text-[28px] font-bold text-vbs-text">
+                {formatNumberVN(kpis?.activeClassesCount ?? 0, 0)}
+              </div>
+              <div className="mt-1.5 text-[12px] font-semibold text-brand">
+                {kpis?.averageCompletionPct !== undefined
+                  ? `Tiến độ TB: ${formatPercentVN(kpis.averageCompletionPct, 0)}`
+                  : 'Trong phạm vi được phân công'}
+              </div>
+            </div>
+
+            <div className="vbs-card relative p-5">
+              <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-[11px] bg-success-50 text-success">
+                <Users className="h-5 w-5" />
+              </div>
+              <div className="text-[12.5px] font-medium text-vbs-muted">Tổng học viên</div>
+              <div className="vbs-tabular mt-2 text-[28px] font-bold text-vbs-text">
+                {formatNumberVN(kpis?.totalLearnersCount ?? 0, 0)}
+              </div>
+              <div className="mt-1.5 text-[12px] font-semibold text-success">
+                Đang ghi danh trong phạm vi
+              </div>
+            </div>
+
+            <div className="vbs-card relative p-5">
+              <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-[11px] bg-warning-50 text-[#B4791A]">
+                <UserCheck className="h-5 w-5" />
+              </div>
+              <div className="text-[12.5px] font-medium text-vbs-muted">Đăng ký chờ duyệt</div>
+              <div className="vbs-tabular mt-2 text-[28px] font-bold text-vbs-text">
+                {formatNumberVN(kpis?.pendingEnrollmentsCount ?? 0, 0)}
+              </div>
+              <div className="mt-1.5 text-[12px] font-semibold text-[#B4791A]">
+                {(kpis?.pendingEnrollmentsCount ?? 0) > 0
+                  ? 'Cần xem xét phê duyệt'
+                  : 'Không có hồ sơ tồn đọng'}
+              </div>
+            </div>
+
+            <div className="vbs-card relative p-5">
+              <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-[11px] bg-accent-50 text-accent">
+                <ClipboardCheck className="h-5 w-5" />
+              </div>
+              <div className="text-[12.5px] font-medium text-vbs-muted">Bài tự luận chờ chấm</div>
+              <div className="vbs-tabular mt-2 text-[28px] font-bold text-vbs-text">
+                {formatNumberVN(kpis?.pendingGradingCount ?? 0, 0)}
+              </div>
+              <div className="mt-1.5 text-[12px] font-semibold text-brand">
+                <Link href="/ops/assignments" className="hover:underline">
+                  Mở danh sách chấm bài →
+                </Link>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Bảng Lớp học gần đây */}
+      <div className="vbs-card overflow-hidden p-5">
+        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-[16px] font-bold text-vbs-text">Lớp học gần đây</h2>
+            <p className="text-[12px] text-vbs-muted">
+              Các lớp đào tạo đang vận hành thuộc phạm vi quản lý của bạn
+            </p>
           </div>
-          <div className="text-[12.5px] font-medium text-vbs-muted">
-            {isPureInstructor ? 'Lớp được phân công giảng dạy' : 'Lớp đào tạo đang mở'}
-          </div>
-          <div className="vbs-tabular mt-2 text-[28px] font-bold text-vbs-text">
-            {isPureInstructor ? '6' : '28'}
-          </div>
-          <div className="mt-1.5 text-[12px] font-semibold text-success">+2 lớp khai giảng mới</div>
+          <Link
+            href="/ops/classes"
+            className="text-[12.5px] font-semibold text-brand hover:underline"
+          >
+            Xem toàn bộ lớp học →
+          </Link>
         </div>
 
-        <div className="vbs-card relative p-5">
-          <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-[11px] bg-success-50 text-success">
-            <Users className="h-5 w-5" />
+        {dashboardQuery.isLoading ? (
+          <div className="space-y-2.5">
+            {[1, 2, 3].map((i) => (
+              <Skeleton key={i} className="h-12 w-full" />
+            ))}
           </div>
-          <div className="text-[12.5px] font-medium text-vbs-muted">Học viên trong phạm vi</div>
-          <div className="vbs-tabular mt-2 text-[28px] font-bold text-vbs-text">
-            {isPureInstructor ? formatNumberVN(245) : formatNumberVN(1842)}
+        ) : recentClasses.length === 0 ? (
+          <EmptyState
+            icon={<BookOpen className="h-5 w-5" />}
+            title="Chưa có lớp học nào trong phạm vi"
+            description="Khi có lớp học được phân công hoặc mở mới trong đơn vị, danh sách sẽ hiển thị tại đây."
+          />
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-[13px]">
+              <thead>
+                <tr className="border-b border-vbs-border bg-vbs-surface2 text-[11.5px] font-semibold uppercase tracking-wider text-vbs-muted">
+                  <th className="px-3.5 py-2.5">Mã &amp; Tên lớp học</th>
+                  <th className="px-3.5 py-2.5">Giảng viên</th>
+                  <th className="px-3.5 py-2.5">Hình thức</th>
+                  <th className="px-3.5 py-2.5">Sĩ số</th>
+                  <th className="px-3.5 py-2.5">Tiến độ TB</th>
+                  <th className="px-3.5 py-2.5">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-vbs-border">
+                {recentClasses.map((cls) => {
+                  const pct = Math.max(0, Math.min(100, Math.round(cls.averageProgressPct ?? 0)));
+                  return (
+                    <tr key={cls.id} className="hover:bg-brand-50/35">
+                      <td className="px-3.5 py-3">
+                        <div className="font-bold text-vbs-text">
+                          {cls.code} · {cls.name}
+                        </div>
+                        <div className="mt-0.5 text-[11.5px] text-vbs-faint">
+                          {cls.courseTitle} · {formatDateVN(cls.startDate)} – {formatDateVN(cls.endDate)}
+                        </div>
+                      </td>
+                      <td className="px-3.5 py-3 text-vbs-text">
+                        {cls.instructorName ?? <span className="text-vbs-faint">Chưa phân công</span>}
+                      </td>
+                      <td className="px-3.5 py-3">
+                        <DeliveryModeBadge mode={cls.deliveryMode} />
+                      </td>
+                      <td className="vbs-tabular px-3.5 py-3 font-medium text-vbs-text">
+                        {formatNumberVN(cls.activeCount, 0)}/{formatNumberVN(cls.maxLearners, 0)}
+                      </td>
+                      <td className="px-3.5 py-3">
+                        <div className="flex items-center gap-2">
+                          <div className="h-2 w-20 overflow-hidden rounded-full bg-[#EAEEF6]">
+                            <div
+                              className={cn(
+                                'h-full rounded-full',
+                                pct >= 85 ? 'bg-success' : 'bg-brand'
+                              )}
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                          <span className="vbs-tabular text-[12px] font-semibold text-vbs-muted">
+                            {pct}%
+                          </span>
+                        </div>
+                      </td>
+                      <td className="px-3.5 py-3">
+                        <ClassStatusBadge status={cls.status} />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
-          <div className="mt-1.5 text-[12px] font-semibold text-success">92,4% tỷ lệ chuyên cần</div>
+        )}
+      </div>
+
+      {/* 2 Khối nghiệp vụ xử lý nhanh: Bài tự luận chờ chấm & Đăng ký chờ phê duyệt (CBQL) */}
+      <div className="grid gap-5 lg:grid-cols-2">
+        {/* Khối Bài tự luận chờ chấm */}
+        <div className="vbs-card flex flex-col justify-between p-5">
+          <div>
+            <div className="mb-3.5 flex items-center justify-between gap-2">
+              <div>
+                <h2 className="text-[16px] font-bold text-vbs-text">Bài tự luận chờ chấm</h2>
+                <p className="text-[12px] text-vbs-muted">
+                  Các bài nộp mới nhất của học viên đang chờ Giảng viên chấm điểm
+                </p>
+              </div>
+              <Link
+                href="/ops/assignments"
+                className="shrink-0 text-[12.5px] font-semibold text-brand hover:underline"
+              >
+                Chấm bài ngay →
+              </Link>
+            </div>
+
+            {dashboardQuery.isLoading ? (
+              <div className="space-y-2.5">
+                {[1, 2, 3].map((i) => (
+                  <Skeleton key={i} className="h-14 w-full" />
+                ))}
+              </div>
+            ) : pendingGrading.length === 0 ? (
+              <EmptyState
+                icon={<ClipboardCheck className="h-5 w-5" />}
+                title="Không có bài tự luận chờ chấm"
+                description="Tất cả bài nộp tự luận trong phạm vi của bạn đã được xử lý."
+                className="py-8"
+              />
+            ) : (
+              <ul className="divide-y divide-vbs-border">
+                {pendingGrading.map((item) => (
+                  <li
+                    key={item.submissionId}
+                    className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-1 last:pb-1"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-[13.5px] font-bold text-vbs-text">
+                        {item.assignmentTitle}
+                      </div>
+                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-vbs-muted">
+                        <span className="font-semibold text-vbs-text">
+                          {item.learnerFullName}
+                        </span>
+                        {item.learnerEmployeeCode ? <span>({item.learnerEmployeeCode})</span> : null}
+                        <span>· Lớp {item.classCode}</span>
+                      </div>
+                      <div className="mt-0.5 flex items-center gap-1 text-[11.5px] text-vbs-faint">
+                        <Clock className="h-3 w-3" />
+                        Nộp lúc {formatDateTimeVN(item.submittedAt)}
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-2">
+                      <AssignmentStatusBadge status={item.status} />
+                      <Link
+                        href={`/ops/assignments?assignmentId=${encodeURIComponent(item.assignmentId)}`}
+                        className="vbs-btn vbs-btn-secondary px-3 py-1.5 text-[12px]"
+                      >
+                        Chấm điểm
+                      </Link>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
 
-        <div className="vbs-card relative p-5">
-          <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-[11px] bg-warning-50 text-[#B4791A]">
-            <ClipboardCheck className="h-5 w-5" />
-          </div>
-          <div className="text-[12.5px] font-medium text-vbs-muted">
-            {isPureInstructor ? 'Bài tự luận chờ chấm' : 'Hồ sơ đăng ký chờ duyệt'}
-          </div>
-          <div className="vbs-tabular mt-2 text-[28px] font-bold text-vbs-text">
-            {isPureInstructor ? '14' : '37'}
-          </div>
-          <div className="mt-1.5 text-[12px] font-semibold text-[#B4791A]">Cần xử lý trong tuần</div>
-        </div>
+        {/* Khối Đăng ký chờ phê duyệt — bọc PermissionGate permission="CLASS_ENROLL" để ẩn với GV thuần túy */}
+        <PermissionGate permission="CLASS_ENROLL">
+          <div className="vbs-card flex flex-col justify-between p-5">
+            <div>
+              <div className="mb-3.5 flex items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-[16px] font-bold text-vbs-text">Đăng ký chờ phê duyệt</h2>
+                  <p className="text-[12px] text-vbs-muted">
+                    Hồ sơ học viên đăng ký lớp cần Cán bộ quản lý đào tạo xem xét
+                  </p>
+                </div>
+                <Link
+                  href="/ops/classes"
+                  className="shrink-0 text-[12.5px] font-semibold text-brand hover:underline"
+                >
+                  Duyệt tại Lớp học →
+                </Link>
+              </div>
 
-        <div className="vbs-card relative p-5">
-          <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-[11px] bg-accent-50 text-accent">
-            <Target className="h-5 w-5" />
+              {dashboardQuery.isLoading ? (
+                <div className="space-y-2.5">
+                  {[1, 2, 3].map((i) => (
+                    <Skeleton key={i} className="h-14 w-full" />
+                  ))}
+                </div>
+              ) : pendingEnrollments.length === 0 ? (
+                <EmptyState
+                  icon={<UserCheck className="h-5 w-5" />}
+                  title="Không có đăng ký chờ phê duyệt"
+                  description="Toàn bộ yêu cầu ghi danh lớp học trong phạm vi đơn vị đã được duyệt."
+                  className="py-8"
+                />
+              ) : (
+                <ul className="divide-y divide-vbs-border">
+                  {pendingEnrollments.map((item) => (
+                    <li
+                      key={item.enrollmentId}
+                      className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-1 last:pb-1"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate text-[13.5px] font-bold text-vbs-text">
+                          {item.learnerFullName}
+                          {item.learnerEmployeeCode ? (
+                            <span className="ml-1.5 text-[12px] font-medium text-vbs-muted">
+                              ({item.learnerEmployeeCode})
+                            </span>
+                          ) : null}
+                        </div>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[12px] text-vbs-muted">
+                          <span className="font-semibold text-brand">{item.classCode}</span>
+                          <span>· {item.className}</span>
+                        </div>
+                        <div className="mt-0.5 text-[11.5px] text-vbs-faint">
+                          {item.learnerOrgName ? `${item.learnerOrgName} · ` : ''}
+                          {ENROLLMENT_SOURCE_LABELS_VN[item.source]} · {formatDateTimeVN(item.enrolledAt)}
+                        </div>
+                      </div>
+
+                      <Link
+                        href="/ops/classes"
+                        className="vbs-btn vbs-btn-secondary shrink-0 px-3 py-1.5 text-[12px]"
+                      >
+                        Xét duyệt
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
-          <div className="text-[12.5px] font-medium text-vbs-muted">Tỷ lệ hoàn thành tiến độ</div>
-          <div className="vbs-tabular mt-2 text-[28px] font-bold text-vbs-text">74%</div>
-          <div className="mt-1.5 text-[12px] font-semibold text-success">+8% so với Quý II/2026</div>
-        </div>
+        </PermissionGate>
       </div>
 
       {/* Khối chức năng đặc quyền CBQL (được bảo vệ bởi PermissionGate) */}
@@ -172,7 +489,7 @@ export default function TrainingOpsDashboardPage() {
               <div>
                 <div className="text-[13.5px] font-bold text-vbs-text">Kế hoạch đào tạo năm</div>
                 <div className="mt-0.5 text-[12px] text-vbs-muted">
-                  Phân bổ chỉ tiêu Quý III–IV/2026
+                  Phân bổ chỉ tiêu đào tạo toàn tập đoàn
                 </div>
               </div>
             </Link>
@@ -218,139 +535,6 @@ export default function TrainingOpsDashboardPage() {
           </div>
         </div>
       </PermissionGate>
-
-      {/* Bảng lớp học & Biểu đồ SVG nội bộ */}
-      <div className="grid gap-5 lg:grid-cols-3">
-        <div className="vbs-card overflow-hidden p-5 lg:col-span-2">
-          <div className="mb-3.5 flex items-center justify-between">
-            <h2 className="text-[16px] font-bold text-vbs-text">Lớp học đang vận hành</h2>
-            <Link
-              href="/ops/classes"
-              className="text-[12.5px] font-semibold text-brand hover:underline"
-            >
-              Danh sách lớp học →
-            </Link>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-[13px]">
-              <thead>
-                <tr className="border-b border-vbs-border bg-vbs-surface2 text-[11.5px] font-semibold uppercase tracking-wider text-vbs-muted">
-                  <th className="px-3.5 py-2.5">Mã &amp; Tên lớp học</th>
-                  <th className="px-3.5 py-2.5">Giảng viên</th>
-                  <th className="px-3.5 py-2.5">Sĩ số</th>
-                  <th className="px-3.5 py-2.5">Tiến độ</th>
-                  <th className="px-3.5 py-2.5">Trạng thái</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-vbs-border">
-                <tr className="hover:bg-brand-50/40">
-                  <td className="px-3.5 py-3">
-                    <div className="font-bold text-vbs-text">AT-2026-12 · An toàn lao động mỏ</div>
-                    <div className="text-[11.5px] text-vbs-faint">
-                      Online + Sát hạch tập trung · Khai giảng 05/07/2026
-                    </div>
-                  </td>
-                  <td className="px-3.5 py-3 text-vbs-text">ThS. Trần Minh</td>
-                  <td className="vbs-tabular px-3.5 py-3">42/45</td>
-                  <td className="px-3.5 py-3">
-                    <div className="h-2 w-24 overflow-hidden rounded-full bg-[#EAEEF6]">
-                      <div className="h-full w-[62%] rounded-full bg-brand" />
-                    </div>
-                  </td>
-                  <td className="px-3.5 py-3">
-                    <Badge variant="brand">Đang diễn ra</Badge>
-                  </td>
-                </tr>
-
-                <tr className="hover:bg-brand-50/40">
-                  <td className="px-3.5 py-3">
-                    <div className="font-bold text-vbs-text">
-                      QTKD-2026-04 · Quản trị chi phí khai thác
-                    </div>
-                    <div className="text-[11.5px] text-vbs-faint">
-                      Blended · Công ty Than Hà Lầm &amp; Núi Béo
-                    </div>
-                  </td>
-                  <td className="px-3.5 py-3 text-vbs-text">TS. Lê Thị Hoa</td>
-                  <td className="vbs-tabular px-3.5 py-3">48/50</td>
-                  <td className="px-3.5 py-3">
-                    <div className="h-2 w-24 overflow-hidden rounded-full bg-[#EAEEF6]">
-                      <div className="h-full w-[75%] rounded-full bg-brand" />
-                    </div>
-                  </td>
-                  <td className="px-3.5 py-3">
-                    <Badge variant="warning">Chờ xét duyệt</Badge>
-                  </td>
-                </tr>
-
-                <tr className="hover:bg-brand-50/40">
-                  <td className="px-3.5 py-3">
-                    <div className="font-bold text-vbs-text">
-                      LD-2026-02 · Quản đốc &amp; Chỉ huy sản xuất
-                    </div>
-                    <div className="text-[11.5px] text-vbs-faint">Trực tiếp tại VBS</div>
-                  </td>
-                  <td className="px-3.5 py-3 text-vbs-text">ThS. Phạm Quốc</td>
-                  <td className="vbs-tabular px-3.5 py-3">30/30</td>
-                  <td className="px-3.5 py-3">
-                    <div className="h-2 w-24 overflow-hidden rounded-full bg-[#EAEEF6]">
-                      <div className="h-full w-[96%] rounded-full bg-success" />
-                    </div>
-                  </td>
-                  <td className="px-3.5 py-3">
-                    <Badge variant="success">Sắp hoàn thành</Badge>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* Biểu đồ SVG nội bộ (Zero External CDN) */}
-        <div className="vbs-card p-5">
-          <h2 className="text-[16px] font-bold text-vbs-text">Tiến độ hoàn thành theo tháng</h2>
-          <p className="mt-0.5 text-[12px] text-vbs-muted">Tỷ lệ học viên đạt chuẩn (%)</p>
-          <svg
-            viewBox="0 0 300 170"
-            className="mt-3 h-auto w-full"
-            role="img"
-            aria-label="Biểu đồ tỷ lệ hoàn thành khóa học từ tháng 3 đến tháng 7"
-          >
-            <g stroke="#EAEEF6" strokeWidth="1">
-              <line x1="34" y1="20" x2="34" y2="140" />
-              <line x1="34" y1="140" x2="290" y2="140" />
-            </g>
-            <g fontSize="9" fill="#8A94A6" textAnchor="end">
-              <text x="28" y="24">100%</text>
-              <text x="28" y="84">50%</text>
-              <text x="28" y="143">0%</text>
-            </g>
-            <g fill="#1c498c">
-              <rect x="52" y="80" width="26" height="60" rx="4" />
-              <rect x="98" y="62" width="26" height="78" rx="4" />
-              <rect x="144" y="50" width="26" height="90" rx="4" />
-              <rect x="190" y="38" width="26" height="102" rx="4" />
-              <rect x="236" y="30" width="26" height="110" rx="4" fill="#D99A2B" />
-            </g>
-            <g fontSize="10" fill="#5A6579" textAnchor="middle">
-              <text x="65" y="156">T3</text>
-              <text x="111" y="156">T4</text>
-              <text x="157" y="156">T5</text>
-              <text x="203" y="156">T6</text>
-              <text x="249" y="156">T7</text>
-            </g>
-          </svg>
-
-          <div className="mt-3 flex items-start gap-2.5 rounded-[10px] border border-[#F0DCB4] bg-accent-50 p-3 text-[12.5px]">
-            <Flag className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-            <div>
-              <strong>Lộ trình Sprint 2–4:</strong> Tích hợp Upload học liệu MinIO, Mở lớp có điều
-              kiện tiên quyết và Ngân hàng câu hỏi 5 dạng.
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

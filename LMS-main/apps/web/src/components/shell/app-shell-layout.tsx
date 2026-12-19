@@ -47,6 +47,7 @@ import {
   SidebarNavItem,
 } from '@/lib/navigation';
 import { sortOwnedRoles, useAuthStore } from '@/stores/auth-store';
+import { useNotificationStore } from '@/stores/notification-store';
 import { toast } from '@/stores/toast-store';
 import { Skeleton } from '@/components/ui/feedback';
 import { PermissionGate } from './permission-gate';
@@ -92,6 +93,9 @@ export function AppShellLayout({ children }: { children: React.ReactNode }) {
   const switchActiveRole = useAuthStore((s) => s.switchActiveRole);
   const logout = useAuthStore((s) => s.logout);
   const hasPermission = useAuthStore((s) => s.hasPermission);
+  const unreadNotificationCount = useNotificationStore(
+    (s) => s.items.filter((item) => item.unread).length
+  );
 
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
@@ -108,6 +112,10 @@ export function AppShellLayout({ children }: { children: React.ReactNode }) {
   const sections = SIDEBAR_NAVIGATION[currentWorkspace];
 
   const isUnauthorizedWorkspaceRoute = useMemo(() => {
+    // Khớp docs/FE.md §2.3 & DEFAULT_RBAC_MATRIX: /admin/reports cho phép AD (Scope A) và CBQL (Scope T)
+    if (pathname === '/admin/reports' || pathname.startsWith('/admin/reports/')) {
+      return !(['AD', 'CBQL'] as readonly RoleCode[]).includes(currentRole);
+    }
     if (pathname === '/admin' || pathname.startsWith('/admin/')) {
       return currentRole !== 'AD';
     }
@@ -390,12 +398,21 @@ export function AppShellLayout({ children }: { children: React.ReactNode }) {
             })}
           </div>
 
-          {/* Chuông thông báo dẫn tới /notifications */}
+          {/* Chuông thông báo dẫn tới /notifications — badge tính từ số thông báo chưa đọc thực tế */}
           <Link
             href="/notifications"
             id="bellBtn"
-            aria-label="Trung tâm thông báo"
-            title="Trung tâm thông báo"
+            aria-label={
+              unreadNotificationCount > 0
+                ? `Trung tâm thông báo (${unreadNotificationCount} chưa đọc)`
+                : 'Trung tâm thông báo'
+            }
+            title={
+              unreadNotificationCount > 0
+                ? `Trung tâm thông báo (${unreadNotificationCount} chưa đọc)`
+                : 'Trung tâm thông báo'
+            }
+            data-unread-count={unreadNotificationCount}
             className={cn(
               'relative inline-flex h-10 w-10 items-center justify-center rounded-[10px] transition-colors',
               pathname === '/notifications'
@@ -404,10 +421,14 @@ export function AppShellLayout({ children }: { children: React.ReactNode }) {
             )}
           >
             <Bell className="h-[19px] w-[19px]" />
-            <span
-              aria-hidden="true"
-              className="absolute right-2 top-2 h-2 w-2 rounded-full border-2 border-vbs-surface bg-danger"
-            />
+            {unreadNotificationCount > 0 ? (
+              <span
+                aria-hidden="true"
+                className="absolute right-1 top-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full border-2 border-vbs-surface bg-danger px-1 text-[9.5px] font-bold leading-none text-white tabular-nums"
+              >
+                {unreadNotificationCount > 99 ? '99+' : unreadNotificationCount}
+              </span>
+            ) : null}
           </Link>
 
           {/* Menu Tài khoản & Hồ sơ cá nhân */}

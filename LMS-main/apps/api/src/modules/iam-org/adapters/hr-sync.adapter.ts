@@ -98,7 +98,7 @@ export class TkvHrSyncAdapter implements HrSyncAdapter {
         existing.updatedAt = syncedAt;
         usersUpdated += 1;
       } else {
-        this.store.insertUserRecord({
+        await this.store.insertUserRecord({
           id: crypto.randomUUID(),
           employeeCode: emp.employeeCode,
           username: emp.username,

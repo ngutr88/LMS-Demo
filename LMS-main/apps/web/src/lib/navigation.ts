@@ -70,7 +70,7 @@ export const SIDEBAR_NAVIGATION: Record<WorkspaceCode, SidebarNavSection[]> = {
         {
           id: 'hv-learn',
           label: 'Học bài giảng',
-          href: '/learner/classes/atld-2026/learn/bai-06',
+          href: '/learner/dashboard#tiep-tuc-hoc',
           icon: 'play',
           sprintTag: 'Sprint 3',
           frCode: 'FR-LRN-03',
@@ -79,7 +79,7 @@ export const SIDEBAR_NAVIGATION: Record<WorkspaceCode, SidebarNavSection[]> = {
         {
           id: 'hv-essay',
           label: 'Bài tự luận',
-          href: '/learner/classes/qtkd-2026/assignments/bt-01',
+          href: '/learner/assignments',
           icon: 'doc',
           sprintTag: 'Sprint 3',
           frCode: 'FR-LRN-04',
@@ -97,7 +97,7 @@ export const SIDEBAR_NAVIGATION: Record<WorkspaceCode, SidebarNavSection[]> = {
         {
           id: 'hv-exam',
           label: 'Làm bài thi',
-          href: '/learner/exams/ca-thi-atld/room',
+          href: '/learner/exams',
           icon: 'quiz',
           sprintTag: 'Sprint 4',
           frCode: 'FR-EXM-03',
@@ -271,6 +271,16 @@ export const SIDEBAR_NAVIGATION: Record<WorkspaceCode, SidebarNavSection[]> = {
           sprintTag: 'Sprint 5',
           frCode: 'FR-EXM-06',
           description: 'Phát hành chứng chỉ VBS-YYYY-XXXX (hiệu lực 24 tháng với ATLĐ) và quản lý thu hồi.',
+        },
+        {
+          id: 'gv-ai-recert',
+          label: 'Tái sát hạch & AI Trợ lý',
+          href: '/ops/ai-recertification',
+          icon: 'star',
+          permission: 'EXAM_MANAGE',
+          sprintTag: 'Phase 3',
+          frCode: 'FR-EXM-06',
+          description: 'Cảnh báo chứng chỉ ATLĐ sắp hết hạn 30/60 ngày và Trợ lý AI sinh câu hỏi trắc nghiệm từ giáo trình.',
         },
       ],
     },

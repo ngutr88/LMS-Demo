@@ -16,6 +16,8 @@ import {
   UpdateProfileSchema,
 } from '@lms/shared-types';
 import {
+  buildJwtSignOptions,
+  buildJwtVerifyOptions,
   decryptMfaSecret,
   encryptMfaSecret,
   generateBase32Secret,
@@ -42,13 +44,6 @@ export class AuthService {
     private readonly auditLogService: AuditLogService,
     @Inject(AUTH_PROVIDER_TOKEN) private readonly adAuthProvider: AdAuthProvider,
   ) {}
-
-  private get accessSecret(): string {
-    return (
-      process.env.JWT_ACCESS_SECRET ||
-      'vbs_tkv_attt_level2_jwt_access_secret_change_in_prod'
-    );
-  }
 
   private hashOpaqueToken(rawToken: string): string {
     return crypto.createHash('sha256').update(rawToken, 'utf8').digest('hex');
@@ -103,10 +98,7 @@ export class AuthService {
         activeRole,
         purpose: 'ACCESS',
       },
-      {
-        secret: this.accessSecret,
-        expiresIn: `${accessTtlMinutes}m`,
-      },
+      buildJwtSignOptions(`${accessTtlMinutes}m`),
     );
 
     const rawRefreshToken = `vbs_rt_${crypto.randomBytes(36).toString('hex')}`;
@@ -372,10 +364,7 @@ export class AuthService {
           username: user.username,
           purpose: 'MFA_CHALLENGE',
         },
-        {
-          secret: this.accessSecret,
-          expiresIn: '5m',
-        },
+        buildJwtSignOptions('5m'),
       );
 
       return {
@@ -408,9 +397,10 @@ export class AuthService {
   ): Promise<{ response: LoginResponseDto; rawRefreshToken: string }> {
     let decoded: { sub: string; username: string; purpose?: string };
     try {
-      decoded = await this.jwtService.verifyAsync(payload.mfaChallengeToken, {
-        secret: this.accessSecret,
-      });
+      decoded = await this.jwtService.verifyAsync(
+        payload.mfaChallengeToken,
+        buildJwtVerifyOptions(),
+      );
     } catch {
       throw new AppException(
         'AUTH_MFA_INVALID',

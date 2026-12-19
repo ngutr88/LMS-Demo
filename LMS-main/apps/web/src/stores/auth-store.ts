@@ -26,9 +26,12 @@ export interface PendingMfaChallenge {
   createdAt: number;
 }
 
+/**
+ * Snapshot phiên nhẹ lưu trên Web localStorage (chỉ giữ accessToken + metadata hiển thị).
+ * Refresh Token tuyệt đối KHÔNG lưu ở localStorage — được Backend quản lý qua HttpOnly SameSite=Strict Cookie.
+ */
 interface PersistedSessionSnapshot {
   accessToken: string | null;
-  refreshToken: string | null;
   activeRole: RoleCode | null;
   user: MeProfileDto | null;
 }
@@ -36,7 +39,6 @@ interface PersistedSessionSnapshot {
 interface AuthState {
   user: MeProfileDto | null;
   accessToken: string | null;
-  refreshToken: string | null;
   activeRole: RoleCode | null;
   pendingMfa: PendingMfaChallenge | null;
   isHydrated: boolean;
@@ -60,7 +62,19 @@ function readPersistedSession(): PersistedSessionSnapshot | null {
   try {
     const raw = window.localStorage.getItem(SESSION_STORAGE_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as PersistedSessionSnapshot;
+    const parsed = JSON.parse(raw) as Partial<PersistedSessionSnapshot> & {
+      refreshToken?: unknown;
+    };
+    const sanitized: PersistedSessionSnapshot = {
+      accessToken: parsed.accessToken ?? null,
+      activeRole: parsed.activeRole ?? null,
+      user: parsed.user ?? null,
+    };
+    // Dọn dẹp trường refreshToken legacy nếu phiên bản cũ từng ghi vào localStorage
+    if ('refreshToken' in parsed) {
+      writePersistedSession(sanitized);
+    }
+    return sanitized;
   } catch {
     return null;
   }
@@ -73,7 +87,12 @@ function writePersistedSession(snapshot: PersistedSessionSnapshot | null): void 
       window.localStorage.removeItem(SESSION_STORAGE_KEY);
       return;
     }
-    window.localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(snapshot));
+    const payload: PersistedSessionSnapshot = {
+      accessToken: snapshot.accessToken,
+      activeRole: snapshot.activeRole,
+      user: snapshot.user,
+    };
+    window.localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(payload));
   } catch {
     // Ignore storage quota errors
   }
@@ -132,7 +151,6 @@ let sessionRestorePromise: Promise<void> | null = null;
 export const useAuthStore = create<AuthState>((set, get) => ({
   user: null,
   accessToken: null,
-  refreshToken: null,
   activeRole: null,
   pendingMfa: null,
   isHydrated: false,
@@ -148,24 +166,21 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         const persistedMfa = readPersistedMfa();
         const persisted = readPersistedSession();
 
-        // Cấu hình callback cho singleton apiClient để mọi request (kể cả từ @web-admin)
-        // luôn tự động gửi kèm Authorization Bearer + X-Active-Role
+        // Cấu hình callback cho singleton apiClient để mọi request luôn tự động gửi kèm
+        // Authorization Bearer + X-Active-Role; refresh dựa trên HttpOnly cookie (credentials: 'include')
         apiClient.configureAuthCallbacks({
           getAuthContext: () => {
             const state = get();
             return {
               accessToken: state.accessToken,
-              refreshToken: state.refreshToken,
               activeRole: state.activeRole,
             };
           },
-          onTokensRefreshed: ({ accessToken, refreshToken }) => {
+          onTokensRefreshed: ({ accessToken }) => {
             const current = get();
-            const nextRefresh = refreshToken ?? current.refreshToken;
-            set({ accessToken, refreshToken: nextRefresh });
+            set({ accessToken });
             writePersistedSession({
               accessToken,
-              refreshToken: nextRefresh,
               activeRole: current.activeRole,
               user: current.user,
             });
@@ -188,12 +203,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
           ? pickValidActiveRole(persisted.user.roles, persisted.activeRole ?? persisted.user.activeRole)
           : persisted.activeRole;
 
-        apiClient.setAccessToken(persisted.accessToken, persisted.refreshToken);
+        apiClient.setAccessToken(persisted.accessToken);
         apiClient.setActiveRole(initialRole ?? null);
 
         set({
           accessToken: persisted.accessToken,
-          refreshToken: persisted.refreshToken,
           activeRole: initialRole ?? null,
           user: persisted.user,
         });
@@ -216,7 +230,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
           });
           writePersistedSession({
             accessToken: get().accessToken,
-            refreshToken: get().refreshToken,
             activeRole: resolvedRole,
             user: updatedUser,
           });
@@ -244,7 +257,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   completeAuthFromResponse: async (response, preferredRole) => {
     const accessToken = response.accessToken ?? null;
-    const refreshToken = response.refreshToken ?? null;
 
     if (!accessToken) {
       throw new Error('Phản hồi xác thực không chứa Access Token hợp lệ.');
@@ -256,14 +268,13 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         ? pickValidActiveRole(preliminaryRoles, preferredRole ?? response.user?.activeRole)
         : preferredRole ?? null;
 
-    apiClient.setAccessToken(accessToken, refreshToken);
+    apiClient.setAccessToken(accessToken);
     if (preliminaryRole) {
       apiClient.setActiveRole(preliminaryRole);
     }
 
     set({
       accessToken,
-      refreshToken,
       activeRole: preliminaryRole,
     });
 
@@ -307,7 +318,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     writePersistedMfa(null);
     writePersistedSession({
       accessToken: get().accessToken ?? accessToken,
-      refreshToken: get().refreshToken ?? refreshToken,
       activeRole: finalRole,
       user: normalizedUser,
     });
@@ -343,7 +353,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     });
     writePersistedSession({
       accessToken: get().accessToken,
-      refreshToken: get().refreshToken,
       activeRole: validRole,
       user: updatedUser,
     });
@@ -357,7 +366,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({ user: nextUser, activeRole: validRole });
     writePersistedSession({
       accessToken: current.accessToken,
-      refreshToken: current.refreshToken,
       activeRole: validRole,
       user: nextUser,
     });
@@ -386,7 +394,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
     writePersistedSession({
       accessToken: current.accessToken,
-      refreshToken: current.refreshToken,
       activeRole: nextRole,
       user: optimisticUser,
     });
@@ -404,7 +411,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       });
       writePersistedSession({
         accessToken: get().accessToken,
-        refreshToken: get().refreshToken,
         activeRole: nextRole,
         user: syncedUser,
       });
@@ -434,7 +440,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({
       user: null,
       accessToken: null,
-      refreshToken: null,
       activeRole: null,
       pendingMfa: null,
       isHydrated: true,

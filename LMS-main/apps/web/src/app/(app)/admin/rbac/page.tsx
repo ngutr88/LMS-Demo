@@ -45,7 +45,6 @@ import {
   AdminConfirmDialog,
   AdminErrorBanner,
   AdminPageHeader,
-  AdminToastViewport,
   extractErrorMessage,
   useAdminToast,
 } from '@/components/admin/AdminUi';
@@ -102,7 +101,7 @@ interface ChangedCellItem {
 
 export default function AdminRbacPage() {
   const queryClient = useQueryClient();
-  const { toasts, pushToast, dismissToast } = useAdminToast();
+  const { pushToast } = useAdminToast();
 
   const [selectedRole, setSelectedRole] = useState<RoleCode>('AD');
   const [roleSearch, setRoleSearch] = useState('');
@@ -812,8 +811,6 @@ export default function AdminRbacPage() {
         }}
         description="Bản nháp trên màn hình sẽ được đặt lại theo đúng ma trận phân quyền tiêu chuẩn 5 Vai trò × 12 Nhóm quyền của Trường QTKD Vinacomin (PRD Mục 3.2). Dữ liệu trên máy chủ chỉ thay đổi sau khi bạn bấm Lưu."
       />
-
-      <AdminToastViewport toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

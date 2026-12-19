@@ -17,6 +17,7 @@ import {
   ChangePasswordSchema,
 } from '@lms/shared-types';
 import {
+  Auditable,
   AuthenticatedUserContext,
   CurrentScope,
   CurrentUser,
@@ -47,6 +48,12 @@ export class MeController {
   }
 
   @Patch('profile')
+  @Auditable({
+    category: 'USER',
+    action: 'UPDATE',
+    targetType: 'USER_PROFILE',
+    label: 'Cập nhật hồ sơ cá nhân',
+  })
   @ApiOperation({
     summary: 'Cập nhật SĐT/Ảnh đại diện (chặn 403 HR_SYNCED_FIELD_READONLY với trường gốc HR-TKV)',
   })
@@ -63,6 +70,12 @@ export class MeController {
 
   @Post('change-password')
   @HttpCode(HttpStatus.OK)
+  @Auditable({
+    category: 'AUTH',
+    action: 'UPDATE',
+    targetType: 'USER_PASSWORD',
+    label: 'Đổi mật khẩu tài khoản cá nhân',
+  })
   @ApiOperation({
     summary: 'Đổi mật khẩu chuẩn ATTT Cấp độ 2 (>= 10 ký tự, chỉ dành cho auth_source = LOCAL)',
   })

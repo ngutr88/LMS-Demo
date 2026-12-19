@@ -34,6 +34,7 @@ import {
   UserListQueryParams,
 } from '@lms/shared-types';
 import {
+  Auditable,
   AuthenticatedUserContext,
   CurrentScope,
   RawResponse,
@@ -86,6 +87,12 @@ export class AdminController {
 
   @Post('users')
   @RequirePermission('USER_ORG_MANAGE', 'CERT_COMPLETION')
+  @Auditable({
+    category: 'USER',
+    action: 'CREATE',
+    targetType: 'USER_ACCOUNT',
+    label: 'Tạo tài khoản người dùng',
+  })
   @ApiOperation({ summary: 'Tạo tài khoản mới (mặc định bật MFA 2 lớp với tài khoản LOCAL)' })
   async createUser(
     @Body(new ZodValidationPipe(CreateUserSchema)) body: CreateUserDto,
@@ -97,6 +104,12 @@ export class AdminController {
 
   @Patch('users/:id')
   @RequirePermission('USER_ORG_MANAGE', 'CERT_COMPLETION')
+  @Auditable({
+    category: 'USER',
+    action: 'UPDATE',
+    targetType: 'USER_ACCOUNT',
+    label: 'Cập nhật tài khoản người dùng',
+  })
   @ApiOperation({
     summary: 'Cập nhật vai trò, khóa/mở khóa, reset MFA (kiểm tra DataScope & bảo vệ trường HR-TKV)',
   })
@@ -112,6 +125,12 @@ export class AdminController {
   @Post('users/import')
   @HttpCode(HttpStatus.OK)
   @RequirePermission('USER_ORG_MANAGE')
+  @Auditable({
+    category: 'USER',
+    action: 'CREATE',
+    targetType: 'USER_IMPORT',
+    label: 'Nhập hàng loạt người dùng',
+  })
   @UseInterceptors(FileInterceptor('file'))
   @ApiOperation({ summary: 'Nhập hàng loạt người dùng từ mảng JSON, CSV hoặc file Excel' })
   async importUsers(
@@ -134,6 +153,12 @@ export class AdminController {
   @Post('hr-sync/trigger')
   @HttpCode(HttpStatus.OK)
   @RequirePermission('USER_ORG_MANAGE')
+  @Auditable({
+    category: 'USER',
+    action: 'UPDATE',
+    targetType: 'HR_SYNC',
+    label: 'Đồng bộ nhân sự & cây tổ chức HR-TKV',
+  })
   @ApiOperation({ summary: 'Kích hoạt HrSyncAdapter đồng bộ nhân sự & đơn vị từ HR-TKV' })
   async triggerHrSync(@Req() req: Request & { auth?: AuthenticatedUserContext }) {
     return this.iamOrgService.triggerHrSync(buildAuditActorFromRequest(req));
@@ -167,6 +192,13 @@ export class AdminController {
 
   @Post('catalogs/:type')
   @RequirePermission('USER_ORG_MANAGE')
+  @Auditable({
+    category: 'SYSTEM',
+    action: 'UPDATE',
+    targetType: 'CATALOG',
+    targetIdParam: 'type',
+    label: 'Cập nhật danh mục dùng chung',
+  })
   @ApiOperation({
     summary: 'Thêm/cập nhật danh mục dùng chung (tự động tính materialized_path & level cho organizations)',
   })
@@ -197,6 +229,12 @@ export class AdminController {
 
   @Put('rbac/matrix')
   @RequirePermission('RBAC_AUDIT_SYSTEM')
+  @Auditable({
+    category: 'RBAC',
+    action: 'UPDATE',
+    targetType: 'RBAC_MATRIX',
+    label: 'Cập nhật ma trận phân quyền RBAC 5×12',
+  })
   @ApiOperation({
     summary: 'Cập nhật ma trận phân quyền RBAC 5×12 (áp dụng tức thời, khóa bất biến Audit Log)',
   })
@@ -216,6 +254,12 @@ export class AdminController {
 
   @Put('settings')
   @RequirePermission('RBAC_AUDIT_SYSTEM')
+  @Auditable({
+    category: 'SYSTEM',
+    action: 'UPDATE',
+    targetType: 'SYSTEM_SETTINGS',
+    label: 'Cập nhật thiết lập cấu hình hệ thống',
+  })
   @ApiOperation({ summary: 'Cập nhật thiết lập cấu hình hệ thống' })
   async updateSettings(
     @Body(new ZodValidationPipe(UpdateSystemSettingsSchema)) body: UpdateSystemSettingsDto,
@@ -241,6 +285,12 @@ export class AdminController {
   @Get('audit-logs/export')
   @RawResponse()
   @RequirePermission('RBAC_AUDIT_SYSTEM')
+  @Auditable({
+    category: 'SYSTEM',
+    action: 'EXPORT',
+    targetType: 'AUDIT_LOG',
+    label: 'Xuất nhật ký kiểm toán CSV',
+  })
   @ApiOperation({
     summary: 'Xuất nhật ký kiểm toán ra CSV UTF-8 (tự động ghi nhận thêm sự kiện EXPORT vào audit_logs)',
   })

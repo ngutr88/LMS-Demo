@@ -36,6 +36,10 @@ export interface AuditableMetadata {
   action: AuditAction;
   targetType: string;
   label?: string;
+  targetIdParam?: string;
+  targetIdFromResultKey?: string;
+  automaticOnly?: boolean;
+  logOnError?: boolean;
 }
 
 export const Auditable = (metadata: AuditableMetadata) =>

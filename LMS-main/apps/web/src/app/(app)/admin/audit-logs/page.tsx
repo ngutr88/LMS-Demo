@@ -40,7 +40,6 @@ import {
   AdminPageHeader,
   AdminPagination,
   AdminTableSkeleton,
-  AdminToastViewport,
   extractErrorMessage,
   getAvatarColor,
   useAdminToast,
@@ -57,13 +56,16 @@ const ACTION_PILL_STYLES: Record<AuditAction, string> = {
   APPROVE: 'bg-success-50 text-success',
   REVOKE: 'bg-warning-50 text-[#B4791A]',
   EXPORT: 'bg-[#EEF0FF] text-[#4353B5]',
+  IMPORT: 'bg-brand-50 text-brand',
+  SYNC: 'bg-accent-50 text-[#9A6710]',
+  ACCESS_DENIED: 'bg-danger-50 text-danger',
 };
 
 const PAGE_LIMIT = 12;
 
 export default function AdminAuditLogsPage() {
   const queryClient = useQueryClient();
-  const { toasts, pushToast, dismissToast } = useAdminToast();
+  const { pushToast } = useAdminToast();
 
   // Multi-criteria filters
   const [searchInput, setSearchInput] = useState('');
@@ -95,8 +97,8 @@ export default function AdminAuditLogsPage() {
     action: actionFilter || undefined,
     outcome: outcomeFilter || undefined,
     actor: debouncedActor || undefined,
-    from: dateFrom ? `${dateFrom}T00:00:00.000Z` : undefined,
-    to: dateTo ? `${dateTo}T23:59:59.999Z` : undefined,
+    from: dateFrom ? `${dateFrom}T00:00:00.000+07:00` : undefined,
+    to: dateTo ? `${dateTo}T23:59:59.999+07:00` : undefined,
     search: debouncedSearch || undefined,
   };
 
@@ -586,8 +588,6 @@ export default function AdminAuditLogsPage() {
         log={selectedLog}
         onClose={() => setSelectedLog(null)}
       />
-
-      <AdminToastViewport toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

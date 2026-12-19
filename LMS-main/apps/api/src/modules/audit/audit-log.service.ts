@@ -11,6 +11,7 @@ import { matchesSearchVN } from '@lms/design-tokens';
 import { computeAuditIntegrityHash } from '../../common/crypto.util';
 import { LmsStoreService } from '../../storage/lms-store.service';
 import { AUDIT_GENESIS_HASH } from '../../storage/seed-data';
+import { forwardWorkerAudit } from './exam-audit-ipc';
 
 export interface AuditActorContext {
   actorId: string | null;
@@ -41,8 +42,14 @@ export interface AppendAuditLogInput extends AuditActorContext {
 export class AuditLogService {
   constructor(private readonly store: LmsStoreService) {}
 
-  public async append(input: AppendAuditLogInput): Promise<AuditLogDto> {
-    return this.store.appendAuditRecord({
+  // Interceptor chỉ cần biết đã ghi thành công, tránh gửi lại toàn bộ bản ghi qua IPC.
+  public append(input: AppendAuditLogInput, ackOnly: true): Promise<void>;
+  public append(input: AppendAuditLogInput): Promise<AuditLogDto>;
+  public async append(input: AppendAuditLogInput, ackOnly = false): Promise<AuditLogDto | void> {
+    if (process.env.EXAM_WORKER_INDEX) {
+      return ackOnly ? forwardWorkerAudit(input, true) : forwardWorkerAudit(input);
+    }
+    const entry = this.store.appendAuditRecord({
       actorId: input.actorId,
       actorUsername: input.actorUsername,
       actorFullName: input.actorFullName ?? null,
@@ -58,6 +65,8 @@ export class AuditLogService {
       changesDiff: input.changesDiff ?? null,
       outcome: input.outcome,
     });
+    if (!ackOnly) return entry;
+    await entry;
   }
 
   private filterLogs(params: AuditLogQueryParams): AuditLogDto[] {

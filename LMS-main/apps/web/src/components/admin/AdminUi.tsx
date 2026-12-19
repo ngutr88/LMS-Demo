@@ -1,22 +1,20 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Info,
   Loader2,
   RefreshCw,
   SearchX,
-  X,
-  XCircle,
 } from 'lucide-react';
 import { formatNumberVN } from '@lms/design-tokens';
 import { isLmsApiError } from '@lms/api-client';
 import type { OrganizationTreeNodeDto } from '@lms/shared-types';
+import { Modal } from '@/components/ui/modal';
+import { toast, type ToastItem, type ToastVariant, useToastStore } from '@/stores/toast-store';
 
 /* ============================================================================
  * Avatar & Organization Tree Helpers
@@ -117,32 +115,26 @@ export function extractErrorMessage(
 }
 
 /* ============================================================================
- * Self-Contained Toast Hook & Viewport for Admin Screens
+ * Unified Toast Adapter (delegates to global @/stores/toast-store & @/components/ui/toast-viewport)
  * ========================================================================== */
 
-export type AdminToastTone = 'success' | 'error' | 'warning' | 'info';
-
-export interface AdminToastItem {
-  id: number;
-  tone: AdminToastTone;
-  title: string;
-  description?: string;
-}
+export type AdminToastTone = ToastVariant;
+export type AdminToastItem = ToastItem;
 
 export function useAdminToast() {
-  const [toasts, setToasts] = useState<AdminToastItem[]>([]);
+  const toasts = useToastStore((s) => s.toasts);
+  const removeToast = useToastStore((s) => s.removeToast);
 
-  const dismissToast = useCallback((id: number) => {
-    setToasts((prev) => prev.filter((item) => item.id !== id));
-  }, []);
+  const dismissToast = useCallback(
+    (id: string | number) => {
+      removeToast(String(id));
+    },
+    [removeToast]
+  );
 
   const pushToast = useCallback(
     (tone: AdminToastTone, title: string, description?: string) => {
-      const id = Date.now() + Math.floor(Math.random() * 1000);
-      setToasts((prev) => [...prev.slice(-3), { id, tone, title, description }]);
-      window.setTimeout(() => {
-        setToasts((prev) => prev.filter((item) => item.id !== id));
-      }, 4500);
+      toast[tone](title, description);
     },
     []
   );
@@ -154,81 +146,15 @@ export function useAdminToast() {
   };
 }
 
-export function AdminToastViewport({
-  toasts,
-  onDismiss,
-}: {
-  toasts: AdminToastItem[];
-  onDismiss: (id: number) => void;
+/**
+ * Compatibility export: Global <ToastViewport /> is mounted once in AppProviders.
+ * Kept as a no-op to prevent duplicate toast viewports on Admin screens.
+ */
+export function AdminToastViewport(_props?: {
+  toasts?: AdminToastItem[];
+  onDismiss?: (id: string | number) => void;
 }) {
-  if (toasts.length === 0) return null;
-
-  return (
-    <div
-      className="fixed bottom-5 right-5 z-[90] flex w-[min(420px,calc(100vw-24px))] flex-col gap-2.5 pointer-events-none"
-      role="region"
-      aria-label="Thông báo hệ thống"
-      aria-live="polite"
-    >
-      {toasts.map((toast) => {
-        const toneStyles: Record<
-          AdminToastTone,
-          { border: string; iconColor: string; Icon: React.ComponentType<{ className?: string }> }
-        > = {
-          success: {
-            border: 'border-success/30 bg-vbs-surface',
-            iconColor: 'text-success',
-            Icon: CheckCircle2,
-          },
-          error: {
-            border: 'border-danger/35 bg-vbs-surface',
-            iconColor: 'text-danger',
-            Icon: XCircle,
-          },
-          warning: {
-            border: 'border-warning/40 bg-vbs-surface',
-            iconColor: 'text-warning',
-            Icon: AlertTriangle,
-          },
-          info: {
-            border: 'border-brand/30 bg-vbs-surface',
-            iconColor: 'text-brand',
-            Icon: Info,
-          },
-        };
-
-        const cfg = toneStyles[toast.tone];
-        const IconComp = cfg.Icon;
-
-        return (
-          <div
-            key={toast.id}
-            className={`pointer-events-auto flex items-start gap-3 rounded-vbs border px-4 py-3 shadow-vbs-lg transition-all duration-200 ${cfg.border}`}
-          >
-            <IconComp className={`mt-0.5 h-5 w-5 shrink-0 ${cfg.iconColor}`} />
-            <div className="min-w-0 flex-1">
-              <p className="text-[13.5px] font-semibold text-vbs-text leading-snug">
-                {toast.title}
-              </p>
-              {toast.description ? (
-                <p className="mt-0.5 text-[12.5px] text-vbs-muted leading-relaxed">
-                  {toast.description}
-                </p>
-              ) : null}
-            </div>
-            <button
-              type="button"
-              onClick={() => onDismiss(toast.id)}
-              className="rounded-md p-1 text-vbs-faint hover:bg-vbs-surface2 hover:text-vbs-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
-              aria-label="Đóng thông báo"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        );
-      })}
-    </div>
-  );
+  return null;
 }
 
 /* ============================================================================
@@ -568,7 +494,7 @@ export function AdminPagination({
 }
 
 /* ============================================================================
- * Accessible Modal & Confirmation Dialog
+ * Unified Accessible Modal & Confirmation Dialog (backed by @/components/ui/modal)
  * ========================================================================== */
 
 export function AdminModal({
@@ -588,58 +514,17 @@ export function AdminModal({
   children: React.ReactNode;
   footer?: React.ReactNode;
 }) {
-  useEffect(() => {
-    if (!open) return undefined;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [open, onClose]);
-
-  if (!open) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0F1C33]/45 p-3 sm:p-5 backdrop-blur-[2px]"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={title}
+      description={subtitle}
+      maxWidthClassName={maxWidthClass}
+      footer={footer}
     >
-      <div
-        className={`flex max-h-[90vh] w-full ${maxWidthClass} flex-col overflow-hidden rounded-[14px] border border-vbs-border bg-vbs-surface shadow-vbs-lg`}
-      >
-        <div className="flex items-start justify-between gap-3 border-b border-vbs-border px-5 py-4">
-          <div className="min-w-0">
-            <h2 className="text-[17px] font-bold text-vbs-text leading-snug">{title}</h2>
-            {subtitle ? (
-              <p className="mt-0.5 text-[12.5px] text-vbs-muted">{subtitle}</p>
-            ) : null}
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Đóng hộp thoại"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-vbs-muted transition-colors hover:bg-vbs-surface2 hover:text-vbs-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-
-        <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
-
-        {footer ? (
-          <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-vbs-border bg-vbs-surface2 px-5 py-3.5">
-            {footer}
-          </div>
-        ) : null}
-      </div>
-    </div>
+      {children}
+    </Modal>
   );
 }
 

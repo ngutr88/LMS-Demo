@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Download,
   FilterX,
+  Loader2,
   Lock,
   LockOpen,
   Pencil,
@@ -48,7 +49,6 @@ import {
   AdminPageHeader,
   AdminPagination,
   AdminTableSkeleton,
-  AdminToastViewport,
   countOrganizationTreeNodes,
   extractErrorMessage,
   flattenOrganizationTree,
@@ -71,7 +71,8 @@ const PAGE_LIMIT = 10;
 
 export default function AdminUsersPage() {
   const queryClient = useQueryClient();
-  const { toasts, pushToast, dismissToast } = useAdminToast();
+  const { pushToast } = useAdminToast();
+  const [exportingCsv, setExportingCsv] = useState(false);
 
   // Filter & Pagination state
   const [searchInput, setSearchInput] = useState('');
@@ -296,56 +297,103 @@ export default function AdminUsersPage() {
     setPage(1);
   };
 
-  const handleExportCurrentCsv = () => {
-    if (users.length === 0) {
-      pushToast('warning', 'Không có dữ liệu để xuất', 'Danh sách người dùng hiện đang trống.');
-      return;
+  const handleExportAllFilteredCsv = async () => {
+    setExportingCsv(true);
+    try {
+      const EXPORT_PAGE_SIZE = 200;
+      const filterParams = {
+        orgId: orgFilter || undefined,
+        role: roleFilter || undefined,
+        authSource: authFilter || undefined,
+        status: statusFilter || undefined,
+        search: debouncedSearch || undefined,
+      };
+
+      const allMatchedUsers: UserDto[] = [];
+      let currentPage = 1;
+      let totalPages = 1;
+
+      do {
+        const res = await apiClient.admin.listUsers({
+          ...filterParams,
+          page: currentPage,
+          limit: EXPORT_PAGE_SIZE,
+        });
+        const batch = res.data ?? [];
+        allMatchedUsers.push(...batch);
+        totalPages = res.meta?.totalPages ?? 1;
+        if (batch.length === 0) break;
+        currentPage += 1;
+      } while (currentPage <= totalPages && currentPage <= 100);
+
+      if (allMatchedUsers.length === 0) {
+        pushToast('warning', 'Không có dữ liệu để xuất', 'Danh sách người dùng hiện đang trống.');
+        return;
+      }
+
+      const headers = [
+        'Mã NV',
+        'Tên đăng nhập',
+        'Họ và tên',
+        'Email',
+        'Số điện thoại',
+        'Đơn vị',
+        'Chức danh',
+        'Vai trò',
+        'Nguồn xác thực',
+        'Đồng bộ HR-TKV',
+        'Trạng thái',
+        'Đăng nhập gần nhất',
+      ];
+      const escapeCell = (val: string | null | undefined) => {
+        const s = (val ?? '').replace(/"/g, '""');
+        return `"${s}"`;
+      };
+      const lines = allMatchedUsers.map((u) =>
+        [
+          escapeCell(u.employeeCode || '—'),
+          escapeCell(u.username),
+          escapeCell(u.fullName),
+          escapeCell(u.email),
+          escapeCell(u.phone),
+          escapeCell(u.orgName || orgMapById.get(u.orgId)?.name || u.orgId),
+          escapeCell(u.positionName || '—'),
+          escapeCell(u.roles.join(', ')),
+          escapeCell(AUTH_SOURCE_LABELS_VN[u.authSource]),
+          escapeCell(u.hrSynced ? 'Có (HR-TKV)' : 'Không'),
+          escapeCell(ACCOUNT_STATUS_LABELS_VN[u.status]),
+          escapeCell(formatDateTimeVN(u.lastLoginAt, 'Chưa đăng nhập')),
+        ].join(',')
+      );
+      const csv = `\uFEFF${headers.join(',')}\r\n${lines.join('\r\n')}`;
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const now = new Date();
+      const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(
+        2,
+        '0'
+      )}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(
+        2,
+        '0'
+      )}${String(now.getMinutes()).padStart(2, '0')}`;
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `danh-sach-nguoi-dung-vbs-${stamp}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      pushToast(
+        'success',
+        'Đã xuất tệp CSV danh sách người dùng',
+        `Tổng số ${formatNumberVN(allMatchedUsers.length, 0)} tài khoản khớp bộ lọc (chuẩn UTF-8 BOM).`
+      );
+    } catch (err) {
+      const info = extractErrorMessage(err, 'Không thể xuất danh sách người dùng ra tệp CSV.');
+      pushToast('error', 'Xuất CSV thất bại', info.message);
+    } finally {
+      setExportingCsv(false);
     }
-    const headers = [
-      'Mã NV',
-      'Tên đăng nhập',
-      'Họ và tên',
-      'Email',
-      'Số điện thoại',
-      'Đơn vị',
-      'Chức danh',
-      'Vai trò',
-      'Nguồn xác thực',
-      'Đồng bộ HR-TKV',
-      'Trạng thái',
-      'Đăng nhập gần nhất',
-    ];
-    const escapeCell = (val: string | null | undefined) => {
-      const s = (val ?? '').replace(/"/g, '""');
-      return `"${s}"`;
-    };
-    const lines = users.map((u) =>
-      [
-        escapeCell(u.employeeCode || '—'),
-        escapeCell(u.username),
-        escapeCell(u.fullName),
-        escapeCell(u.email),
-        escapeCell(u.phone),
-        escapeCell(u.orgName || orgMapById.get(u.orgId)?.name || u.orgId),
-        escapeCell(u.positionName || '—'),
-        escapeCell(u.roles.join(', ')),
-        escapeCell(AUTH_SOURCE_LABELS_VN[u.authSource]),
-        escapeCell(u.hrSynced ? 'Có (HR-TKV)' : 'Không'),
-        escapeCell(ACCOUNT_STATUS_LABELS_VN[u.status]),
-        escapeCell(formatDateTimeVN(u.lastLoginAt, 'Chưa đăng nhập')),
-      ].join(',')
-    );
-    const csv = `\uFEFF${headers.join(',')}\r\n${lines.join('\r\n')}`;
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `danh-sach-nguoi-dung-vbs-trang-${page}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    pushToast('info', 'Đã xuất tệp CSV danh sách người dùng');
   };
 
   const handleConfirmAction = () => {
@@ -415,10 +463,17 @@ export default function AdminUsersPage() {
 
             <button
               type="button"
-              onClick={handleExportCurrentCsv}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-vbs-sm border border-vbs-borderStrong bg-vbs-surface px-3.5 text-[13.5px] font-semibold text-vbs-text transition-colors hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
+              disabled={exportingCsv}
+              onClick={() => {
+                void handleExportAllFilteredCsv();
+              }}
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-vbs-sm border border-vbs-borderStrong bg-vbs-surface px-3.5 text-[13.5px] font-semibold text-vbs-text transition-colors hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 disabled:opacity-60"
             >
-              <Download className="h-4 w-4" />
+              {exportingCsv ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Download className="h-4 w-4" />
+              )}
               Xuất dữ liệu
             </button>
 
@@ -962,8 +1017,6 @@ export default function AdminUsersPage() {
           )
         }
       />
-
-      <AdminToastViewport toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

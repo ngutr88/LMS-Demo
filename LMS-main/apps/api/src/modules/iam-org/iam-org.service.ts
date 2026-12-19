@@ -249,7 +249,7 @@ export class IamOrgService {
     const mfaSecretEnc = isLocal ? encryptMfaSecret(generateBase32Secret()) : null;
 
     const now = new Date().toISOString();
-    const created = this.store.insertUserRecord({
+    const created = await this.store.insertUserRecord({
       id: crypto.randomUUID(),
       employeeCode: dto.employeeCode ?? null,
       username: dto.username,
@@ -691,7 +691,7 @@ export class IamOrgService {
         updatedCount += 1;
       } else {
         const isLocal = authSource === 'LOCAL';
-        this.store.insertUserRecord({
+        await this.store.insertUserRecord({
           id: crypto.randomUUID(),
           employeeCode: row.employeeCode || null,
           username,

@@ -22,6 +22,7 @@ import {
 } from '../request-context.util';
 import { LmsStoreService } from '../../storage/lms-store.service';
 import { AuditLogService } from '../../modules/audit/audit-log.service';
+import { examScopes, type ExamScopes } from './exam-access';
 
 @Injectable()
 export class DataScopeGuard implements CanActivate {
@@ -51,6 +52,7 @@ export class DataScopeGuard implements CanActivate {
     const req = context.switchToHttp().getRequest<
       Request & {
         auth?: AuthenticatedUserContext;
+        [examScopes]?: ExamScopes;
         scope?: ScopeContext;
       }
     >();
@@ -82,7 +84,9 @@ export class DataScopeGuard implements CanActivate {
     let bestCode: PermissionCode = candidateCodes[0];
     let bestScope: DataScope = 'NONE';
     for (const code of candidateCodes) {
-      const scope = this.store.getLivePermissionScope(auth.activeRole, code);
+      const scope = req[examScopes]
+        ? req[examScopes][code] ?? 'NONE'
+        : this.store.getLivePermissionScope(auth.activeRole, code);
       if (DATA_SCOPE_RANK[scope] > DATA_SCOPE_RANK[bestScope]) {
         bestScope = scope;
         bestCode = code;

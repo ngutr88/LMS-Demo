@@ -21,6 +21,7 @@ import {
 } from '@lms/shared-types';
 import { REFRESH_TOKEN_COOKIE_NAME } from '../../common/constants';
 import {
+  Auditable,
   AuthenticatedUserContext,
   CurrentUser,
   Public,
@@ -38,7 +39,7 @@ export class AuthController {
     res.cookie(REFRESH_TOKEN_COOKIE_NAME, refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: 'strict',
       path: '/',
       maxAge: 7 * 24 * 3600 * 1000,
     });
@@ -47,9 +48,31 @@ export class AuthController {
   private clearRefreshCookie(res: Response): void {
     res.clearCookie(REFRESH_TOKEN_COOKIE_NAME, {
       httpOnly: true,
-      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'strict',
       path: '/',
     });
+  }
+
+  private extractRefreshToken(
+    req: Request,
+    body: { refreshToken?: string } | undefined,
+  ): string | undefined {
+    const cookieToken = (req.cookies as Record<string, string | undefined> | undefined)?.[
+      REFRESH_TOKEN_COOKIE_NAME
+    ];
+    if (cookieToken && cookieToken.trim().length > 0) {
+      return cookieToken.trim();
+    }
+
+    // Hỗ trợ fallback đọc refreshToken từ body cho Mobile client (X-Client-Platform: MOBILE / mobile-ios / mobile-android)
+    // và các client không dùng cookie jar
+    const bodyToken = body?.refreshToken?.trim();
+    if (bodyToken && bodyToken.length > 0) {
+      return bodyToken;
+    }
+
+    return undefined;
   }
 
   @Public()
@@ -123,10 +146,7 @@ export class AuthController {
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ) {
-    const cookieToken = (req.cookies as Record<string, string | undefined> | undefined)?.[
-      REFRESH_TOKEN_COOKIE_NAME
-    ];
-    const rawToken = body?.refreshToken || cookieToken;
+    const rawToken = this.extractRefreshToken(req, body);
     const issued = await this.authService.refreshSession(rawToken, {
       ipAddress: extractClientIp(req),
       userAgent: extractUserAgent(req),
@@ -137,6 +157,12 @@ export class AuthController {
 
   @Post('logout')
   @HttpCode(HttpStatus.OK)
+  @Auditable({
+    category: 'AUTH',
+    action: 'LOGOUT',
+    targetType: 'SESSION',
+    label: 'Đăng xuất và thu hồi phiên làm việc',
+  })
   @ApiOperation({ summary: 'Đăng xuất, thu hồi Refresh Token và ghi Audit Log' })
   async logout(
     @CurrentUser() user: AuthenticatedUserContext,
@@ -144,10 +170,7 @@ export class AuthController {
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ) {
-    const cookieToken = (req.cookies as Record<string, string | undefined> | undefined)?.[
-      REFRESH_TOKEN_COOKIE_NAME
-    ];
-    const rawToken = body?.refreshToken || cookieToken;
+    const rawToken = this.extractRefreshToken(req, body);
     this.clearRefreshCookie(res);
     return this.authService.logout(user.userId, rawToken, {
       ipAddress: extractClientIp(req),
